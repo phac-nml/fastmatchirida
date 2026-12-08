@@ -294,9 +294,12 @@ workflow FASTMATCH {
         error "'--pd_distm ${params.pd_distm}' is an invalid value. Please set to either 'hamming' or 'scaled'."
     }
 
+    def thresholds = process_thresholds(params.threshold, params.multiple_thresholds)
+
     // Check that when using scaled distances, the threshold exists between 0-100
+    // TODO
     if (params.pd_distm == 'scaled') {
-        if ((params.threshold < 0.0) || (params.threshold > 100.0)) {
+        if ((thresholds[0] < 0.0) || (thresholds[0] > 100.0)) {
             error ("'--pd_distm ${params.pd_distm}' is set, but '--threshold ${params.threshold}' contains thresholds outside of range [0, 100]."
                   + " Please either set '--threshold' or adjust the threshold values.")
         }
@@ -312,12 +315,57 @@ workflow FASTMATCH {
     distances_metadata = APPEND_METADATA(distances.results, metadata_rows, metadata_headers)
 
     // Process the output:
-    processed_output = PROCESS_OUTPUT(distances_metadata.distances, params.threshold)
+    processed_output = PROCESS_OUTPUT(distances_metadata.distances, thresholds[0])
     ch_versions = ch_versions.mix(processed_output.versions)
 
     CUSTOM_DUMPSOFTWAREVERSIONS (
         ch_versions.unique().collectFile(name: 'collated_versions.yml')
     )
+}
+
+def process_thresholds(threshold, multiple_thresholds)
+{
+    /*
+    threshold (number): the single threshold
+    multiple_thresholds (string: "1,2,3"): multiple thresholds
+
+    returns: a list of thresholds
+
+    When both threshold and multiple_thresholds are provided,
+    multiple_thresholds should take precedence. The program should
+    generate an error if the threshold is not valid (ex: negative
+    number).
+    */
+
+    DELIMITER = ","
+
+    // Multiple thresholds parameter specified:
+    if (multiple_thresholds != null)
+    {
+        thresholds = []
+        tokens = multiple_thresholds.toString().split(DELIMITER) // .toString is safety because a single threshold will type as a number or integer
+
+        try
+        {
+            thresholds = tokens.collect { token -> return token.toDouble() }
+        }
+        catch (NumberFormatException nfe)
+        {
+            error ("Unable to format the thresholds provided by '--multiple_thresholds ${multiple_thresholds}'")
+        }
+    }
+    // Single threshold (multiple threshold parameter not specified):
+    else
+    {
+        thresholds = [threshold]
+    }
+
+    if (thresholds.any{ item -> item < 0 })
+    {
+        error ("At least one of the provided thresholds (${thresholds}) was negative.")
+    }
+
+    return thresholds
 }
 
 /*
