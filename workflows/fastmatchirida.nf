@@ -27,15 +27,16 @@ Workflowfastmatchirida.initialise(params, log)
     IMPORT LOCAL MODULES/SUBWORKFLOWS
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 */
-include { WRITE_METADATA                         } from '../modules/local/write/main'
-include { COPY_FILE                              } from '../modules/local/copyFile/main'
-include { LOCIDEX_MERGE as LOCIDEX_MERGE_REF     } from '../modules/local/locidex/merge/main'
-include { LOCIDEX_MERGE as LOCIDEX_MERGE_QUERY   } from '../modules/local/locidex/merge/main'
-include { LOCIDEX_CONCAT as LOCIDEX_CONCAT_QUERY } from '../modules/local/locidex/concat/main'
-include { LOCIDEX_CONCAT as LOCIDEX_CONCAT_REF   } from '../modules/local/locidex/concat/main'
-include { PROFILE_DISTS                          } from '../modules/local/profile_dists/main'
-include { PROCESS_OUTPUT                         } from '../modules/local/process_output/main'
-include { APPEND_METADATA                        } from '../modules/local/append_metadata/main'
+include { WRITE_METADATA                           } from '../modules/local/write/main'
+include { COPY_FILE                                } from '../modules/local/copyFile/main'
+include { LOCIDEX_MERGE as LOCIDEX_MERGE_REF       } from '../modules/local/locidex/merge/main'
+include { LOCIDEX_MERGE as LOCIDEX_MERGE_QUERY     } from '../modules/local/locidex/merge/main'
+include { LOCIDEX_CONCAT as LOCIDEX_CONCAT_QUERY   } from '../modules/local/locidex/concat/main'
+include { LOCIDEX_CONCAT as LOCIDEX_CONCAT_REF     } from '../modules/local/locidex/concat/main'
+include { PROFILE_DISTS                            } from '../modules/local/profile_dists/main'
+include { PROCESS_OUTPUT as PROCESS_OUTPUT_LARGEST } from '../modules/local/process_output/main'
+include { PROCESS_OUTPUT as PROCESS_OUTPUT_OTHER   } from '../modules/local/process_output/main'
+include { APPEND_METADATA                          } from '../modules/local/append_metadata/main'
 
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -305,8 +306,14 @@ workflow FASTMATCH {
         }
     }
 
-    threshold_values_channel = channel.fromList(threshold_values)
-    threshold_labels_channel = channel.fromList(threshold_labels)
+    largest_threshold_value = threshold_values.removeLast()
+    largest_threshold_label = threshold_labels.removeLast()
+
+    largest_threshold_value_channel = channel.value(largest_threshold_value)
+    largest_threshold_label_channel = channel.value(largest_threshold_label)
+
+    other_threshold_values_channel = channel.fromList(threshold_values)
+    other_threshold_labels_channel = channel.fromList(threshold_labels)
 
     // Options related to profile dists
     mapping_format = Channel.value("pairwise")
@@ -317,9 +324,13 @@ workflow FASTMATCH {
     // Append metadata to references:
     distances_metadata = APPEND_METADATA(distances.results, metadata_rows, metadata_headers).distances.first() // .first() converts the single item channel into a value channel that won't be exhausted
 
-    // Process the output:
-    processed_output = PROCESS_OUTPUT(distances_metadata, threshold_values_channel, threshold_labels_channel)
-    ch_versions = ch_versions.mix(processed_output.versions)
+    // Process the largest threshold output (always 1 threshold):
+    process_output_largest = PROCESS_OUTPUT_LARGEST(distances_metadata, largest_threshold_value_channel, largest_threshold_label_channel, true)
+    ch_versions = ch_versions.mix(process_output_largest.versions)
+
+    // Process the other threshold outputs (0 to many thresholds)
+    process_output_other = PROCESS_OUTPUT_OTHER(distances_metadata, other_threshold_values_channel, other_threshold_labels_channel, false)
+    ch_versions = ch_versions.mix(process_output_other.versions)
 
     CUSTOM_DUMPSOFTWAREVERSIONS (
         ch_versions.unique().collectFile(name: 'collated_versions.yml')

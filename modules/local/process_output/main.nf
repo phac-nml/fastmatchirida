@@ -9,6 +9,7 @@ process PROCESS_OUTPUT {
     path distances
     val threshold
     val threshold_label
+    val largest // bool: whether or not this execution represents the largest threshold of all thresholds
 
     output:
     path "*fastmatch_*.tsv", emit: tsv
