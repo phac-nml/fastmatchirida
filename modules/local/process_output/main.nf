@@ -27,7 +27,8 @@ process PROCESS_OUTPUT {
     process_output.py \\
         $args \\
         --input $distances \\
-        --threshold $threshold
+        --threshold $threshold \\
+        --threshold_label $threshold_label
 
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":

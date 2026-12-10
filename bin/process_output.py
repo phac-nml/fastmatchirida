@@ -54,6 +54,22 @@ class Metadata(Enum):
     # Values:
     COMPLETED = "Completed"
 
+class ColumnNames():
+    """
+    Handles the dynamic naming of columns.
+    """
+
+    def __init__(self, threshold_label):
+        self.query_id_rename = Metadata.QUERY_ID_RENAME.value
+        self.status = Metadata.STATUS.value
+        self.top_samples = Metadata.TOP_SAMPLES.value + "_" + str(threshold_label)
+        self.matched_samples_count = Metadata.MATCHED_SAMPLES_COUNT.value + "_" + str(threshold_label)
+        self.threshold = Metadata.THRESHOLD.value
+        self.date = Metadata.DATE.value
+        self.code_match = Metadata.CODE_MATCH.value + "_" + str(threshold_label)
+        self.top_genomic_address = Metadata.TOP_GENOMIC_ADDRESS.value + "_" + str(threshold_label)
+        self.results_filename = Metadata.RESULTS_FILENAME.value
+
 class QuerySummary():
     """
     Summarizes information related to an individual query ID (ex: sample1),
@@ -178,7 +194,7 @@ def rename_columns(data):
 
     return renamed
 
-def process_scheduled_pipelines_data(data, query_ids, date_string, threshold, excel_path, top_samples_threshold):
+def process_scheduled_pipelines_data(data, query_ids, date_string, threshold, threshold_label, excel_path, top_samples_threshold):
     # Check that the necessary metadata exists:
     headers = data.columns.values
 
@@ -198,6 +214,7 @@ def process_scheduled_pipelines_data(data, query_ids, date_string, threshold, ex
         raise Exception("The number of closest samples to maintain must be a non-negative integer.")
 
     summaries = {}
+    output_column_names = ColumnNames(threshold_label)
 
     # Rename columns to remove spaces for upcoming .itertuples() call:
     data = rename_columns(data)
@@ -225,39 +242,39 @@ def process_scheduled_pipelines_data(data, query_ids, date_string, threshold, ex
                                summary.generate_closest_national_outbreak_codes()))
 
     processed_data = pd.DataFrame.from_records(summaries_data,
-                                               columns=[Metadata.QUERY_ID_RENAME.value,
-                                                        Metadata.TOP_SAMPLES.value,
-                                                        Metadata.MATCHED_SAMPLES_COUNT.value,
-                                                        Metadata.TOP_GENOMIC_ADDRESS.value,
-                                                        Metadata.CODE_MATCH.value])
+                                               columns=[output_column_names.query_id_rename,
+                                                        output_column_names.top_samples,
+                                                        output_column_names.matched_samples_count,
+                                                        output_column_names.top_genomic_address,
+                                                        output_column_names.code_match])
 
     # Insert date:
     processed_data.insert(len(processed_data.columns),
-                          Metadata.DATE.value, date_string)
+                          output_column_names.date, date_string)
 
     # Insert status:
     processed_data.insert(len(processed_data.columns),
-                          Metadata.STATUS.value, Metadata.COMPLETED.value)
+                          output_column_names.status, Metadata.COMPLETED.value)
 
     # Insert threshold:
     processed_data.insert(len(processed_data.columns),
-                          Metadata.THRESHOLD.value, threshold)
-    processed_data[Metadata.THRESHOLD.value] = processed_data[Metadata.THRESHOLD.value].astype(pd.Float64Dtype())
-    processed_data[Metadata.THRESHOLD.value] = processed_data[Metadata.THRESHOLD.value].round(FLOAT_PRECISION)
+                          output_column_names.threshold, threshold)
+    processed_data[output_column_names.threshold] = processed_data[output_column_names.threshold].astype(pd.Float64Dtype())
+    processed_data[output_column_names.threshold] = processed_data[output_column_names.threshold].round(FLOAT_PRECISION)
 
     # Insert results file location:
     processed_data.insert(len(processed_data.columns),
-                          Metadata.RESULTS_FILENAME.value, excel_path)
+                          output_column_names.results_filename, excel_path)
 
-    columns = [Metadata.QUERY_ID_RENAME.value,
-               Metadata.STATUS.value,
-               Metadata.TOP_SAMPLES.value,
-               Metadata.MATCHED_SAMPLES_COUNT.value,
-               Metadata.THRESHOLD.value,
-               Metadata.DATE.value,
-               Metadata.CODE_MATCH.value,
-               Metadata.TOP_GENOMIC_ADDRESS.value,
-               Metadata.RESULTS_FILENAME.value]
+    columns = [output_column_names.query_id_rename,
+               output_column_names.status,
+               output_column_names.top_samples,
+               output_column_names.matched_samples_count,
+               output_column_names.threshold,
+               output_column_names.date,
+               output_column_names.code_match,
+               output_column_names.top_genomic_address,
+               output_column_names.results_filename]
 
     processed_data = processed_data.reindex(columns=columns)
 
@@ -288,6 +305,23 @@ def main(argv=None):
         help="distance threshold to be included in output",
         default=None,
         required=True,
+    )
+
+    # This is necessary because Nextflow automatically casts some inputs from
+    # String to Integer or Number, and because we don't want the String
+    # reprentation of an integer threshold to have problems. For example, when
+    # converting an Integer (ex: 10), contained in a String (ex:"5,10,15"),
+    # converted to a Number (ex: 10.0), and then converting back to a
+    # String ("10.0"). There are also some problems with float representation
+    # (ex: 1.7 -> 1.70000000002) that this tries to avoid.
+    parser.add_argument(
+        "--threshold_label",
+        action="store",
+        dest="threshold_label",
+        type=str,
+        help="the string representation of the threshold",
+        default=None,
+        required=False,
     )
 
     parser.add_argument(
@@ -337,9 +371,14 @@ def main(argv=None):
 
     input = Path(args.input)
     threshold = args.threshold
+    threshold_label = args.threshold_label
     date_string = args.date_string
     output_string = args.output
     top_samples_threshold = args.top_samples_threshold
+
+    # Use the string representation of threshold if the label is not provided.
+    if threshold_label == None:
+        threshold_label = str(threshold)
 
     tsv_path = Path(output_string + ".tsv")
     excel_path = Path(output_string + ".xlsx")
@@ -362,7 +401,7 @@ def main(argv=None):
     data = data[data[Metadata.DISTANCE.value] <= threshold]
 
     if args.scheduled:
-        scheduled_data = process_scheduled_pipelines_data(data, query_ids, date_string, threshold, excel_path, top_samples_threshold)
+        scheduled_data = process_scheduled_pipelines_data(data, query_ids, date_string, threshold, threshold_label, excel_path, top_samples_threshold)
         scheduled_data.to_csv(scheduled_path, sep="\t", index=False)
 
     data.to_csv(tsv_path, sep="\t", index=False)
