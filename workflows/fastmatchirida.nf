@@ -37,6 +37,7 @@ include { PROFILE_DISTS                            } from '../modules/local/prof
 include { PROCESS_OUTPUT as PROCESS_OUTPUT_LARGEST } from '../modules/local/process_output/main'
 include { PROCESS_OUTPUT as PROCESS_OUTPUT_OTHER   } from '../modules/local/process_output/main'
 include { APPEND_METADATA                          } from '../modules/local/append_metadata/main'
+include { COMBINE_RESULTS                          } from '../modules/local/combine_results/main'
 
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -331,6 +332,10 @@ workflow FASTMATCH {
     // Process the other threshold outputs (0 to many thresholds)
     process_output_other = PROCESS_OUTPUT_OTHER(distances_metadata, other_threshold_values_channel, other_threshold_labels_channel, false)
     ch_versions = ch_versions.mix(process_output_other.versions)
+
+    // Combine results
+    results_files = process_output_largest.scheduled.concat(process_output_other.scheduled).collect()
+    combined_results = COMBINE_RESULTS(results_files)
 
     CUSTOM_DUMPSOFTWAREVERSIONS (
         ch_versions.unique().collectFile(name: 'collated_versions.yml')

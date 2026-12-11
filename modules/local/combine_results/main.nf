@@ -17,12 +17,13 @@ process COMBINE_RESULTS {
 
     script:
     def args = task.ext.args ?: ''
+    def input_argument = results.join(" ")
 
     """
     combine_results.py \\
         $args \\
-        --input $distances \\
-        --output combined.tsv
+        --input $input_argument \\
+        --output combined
 
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":
