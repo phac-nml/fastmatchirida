@@ -68,7 +68,8 @@ def main(argv=None):
 
     result = data[[Metadata.QUERY_ID.value,
                    Metadata.STATUS.value,
-                   Metadata.DATE.value]]
+                   Metadata.DATE.value,
+                   Metadata.RESULTS_FILENAME.value]]
 
     for input in inputs:
         data = pd.read_csv(input, sep="\t", dtype=types, keep_default_na=False)

@@ -27,8 +27,8 @@ nextflow_pipeline {
             assert path("$launchDir/results/append/distances_and_metadata.tsv").exists()
             assert path("$launchDir/results/locidex/concat/query/profile_concat_query.tsv").exists()
             assert path("$launchDir/results/locidex/concat/reference/profile_concat_ref.tsv").exists()
-            assert path("$launchDir/results/process/fastmatch.tsv").exists()
-            assert path("$launchDir/results/process/fastmatch.xlsx").exists()
+            assert path("$launchDir/results/process_largest/fastmatch_1.tsv").exists()
+            assert path("$launchDir/results/process_largest/fastmatch_1.xlsx").exists()
             assert path("$launchDir/results/distances/profile_dists.results.tsv").exists()
         }
     }
@@ -57,8 +57,8 @@ nextflow_pipeline {
             assert path("$launchDir/results/append/distances_and_metadata.tsv").exists()
             assert path("$launchDir/results/locidex/concat/query/profile_concat_query.tsv").exists()
             assert path("$launchDir/results/locidex/concat/reference/profile_concat_ref.tsv").exists()
-            assert path("$launchDir/results/process/PREFIX_fastmatch.tsv").exists()
-            assert path("$launchDir/results/process/PREFIX_fastmatch.xlsx").exists()
+            assert path("$launchDir/results/process_largest/PREFIX_fastmatch_1.tsv").exists()
+            assert path("$launchDir/results/process_largest/PREFIX_fastmatch_1.xlsx").exists()
             assert path("$launchDir/results/distances/profile_dists.results.tsv").exists()
         }
     }
@@ -89,24 +89,24 @@ nextflow_pipeline {
             assert path("$launchDir/results/locidex/concat/reference/profile_concat_ref.tsv").exists()
             assert path("$launchDir/results/distances/profile_dists.results.tsv").exists()
 
-            def filepaths = path("$launchDir/results/process/").list()
+            def filepaths = path("$launchDir/results/process_largest/").list()
 
             // FASTMATCH TSV
-            def fastmatch_tsv_path = filepaths.find(filepath -> filepath.toString().endsWith("fastmatch.tsv"))
+            def fastmatch_tsv_path = filepaths.find(filepath -> filepath.toString().endsWith("fastmatch_1.tsv"))
             assert fastmatch_tsv_path != null
 
             def fastmatch_tsv_path_last_element = fastmatch_tsv_path.getName(fastmatch_tsv_path.getNameCount() - 1)
-            // Example: 2026-03-31T1454Z_fastmatch.tsv
-            def fastmatch_tsv_regex = /\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch\.tsv/
+            // Example: 2026-03-31T1454Z_fastmatch_1.tsv
+            def fastmatch_tsv_regex = /\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_1\.tsv/
             assert fastmatch_tsv_path_last_element.toString().matches(fastmatch_tsv_regex)
 
             // FASTMATCH XLSX
-            def fastmatch_xlsx_path = filepaths.find(filepath -> filepath.toString().endsWith("fastmatch.xlsx"))
+            def fastmatch_xlsx_path = filepaths.find(filepath -> filepath.toString().endsWith("fastmatch_1.xlsx"))
             assert fastmatch_xlsx_path != null
 
             def fastmatch_xlsx_path_last_element = fastmatch_xlsx_path.getName(fastmatch_xlsx_path.getNameCount() - 1)
-            // Example: 2026-03-31T1454Z_fastmatch.xlsx
-            def fastmatch_xlsx_regex = /\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch\.xlsx/
+            // Example: 2026-03-31T1454Z_fastmatch_1.xlsx
+            def fastmatch_xlsx_regex = /\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_1\.xlsx/
             assert fastmatch_xlsx_path_last_element.toString().matches(fastmatch_xlsx_regex)
         }
     }
@@ -137,24 +137,24 @@ nextflow_pipeline {
             assert path("$launchDir/results/locidex/concat/reference/profile_concat_ref.tsv").exists()
             assert path("$launchDir/results/distances/profile_dists.results.tsv").exists()
 
-            def filepaths = path("$launchDir/results/process/").list()
+            def filepaths = path("$launchDir/results/process_largest/").list()
 
             // FASTMATCH TSV
-            def fastmatch_tsv_path = filepaths.find(filepath -> filepath.toString().endsWith("fastmatch.tsv"))
+            def fastmatch_tsv_path = filepaths.find(filepath -> filepath.toString().endsWith("fastmatch_1.tsv"))
             assert fastmatch_tsv_path != null
 
             def fastmatch_tsv_path_last_element = fastmatch_tsv_path.getName(fastmatch_tsv_path.getNameCount() - 1)
-            // Example: PREFIX_2026-03-31T1454Z_fastmatch.tsv
-            def fastmatch_tsv_regex = /PREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch\.tsv/
+            // Example: PREFIX_2026-03-31T1454Z_fastmatch_1.tsv
+            def fastmatch_tsv_regex = /PREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_1\.tsv/
             assert fastmatch_tsv_path_last_element.toString().matches(fastmatch_tsv_regex)
 
             // FASTMATCH XLSX
-            def fastmatch_xlsx_path = filepaths.find(filepath -> filepath.toString().endsWith("fastmatch.xlsx"))
+            def fastmatch_xlsx_path = filepaths.find(filepath -> filepath.toString().endsWith("fastmatch_1.xlsx"))
             assert fastmatch_xlsx_path != null
 
             def fastmatch_xlsx_path_last_element = fastmatch_xlsx_path.getName(fastmatch_xlsx_path.getNameCount() - 1)
-            // Example: PREFIX_2026-03-31T1454Z_fastmatch.xlsx
-            def fastmatch_xlsx_regex = /PREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch\.xlsx/
+            // Example: PREFIX_2026-03-31T1454Z_fastmatch_1.xlsx
+            def fastmatch_xlsx_regex = /PREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_1\.xlsx/
             assert fastmatch_xlsx_path_last_element.toString().matches(fastmatch_xlsx_regex)
         }
     }
