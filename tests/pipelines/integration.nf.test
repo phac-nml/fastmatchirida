@@ -1512,7 +1512,6 @@ nextflow_pipeline {
     }
 
     test("Multiple thresholds") {
-        tag "pipeline_basic"
         tag "multiple_thresholds"
         tag "multiple_thresholds_basic"
 
@@ -1649,7 +1648,6 @@ nextflow_pipeline {
     }
 
     test("Multiple thresholds: mixed type and order") {
-        tag "pipeline_basic"
         tag "multiple_thresholds"
         tag "multiple_thresholds_mixed_type_order"
 
@@ -1782,6 +1780,55 @@ nextflow_pipeline {
             assert iridanext_global.findAll { it.path == "process_other/fastmatch_2.0.tsv" }.size() == 1
             assert iridanext_global.findAll { it.path == "process_other/fastmatch_1.xlsx" }.size() == 1
             assert iridanext_global.findAll { it.path == "process_other/fastmatch_1.tsv" }.size() == 1
+        }
+    }
+
+    test("Multiple thresholds: negative") {
+        tag "multiple_thresholds"
+        tag "multiple_thresholds_negative"
+
+        when {
+            params {
+                input = "$baseDir/tests/data/samplesheets/basic.csv"
+                outdir = "results"
+
+                pd_distm = "hamming"
+                multiple_thresholds = "1,-2,3"
+            }
+        }
+
+        then {
+            assert workflow.success == false
+
+            def combined_stdout = workflow.stdout.join(",")
+            assert combined_stdout.contains("JSON did not match schema") == false
+            assert combined_stdout.contains("ERROR ~ ERROR: Validation of pipeline parameters failed!")
+            
+            def combined_stderr = workflow.stderr.join(",")
+            assert combined_stderr.contains("--multiple_thresholds: string [1,-2,3] does not match pattern")
+        }
+    }
+
+    test("Multiple thresholds: scaled distances, threshold over 100") {
+        tag "multiple_thresholds"
+        tag "multiple_thresholds_scaled_over_100"
+
+        when {
+            params {
+                input = "$baseDir/tests/data/samplesheets/basic.csv"
+                outdir = "results"
+
+                pd_distm = "scaled"
+                multiple_thresholds = "0,100,110"
+            }
+        }
+
+        then {
+            assert workflow.success == false
+
+            def combined_stdout = workflow.stdout.join(",")
+            assert combined_stdout.contains("JSON did not match schema") == false
+            assert combined_stdout.contains("'--pd_distm scaled' is set, but one or more thresholds ([0.0, 100.0, 110.0]) were outside of range [0, 100].")
         }
     }
 }

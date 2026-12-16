@@ -258,9 +258,7 @@ def process_scheduled_pipelines_data(data, query_ids, date_string, threshold, th
 
     # Insert threshold:
     processed_data.insert(len(processed_data.columns),
-                          output_column_names.threshold, threshold)
-    processed_data[output_column_names.threshold] = processed_data[output_column_names.threshold].astype(pd.Float64Dtype())
-    processed_data[output_column_names.threshold] = processed_data[output_column_names.threshold].round(FLOAT_PRECISION)
+                          output_column_names.threshold, threshold_label)
 
     # Insert results file location:
     processed_data.insert(len(processed_data.columns),

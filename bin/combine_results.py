@@ -91,6 +91,7 @@ def main(argv=None):
         result = result.join(data)
 
     # Insert thresholds:
+    thresholds.sort(key=lambda threshold: float(threshold)) # Sort as though they were floats, but keep as strings.
     thresholds_string = ",".join(thresholds)
     result.insert(len(result.columns), Metadata.THRESHOLD.value, thresholds_string)
 
