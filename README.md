@@ -45,6 +45,8 @@ When large samplesheets are provided to LOCIDEX, they are split-up, into batches
 
 A distance threshold parameter may be used to constrain the maximum distances between reported sample pairs in the final reports. This can be accomplished by specifying `--threshold DISTANCE`, where `DISTANCE` is a non-negative integer when using Hamming distances or a float between [0.0, 100.0] when using scaled distances. See below for more information on these distance methods.
 
+Multiple distance thresholds may be provided with the `--multiple_thresholds` parameter. For example: `--multiple_thresholds 5,10,15`. Thresholds must either be all non-negative integers when using Hamming distances or all floats between [0.0, 100.0] when using scaled distances.
+
 ## Distance Methods
 
 The distance measurement used can be one of two methods: Hamming or scaled.
