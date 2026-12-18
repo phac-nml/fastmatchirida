@@ -19,7 +19,7 @@
                     "locidex": "0.4.0"
                 },
                 "PROCESS_OUTPUT_LARGEST": {
-                    "process_output": "0.1.0"
+                    "process_output": "0.2.0"
                 },
                 "PROFILE_DISTS": {
                     "profile_dists": "1.0.10"
@@ -83,6 +83,6 @@
             "nf-test": "0.9.3",
             "nextflow": "25.10.0"
         },
-        "timestamp": "2026-12-14T14:10:53.523198885"
+        "timestamp": "2026-12-18T10:28:23.900691153"
     }
 }

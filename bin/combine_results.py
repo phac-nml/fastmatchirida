@@ -23,6 +23,25 @@ class Metadata(Enum):
     TOP_GENOMIC_ADDRESS = "fastmatch_top_genomic_address"
     RESULTS_FILENAME = "fastmatch_results_filename"
 
+def join_data(frame, thresholds, data):
+    headers = data.columns.values
+    threshold = data[Metadata.THRESHOLD.value][0]
+    thresholds.append(str(threshold))
+
+    fastmatch_top_samples_header = next(header for header in headers if Metadata.TOP_SAMPLES.value in header)
+    fastmatch_matched_samples_count_header = next(header for header in headers if Metadata.MATCHED_SAMPLES_COUNT.value in header)
+    fastmatch_code_match_header = next(header for header in headers if Metadata.CODE_MATCH.value in header)
+    fastmatch_top_genomic_address_header = next(header for header in headers if Metadata.TOP_GENOMIC_ADDRESS.value in header)
+
+    columns_to_keep = [fastmatch_top_samples_header,
+                        fastmatch_matched_samples_count_header,
+                        fastmatch_code_match_header,
+                        fastmatch_top_genomic_address_header]
+
+    data = data[columns_to_keep]
+
+    return frame.join(data)
+
 def main(argv=None):
 
     parser = argparse.ArgumentParser(
@@ -71,24 +90,13 @@ def main(argv=None):
                    Metadata.DATE.value,
                    Metadata.RESULTS_FILENAME.value]]
 
-    for input in inputs:
+    # Combine the first input:
+    result = join_data(result, thresholds, data)
+
+    # Combine remaining inputs:
+    for input in inputs[1:]:
         data = pd.read_csv(input, sep="\t", dtype=types, keep_default_na=False)
-        headers = data.columns.values
-        threshold = data[Metadata.THRESHOLD.value][0]
-        thresholds.append(str(threshold))
-
-        fastmatch_top_samples_header = next(header for header in headers if Metadata.TOP_SAMPLES.value in header)
-        fastmatch_matched_samples_count_header = next(header for header in headers if Metadata.MATCHED_SAMPLES_COUNT.value in header)
-        fastmatch_code_match_header = next(header for header in headers if Metadata.CODE_MATCH.value in header)
-        fastmatch_top_genomic_address_header = next(header for header in headers if Metadata.TOP_GENOMIC_ADDRESS.value in header)
-
-        columns_to_keep = [fastmatch_top_samples_header,
-                           fastmatch_matched_samples_count_header,
-                           fastmatch_code_match_header,
-                           fastmatch_top_genomic_address_header]
-
-        data = data[columns_to_keep]
-        result = result.join(data)
+        result = join_data(result, thresholds, data)
 
     # Insert thresholds:
     thresholds.sort(key=lambda threshold: float(threshold)) # Sort as though they were floats, but keep as strings.
