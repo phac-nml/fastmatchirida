@@ -27,7 +27,7 @@ process COMBINE_RESULTS {
 
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":
-        process_output : 0.1.0
+        combine_results : 0.1.0
     END_VERSIONS
     """
 }
