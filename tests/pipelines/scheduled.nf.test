@@ -1754,14 +1754,14 @@ nextflow_pipeline {
 
         when {
             params {
-                input = "$baseDir/tests/data/samplesheets/scheduled_basic.csv"
+                input = "$baseDir/tests/data/samplesheets/scheduled_multiple_thresholds.csv"
                 outdir = "results"
 
                 output_type = "scheduled"
 
                 pd_distm = "hamming"
                 threshold = 10  // Should be ignored for multiple_thresholds
-                multiple_thresholds = "5,10,15"
+                multiple_thresholds = "1,2,3"
                 fastmatch_top_samples_threshold = 5
 
                 output_prefix = "PREFIX_"
@@ -1787,119 +1787,115 @@ nextflow_pipeline {
             def filepaths_largest = path("$launchDir/results/process_largest/").list()
             def filepaths_other = path("$launchDir/results/process_other/").list()
 
-            // FastMatch TSV: Largest (15)
-            def fastmatch_tsv_path_15 = filepaths_largest.find(filepath -> filepath.toString().endsWith("fastmatch_15.tsv"))
-            assert fastmatch_tsv_path_15 != null
+            // FastMatch TSV: Largest (3)
+            def fastmatch_tsv_path_3 = filepaths_largest.find(filepath -> filepath.toString().endsWith("fastmatch_3.tsv"))
+            assert fastmatch_tsv_path_3 != null
 
-            def fastmatch_tsv_path_last_element_15 = fastmatch_tsv_path_15.getName(fastmatch_tsv_path_15.getNameCount() - 1)
-            // Example: PREFIX_2026-03-31T1454Z_fastmatch_15.tsv
-            def fastmatch_tsv_regex_15 = /PREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_15\.tsv/
-            assert fastmatch_tsv_path_last_element_15.toString().matches(fastmatch_tsv_regex_15)
+            def fastmatch_tsv_path_last_element_3 = fastmatch_tsv_path_3.getName(fastmatch_tsv_path_3.getNameCount() - 1)
+            // Example: PREFIX_2026-03-31T1454Z_fastmatch_3.tsv
+            def fastmatch_tsv_regex_3 = /PREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_3\.tsv/
+            assert fastmatch_tsv_path_last_element_3.toString().matches(fastmatch_tsv_regex_3)
 
-            // FastMatch TSV: Other (10)
-            def fastmatch_tsv_path_10 = filepaths_other.find(filepath -> filepath.toString().endsWith("fastmatch_10.tsv"))
-            assert fastmatch_tsv_path_10 != null
+            // FastMatch TSV: Other (2)
+            def fastmatch_tsv_path_2 = filepaths_other.find(filepath -> filepath.toString().endsWith("fastmatch_2.tsv"))
+            assert fastmatch_tsv_path_2 != null
 
-            def fastmatch_tsv_path_last_element_10 = fastmatch_tsv_path_10.getName(fastmatch_tsv_path_10.getNameCount() - 1)
-            // Example: PREFIX_2026-03-31T1454Z_fastmatch_10.tsv
-            def fastmatch_tsv_regex_10 = /PREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_10\.tsv/
-            assert fastmatch_tsv_path_last_element_10.toString().matches(fastmatch_tsv_regex_10)
+            def fastmatch_tsv_path_last_element_2 = fastmatch_tsv_path_2.getName(fastmatch_tsv_path_2.getNameCount() - 1)
+            // Example: PREFIX_2026-03-31T1454Z_fastmatch_2.tsv
+            def fastmatch_tsv_regex_2 = /PREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_2\.tsv/
+            assert fastmatch_tsv_path_last_element_2.toString().matches(fastmatch_tsv_regex_2)
 
-            // FastMatch TSV: Other (5)
-            def fastmatch_tsv_path_5 = filepaths_other.find(filepath -> filepath.toString().endsWith("fastmatch_5.tsv"))
-            assert fastmatch_tsv_path_5 != null
+            // FastMatch TSV: Other (1)
+            def fastmatch_tsv_path_1 = filepaths_other.find(filepath -> filepath.toString().endsWith("fastmatch_1.tsv"))
+            assert fastmatch_tsv_path_1 != null
 
-            def fastmatch_tsv_path_last_element_5 = fastmatch_tsv_path_5.getName(fastmatch_tsv_path_5.getNameCount() - 1)
-            // Example: PREFIX_2026-03-31T1454Z_fastmatch_5.tsv
-            def fastmatch_tsv_regex_5 = /PREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_5\.tsv/
-            assert fastmatch_tsv_path_last_element_5.toString().matches(fastmatch_tsv_regex_5)
+            def fastmatch_tsv_path_last_element_1 = fastmatch_tsv_path_1.getName(fastmatch_tsv_path_1.getNameCount() - 1)
+            // Example: PREFIX_2026-03-31T1454Z_fastmatch_1.tsv
+            def fastmatch_tsv_regex_1 = /PREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_1\.tsv/
+            assert fastmatch_tsv_path_last_element_1.toString().matches(fastmatch_tsv_regex_1)
 
             // FastMatch XLSX
-            def fastmatch_xlsx_path = filepaths_largest.find(filepath -> filepath.toString().endsWith("fastmatch_15.xlsx"))
+            def fastmatch_xlsx_path = filepaths_largest.find(filepath -> filepath.toString().endsWith("fastmatch_3.xlsx"))
             assert fastmatch_xlsx_path != null
 
             def fastmatch_xlsx_path_last_element = fastmatch_xlsx_path.getName(fastmatch_xlsx_path.getNameCount() - 1)
-            // Example: PREFIX_2026-03-31T1454Z_fastmatch_10.xlsx
-            def fastmatch_xlsx_regex = /PREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_15\.xlsx/
+            // Example: PREFIX_2026-03-31T1454Z_fastmatch_2.xlsx
+            def fastmatch_xlsx_regex = /PREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_3\.xlsx/
             assert fastmatch_xlsx_path_last_element.toString().matches(fastmatch_xlsx_regex)
 
-            // Scheduled TSV (15)
-            def scheduled_tsv_path_15 = filepaths_largest.find(filepath -> filepath.toString().endsWith("fastmatch_15.scheduled.tsv"))
-            assert scheduled_tsv_path_15 != null
+            // Scheduled TSV (3)
+            def scheduled_tsv_path_3 = filepaths_largest.find(filepath -> filepath.toString().endsWith("fastmatch_3.scheduled.tsv"))
+            assert scheduled_tsv_path_3 != null
 
-            def scheduled_tsv_path_last_element_15 = scheduled_tsv_path_15.getName(scheduled_tsv_path_15.getNameCount() - 1)
-            // Example: PREFIX_2026-03-31T1454Z_fastmatch_15.scheduled.tsv
-            def scheduled_tsv_regex = /PREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_15\.scheduled\.tsv/
-            assert scheduled_tsv_path_last_element_15.toString().matches(scheduled_tsv_regex)
+            def scheduled_tsv_path_last_element_3 = scheduled_tsv_path_3.getName(scheduled_tsv_path_3.getNameCount() - 1)
+            // Example: PREFIX_2026-03-31T1454Z_fastmatch_3.scheduled.tsv
+            def scheduled_tsv_regex = /PREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_3\.scheduled\.tsv/
+            assert scheduled_tsv_path_last_element_3.toString().matches(scheduled_tsv_regex)
 
-            def lines = scheduled_tsv_path_15.text.split("\n")
-            assert lines[0] == "query_id\tfastmatch_status\tfastmatch_top_samples_15\tfastmatch_matched_samples_count_15\tfastmatch_threshold\tfastmatch_date\tfastmatch_code_match_15\tfastmatch_top_genomic_address_15\tfastmatch_results_filename"
+            def lines = scheduled_tsv_path_3.text.split("\n")
+            assert lines[0] == "query_id\tfastmatch_status\tfastmatch_top_samples_3\tfastmatch_matched_samples_count_3\tfastmatch_threshold\tfastmatch_date\tfastmatch_code_match_3\tfastmatch_top_genomic_address_3\tfastmatch_results_filename"
 
-            def sample1_regex = /sample1\tCompleted\tsample1,sample2,sample3\t3\t15\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3\t1.1.1.1,1.1.1.2,2.3.4.5\tPREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_15.xlsx/
+            def sample1_regex = /sample1\tCompleted\tsample1,sample3,sample5\t3\t3\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,3,5\t1.1.1.1,2.3.4.5,5.5.5.5\tPREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_3.xlsx/
             assert lines[1].matches(sample1_regex)
 
-            def sample2_regex = /sample2\tCompleted\tsample2,sample1,sample3\t3\t15\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3\t1.1.1.2,1.1.1.1,2.3.4.5\tPREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_15.xlsx/
-            assert lines[2].matches(sample2_regex)
+            def sample5_regex = /sample5\tCompleted\tsample5,sample1,sample3\t3\t3\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,3,5\t5.5.5.5,1.1.1.1,2.3.4.5\tPREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_3.xlsx/
+            assert lines[2].matches(sample5_regex)
 
-            // Scheduled TSV (10)
-            def scheduled_tsv_path_10 = filepaths_other.find(filepath -> filepath.toString().endsWith("fastmatch_10.scheduled.tsv"))
-            assert scheduled_tsv_path_10 != null
+            // Scheduled TSV (2)
+            def scheduled_tsv_path_2 = filepaths_other.find(filepath -> filepath.toString().endsWith("fastmatch_2.scheduled.tsv"))
+            assert scheduled_tsv_path_2 != null
 
-            def scheduled_tsv_path_last_element_10 = scheduled_tsv_path_10.getName(scheduled_tsv_path_10.getNameCount() - 1)
-            // Example: PREFIX_2026-03-31T1454Z_fastmatch_10.scheduled.tsv
-            scheduled_tsv_regex = /PREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_10\.scheduled\.tsv/
-            assert scheduled_tsv_path_last_element_10.toString().matches(scheduled_tsv_regex)
+            def scheduled_tsv_path_last_element_2 = scheduled_tsv_path_2.getName(scheduled_tsv_path_2.getNameCount() - 1)
+            // Example: PREFIX_2026-03-31T1454Z_fastmatch_2.scheduled.tsv
+            scheduled_tsv_regex = /PREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_2\.scheduled\.tsv/
+            assert scheduled_tsv_path_last_element_2.toString().matches(scheduled_tsv_regex)
 
-            lines = scheduled_tsv_path_10.text.split("\n")
-            assert lines[0] == "query_id\tfastmatch_status\tfastmatch_top_samples_10\tfastmatch_matched_samples_count_10\tfastmatch_threshold\tfastmatch_date\tfastmatch_code_match_10\tfastmatch_top_genomic_address_10\tfastmatch_results_filename"
+            lines = scheduled_tsv_path_2.text.split("\n")
+            assert lines[0] == "query_id\tfastmatch_status\tfastmatch_top_samples_2\tfastmatch_matched_samples_count_2\tfastmatch_threshold\tfastmatch_date\tfastmatch_code_match_2\tfastmatch_top_genomic_address_2\tfastmatch_results_filename"
 
-            sample1_regex = /sample1\tCompleted\tsample1,sample2,sample3\t3\t10\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3\t1.1.1.1,1.1.1.2,2.3.4.5\tPREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_10.xlsx/
+            sample1_regex = /sample1\tCompleted\tsample1,sample3,sample5\t3\t2\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,3,5\t1.1.1.1,2.3.4.5,5.5.5.5\tPREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_2.xlsx/
             assert lines[1].matches(sample1_regex)
 
-            sample2_regex = /sample2\tCompleted\tsample2,sample1,sample3\t3\t10\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3\t1.1.1.2,1.1.1.1,2.3.4.5\tPREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_10.xlsx/
-            assert lines[2].matches(sample2_regex)
+            sample5_regex = /sample5\tCompleted\tsample5,sample1\t2\t2\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,5\t5.5.5.5,1.1.1.1\tPREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_2.xlsx/
+            assert lines[2].matches(sample5_regex)
 
-            // Scheduled TSV (5)
-            def scheduled_tsv_path_5 = filepaths_other.find(filepath -> filepath.toString().endsWith("fastmatch_5.scheduled.tsv"))
-            assert scheduled_tsv_path_5 != null
+            // Scheduled TSV (1)
+            def scheduled_tsv_path_1 = filepaths_other.find(filepath -> filepath.toString().endsWith("fastmatch_1.scheduled.tsv"))
+            assert scheduled_tsv_path_1 != null
 
-            def scheduled_tsv_path_last_element_5 = scheduled_tsv_path_5.getName(scheduled_tsv_path_5.getNameCount() - 1)
-            // Example: PREFIX_2026-03-31T1454Z_fastmatch_5.scheduled.tsv
-            scheduled_tsv_regex = /PREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_5\.scheduled\.tsv/
-            assert scheduled_tsv_path_last_element_5.toString().matches(scheduled_tsv_regex)
+            def scheduled_tsv_path_last_element_1 = scheduled_tsv_path_1.getName(scheduled_tsv_path_1.getNameCount() - 1)
+            // Example: PREFIX_2026-03-31T1454Z_fastmatch_1.scheduled.tsv
+            scheduled_tsv_regex = /PREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_1\.scheduled\.tsv/
+            assert scheduled_tsv_path_last_element_1.toString().matches(scheduled_tsv_regex)
 
-            lines = scheduled_tsv_path_5.text.split("\n")
-            assert lines[0] == "query_id\tfastmatch_status\tfastmatch_top_samples_5\tfastmatch_matched_samples_count_5\tfastmatch_threshold\tfastmatch_date\tfastmatch_code_match_5\tfastmatch_top_genomic_address_5\tfastmatch_results_filename"
+            lines = scheduled_tsv_path_1.text.split("\n")
+            assert lines[0] == "query_id\tfastmatch_status\tfastmatch_top_samples_1\tfastmatch_matched_samples_count_1\tfastmatch_threshold\tfastmatch_date\tfastmatch_code_match_1\tfastmatch_top_genomic_address_1\tfastmatch_results_filename"
 
-            sample1_regex = /sample1\tCompleted\tsample1,sample2,sample3\t3\t5\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3\t1.1.1.1,1.1.1.2,2.3.4.5\tPREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_5.xlsx/
+            sample1_regex = /sample1\tCompleted\tsample1,sample3\t2\t1\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,3\t1.1.1.1,2.3.4.5\tPREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_1.xlsx/
             assert lines[1].matches(sample1_regex)
 
-            sample2_regex = /sample2\tCompleted\tsample2,sample1,sample3\t3\t5\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3\t1.1.1.2,1.1.1.1,2.3.4.5\tPREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_5.xlsx/
-            assert lines[2].matches(sample2_regex)
+            sample5_regex = /sample5\tCompleted\tsample5\t1\t1\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t5\t5.5.5.5\tPREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_1.xlsx/
+            assert lines[2].matches(sample5_regex)
 
-            assert fastmatch_tsv_path_15.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tgenomic_address_name\tnational_outbreak_code\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8\tmetadata_9\tmetadata_10\tmetadata_11\tmetadata_12\tmetadata_13\tmetadata_14\tmetadata_15\tmetadata_16")
-            assert fastmatch_tsv_path_15.text.contains("sample1\tsample1\tsample1\tsample1\t0\t1.1.1.1\t1")
-            assert fastmatch_tsv_path_15.text.contains("sample1\tsample1\tsample2\tsample2\t0\t1.1.1.2\t2")
-            assert fastmatch_tsv_path_15.text.contains("sample1\tsample1\tsample3\tsample3\t1\t2.3.4.5\t3")
-            assert fastmatch_tsv_path_15.text.contains("sample2\tsample2\tsample1\tsample1\t0\t1.1.1.1\t1")
-            assert fastmatch_tsv_path_15.text.contains("sample2\tsample2\tsample2\tsample2\t0\t1.1.1.2\t2")
-            assert fastmatch_tsv_path_15.text.contains("sample2\tsample2\tsample3\tsample3\t1\t2.3.4.5\t3")
+            assert fastmatch_tsv_path_3.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tgenomic_address_name\tnational_outbreak_code\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8\tmetadata_9\tmetadata_10\tmetadata_11\tmetadata_12\tmetadata_13\tmetadata_14\tmetadata_15\tmetadata_16")
+            assert fastmatch_tsv_path_3.text.contains("sample1\tsample1\tsample1\tsample1\t0\t1.1.1.1\t1")
+            assert fastmatch_tsv_path_3.text.contains("sample1\tsample1\tsample5\tsample5\t2\t5.5.5.5\t5")
+            assert fastmatch_tsv_path_3.text.contains("sample1\tsample1\tsample3\tsample3\t1\t2.3.4.5\t3")
+            assert fastmatch_tsv_path_3.text.contains("sample5\tsample5\tsample1\tsample1\t2\t1.1.1.1\t1")
+            assert fastmatch_tsv_path_3.text.contains("sample5\tsample5\tsample5\tsample5\t0\t5.5.5.5\t5")
+            assert fastmatch_tsv_path_3.text.contains("sample5\tsample5\tsample3\tsample3\t3\t2.3.4.5\t3")
 
-            assert fastmatch_tsv_path_10.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tgenomic_address_name\tnational_outbreak_code\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8\tmetadata_9\tmetadata_10\tmetadata_11\tmetadata_12\tmetadata_13\tmetadata_14\tmetadata_15\tmetadata_16")
-            assert fastmatch_tsv_path_10.text.contains("sample1\tsample1\tsample1\tsample1\t0\t1.1.1.1\t1")
-            assert fastmatch_tsv_path_10.text.contains("sample1\tsample1\tsample2\tsample2\t0\t1.1.1.2\t2")
-            assert fastmatch_tsv_path_10.text.contains("sample1\tsample1\tsample3\tsample3\t1\t2.3.4.5\t3")
-            assert fastmatch_tsv_path_10.text.contains("sample2\tsample2\tsample1\tsample1\t0\t1.1.1.1\t1")
-            assert fastmatch_tsv_path_10.text.contains("sample2\tsample2\tsample2\tsample2\t0\t1.1.1.2\t2")
-            assert fastmatch_tsv_path_10.text.contains("sample2\tsample2\tsample3\tsample3\t1\t2.3.4.5\t3")
+            assert fastmatch_tsv_path_2.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tgenomic_address_name\tnational_outbreak_code\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8\tmetadata_9\tmetadata_10\tmetadata_11\tmetadata_12\tmetadata_13\tmetadata_14\tmetadata_15\tmetadata_16")
+            assert fastmatch_tsv_path_2.text.contains("sample1\tsample1\tsample1\tsample1\t0\t1.1.1.1\t1")
+            assert fastmatch_tsv_path_2.text.contains("sample1\tsample1\tsample5\tsample5\t2\t5.5.5.5\t5")
+            assert fastmatch_tsv_path_2.text.contains("sample1\tsample1\tsample3\tsample3\t1\t2.3.4.5\t3")
+            assert fastmatch_tsv_path_2.text.contains("sample5\tsample5\tsample1\tsample1\t2\t1.1.1.1\t1")
+            assert fastmatch_tsv_path_2.text.contains("sample5\tsample5\tsample5\tsample5\t0\t5.5.5.5\t5")
 
-            assert fastmatch_tsv_path_5.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tgenomic_address_name\tnational_outbreak_code\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8\tmetadata_9\tmetadata_10\tmetadata_11\tmetadata_12\tmetadata_13\tmetadata_14\tmetadata_15\tmetadata_16")
-            assert fastmatch_tsv_path_5.text.contains("sample1\tsample1\tsample1\tsample1\t0\t1.1.1.1\t1")
-            assert fastmatch_tsv_path_5.text.contains("sample1\tsample1\tsample2\tsample2\t0\t1.1.1.2\t2")
-            assert fastmatch_tsv_path_5.text.contains("sample1\tsample1\tsample3\tsample3\t1\t2.3.4.5\t3")
-            assert fastmatch_tsv_path_5.text.contains("sample2\tsample2\tsample1\tsample1\t0\t1.1.1.1\t1")
-            assert fastmatch_tsv_path_5.text.contains("sample2\tsample2\tsample2\tsample2\t0\t1.1.1.2\t2")
-            assert fastmatch_tsv_path_5.text.contains("sample2\tsample2\tsample3\tsample3\t1\t2.3.4.5\t3")
+            assert fastmatch_tsv_path_1.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tgenomic_address_name\tnational_outbreak_code\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8\tmetadata_9\tmetadata_10\tmetadata_11\tmetadata_12\tmetadata_13\tmetadata_14\tmetadata_15\tmetadata_16")
+            assert fastmatch_tsv_path_1.text.contains("sample1\tsample1\tsample1\tsample1\t0\t1.1.1.1\t1")
+            assert fastmatch_tsv_path_1.text.contains("sample1\tsample1\tsample3\tsample3\t1\t2.3.4.5\t3")
+            assert fastmatch_tsv_path_1.text.contains("sample5\tsample5\tsample5\tsample5\t0\t5.5.5.5\t5")
 
             // Check JSON Output
             def iridanext_json = path("$launchDir/results/iridanext.output.json").json
@@ -1907,50 +1903,50 @@ nextflow_pipeline {
             def iridanext_samples = iridanext_json.files.samples
             def iridanext_metadata = iridanext_json.metadata.samples
 
-            assert iridanext_global.findAll { it.path.matches("process_largest/PREFIX_\\d{4}-\\d{2}-\\d{2}T\\d{2}\\d{2}Z_fastmatch_15.xlsx") }.size() == 1
-            assert iridanext_global.findAll { it.path.matches("process_largest/PREFIX_\\d{4}-\\d{2}-\\d{2}T\\d{2}\\d{2}Z_fastmatch_15.tsv") }.size() == 0
-            assert iridanext_global.findAll { it.path.matches("process_other/PREFIX_\\d{4}-\\d{2}-\\d{2}T\\d{2}\\d{2}Z_fastmatch_10.xlsx") }.size() == 0
-            assert iridanext_global.findAll { it.path.matches("process_other/PREFIX_\\d{4}-\\d{2}-\\d{2}T\\d{2}\\d{2}Z_fastmatch_10.tsv") }.size() == 0
-            assert iridanext_global.findAll { it.path.matches("process_other/PREFIX_\\d{4}-\\d{2}-\\d{2}T\\d{2}\\d{2}Z_fastmatch_5.xlsx") }.size() == 0
-            assert iridanext_global.findAll { it.path.matches("process_other/PREFIX_\\d{4}-\\d{2}-\\d{2}T\\d{2}\\d{2}Z_fastmatch_5.tsv") }.size() == 0
+            assert iridanext_global.findAll { it.path.matches("process_largest/PREFIX_\\d{4}-\\d{2}-\\d{2}T\\d{2}\\d{2}Z_fastmatch_3.xlsx") }.size() == 1
+            assert iridanext_global.findAll { it.path.matches("process_largest/PREFIX_\\d{4}-\\d{2}-\\d{2}T\\d{2}\\d{2}Z_fastmatch_3.tsv") }.size() == 0
+            assert iridanext_global.findAll { it.path.matches("process_other/PREFIX_\\d{4}-\\d{2}-\\d{2}T\\d{2}\\d{2}Z_fastmatch_2.xlsx") }.size() == 0
+            assert iridanext_global.findAll { it.path.matches("process_other/PREFIX_\\d{4}-\\d{2}-\\d{2}T\\d{2}\\d{2}Z_fastmatch_2.tsv") }.size() == 0
+            assert iridanext_global.findAll { it.path.matches("process_other/PREFIX_\\d{4}-\\d{2}-\\d{2}T\\d{2}\\d{2}Z_fastmatch_1.xlsx") }.size() == 0
+            assert iridanext_global.findAll { it.path.matches("process_other/PREFIX_\\d{4}-\\d{2}-\\d{2}T\\d{2}\\d{2}Z_fastmatch_1.tsv") }.size() == 0
 
             assert iridanext_metadata.size() == 2
 
             assert iridanext_metadata.containsKey("sample1")
             assert iridanext_metadata.sample1.fastmatch_status == "Completed"
-            assert iridanext_metadata.sample1.fastmatch_top_samples_5 == "sample1,sample2,sample3"
-            assert iridanext_metadata.sample1.fastmatch_top_samples_10 == "sample1,sample2,sample3"
-            assert iridanext_metadata.sample1.fastmatch_top_samples_15 == "sample1,sample2,sample3"
-            assert iridanext_metadata.sample1.fastmatch_matched_samples_count_5 == "3"
-            assert iridanext_metadata.sample1.fastmatch_matched_samples_count_10 == "3"
-            assert iridanext_metadata.sample1.fastmatch_matched_samples_count_15 == "3"
-            assert iridanext_metadata.sample2.fastmatch_code_match_5 == "1,2,3"
-            assert iridanext_metadata.sample2.fastmatch_code_match_10 == "1,2,3"
-            assert iridanext_metadata.sample2.fastmatch_code_match_15 == "1,2,3"
-            assert iridanext_metadata.sample2.fastmatch_top_genomic_address_5 == "1.1.1.2,1.1.1.1,2.3.4.5"
-            assert iridanext_metadata.sample2.fastmatch_top_genomic_address_10 == "1.1.1.2,1.1.1.1,2.3.4.5"
-            assert iridanext_metadata.sample2.fastmatch_top_genomic_address_15 == "1.1.1.2,1.1.1.1,2.3.4.5"
-            assert iridanext_metadata.sample1.fastmatch_threshold == "5,10,15"
+            assert iridanext_metadata.sample1.fastmatch_top_samples_1 == "sample1,sample3"
+            assert iridanext_metadata.sample1.fastmatch_top_samples_2 == "sample1,sample3,sample5"
+            assert iridanext_metadata.sample1.fastmatch_top_samples_3 == "sample1,sample3,sample5"
+            assert iridanext_metadata.sample1.fastmatch_matched_samples_count_1 == "2"
+            assert iridanext_metadata.sample1.fastmatch_matched_samples_count_2 == "3"
+            assert iridanext_metadata.sample1.fastmatch_matched_samples_count_3 == "3"
+            assert iridanext_metadata.sample1.fastmatch_code_match_1 == "1,3"
+            assert iridanext_metadata.sample1.fastmatch_code_match_2 == "1,3,5"
+            assert iridanext_metadata.sample1.fastmatch_code_match_3 == "1,3,5"
+            assert iridanext_metadata.sample1.fastmatch_top_genomic_address_1 == "1.1.1.1,2.3.4.5"
+            assert iridanext_metadata.sample1.fastmatch_top_genomic_address_2 == "1.1.1.1,2.3.4.5,5.5.5.5"
+            assert iridanext_metadata.sample1.fastmatch_top_genomic_address_3 == "1.1.1.1,2.3.4.5,5.5.5.5"
+            assert iridanext_metadata.sample1.fastmatch_threshold == "1,2,3"
             assert iridanext_metadata.sample1.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
-            assert iridanext_metadata.sample1.fastmatch_results_filename.matches(/PREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_15.xlsx/)
+            assert iridanext_metadata.sample1.fastmatch_results_filename.matches(/PREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_3.xlsx/)
 
-            assert iridanext_metadata.containsKey("sample2")
-            assert iridanext_metadata.sample2.fastmatch_status == "Completed"
-            assert iridanext_metadata.sample2.fastmatch_top_samples_5 == "sample2,sample1,sample3"
-            assert iridanext_metadata.sample2.fastmatch_top_samples_10 == "sample2,sample1,sample3"
-            assert iridanext_metadata.sample2.fastmatch_top_samples_15 == "sample2,sample1,sample3"
-            assert iridanext_metadata.sample2.fastmatch_matched_samples_count_5 == "3"
-            assert iridanext_metadata.sample2.fastmatch_matched_samples_count_10 == "3"
-            assert iridanext_metadata.sample2.fastmatch_matched_samples_count_15 == "3"
-            assert iridanext_metadata.sample2.fastmatch_threshold == "5,10,15"
-            assert iridanext_metadata.sample2.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
-            assert iridanext_metadata.sample2.fastmatch_code_match_5 == "1,2,3"
-            assert iridanext_metadata.sample2.fastmatch_code_match_10 == "1,2,3"
-            assert iridanext_metadata.sample2.fastmatch_code_match_15 == "1,2,3"
-            assert iridanext_metadata.sample2.fastmatch_top_genomic_address_5 == "1.1.1.2,1.1.1.1,2.3.4.5"
-            assert iridanext_metadata.sample2.fastmatch_top_genomic_address_10 == "1.1.1.2,1.1.1.1,2.3.4.5"
-            assert iridanext_metadata.sample2.fastmatch_top_genomic_address_15 == "1.1.1.2,1.1.1.1,2.3.4.5"
-            assert iridanext_metadata.sample2.fastmatch_results_filename.matches(/PREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_15.xlsx/)
+            assert iridanext_metadata.containsKey("sample5")
+            assert iridanext_metadata.sample5.fastmatch_status == "Completed"
+            assert iridanext_metadata.sample5.fastmatch_top_samples_1 == "sample5"
+            assert iridanext_metadata.sample5.fastmatch_top_samples_2 == "sample5,sample1"
+            assert iridanext_metadata.sample5.fastmatch_top_samples_3 == "sample5,sample1,sample3"
+            assert iridanext_metadata.sample5.fastmatch_matched_samples_count_1 == "1"
+            assert iridanext_metadata.sample5.fastmatch_matched_samples_count_2 == "2"
+            assert iridanext_metadata.sample5.fastmatch_matched_samples_count_3 == "3"
+            assert iridanext_metadata.sample5.fastmatch_threshold == "1,2,3"
+            assert iridanext_metadata.sample5.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
+            assert iridanext_metadata.sample5.fastmatch_code_match_1 == "5"
+            assert iridanext_metadata.sample5.fastmatch_code_match_2 == "1,5"
+            assert iridanext_metadata.sample5.fastmatch_code_match_3 == "1,3,5"
+            assert iridanext_metadata.sample5.fastmatch_top_genomic_address_1 == "5.5.5.5"
+            assert iridanext_metadata.sample5.fastmatch_top_genomic_address_2 == "5.5.5.5,1.1.1.1"
+            assert iridanext_metadata.sample5.fastmatch_top_genomic_address_3 == "5.5.5.5,1.1.1.1,2.3.4.5"
+            assert iridanext_metadata.sample5.fastmatch_results_filename.matches(/PREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_3.xlsx/)
 
             assert iridanext_samples.isEmpty()
         }
