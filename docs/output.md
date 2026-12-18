@@ -90,12 +90,15 @@ The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes d
 
 ### Process Output
 
+The results associated with the largest (or only) threshold are written to `process_largest` and all results for other thresholds are written to `process_other`.
+
 <details markdown="1">
 <summary>Output files</summary>
 
-- `process/`
-  - Pairwise distance results meeting specifications in TSV-format (file path may have a prefix added): `fastmatch.tsv`
-  - Pairwise distance results meeting specifications in XLSX-format (file path may have a prefix added): `fastmatch.xlsx`
+- `process_largest/` or `process_other/`
+  - Pairwise distance results meeting specifications in TSV-format. The file path may have a prefix added and `N` in the file path corresponds to the threshold (ex: `5` or `0.5`): `fastmatch_N.tsv`
+  - Pairwise distance results meeting specifications in XLSX-format. The file path may have a prefix added and `N` in the file path corresponds to the threshold (ex: `5` or `0.5`): `fastmatch_N.xlsx`
+  - Pairwise distance results meeting specifications in TSV-format and reformatted for operational purposes. The file path may have a prefix added and `N` in the file path corresponds to the threshold (ex: `5` or `0.5`): `fastmatch_N.scheduled.tsv`
 
 The following parameters may be used (independently or together) to modify the prefix of the above file paths:
 

@@ -35,23 +35,23 @@ nextflow_pipeline {
             assert path("$launchDir/results/append/distances_and_metadata.tsv").exists()
             assert path("$launchDir/results/locidex/concat/query/profile_concat_query.tsv").exists()
             assert path("$launchDir/results/locidex/concat/reference/profile_concat_ref.tsv").exists()
-            assert path("$launchDir/results/process/fastmatch.tsv").exists()
-            assert path("$launchDir/results/process/fastmatch.xlsx").exists()
-            assert path("$launchDir/results/process/fastmatch.scheduled.tsv").exists()
+            assert path("$launchDir/results/process_largest/fastmatch_10.tsv").exists()
+            assert path("$launchDir/results/process_largest/fastmatch_10.xlsx").exists()
+            assert path("$launchDir/results/process_largest/fastmatch_10.scheduled.tsv").exists()
             assert path("$launchDir/results/distances/profile_dists.results.tsv").exists()
 
             // Check Processed Output
-            def processed_output_tsv = path("$launchDir/results/process/fastmatch.tsv")
-            def processed_output_xlsx = path("$launchDir/results/process/fastmatch.xlsx")
-            def scheduled_output_tsv = path("$launchDir/results/process/fastmatch.scheduled.tsv")
+            def processed_output_tsv = path("$launchDir/results/process_largest/fastmatch_10.tsv")
+            def processed_output_xlsx = path("$launchDir/results/process_largest/fastmatch_10.xlsx")
+            def scheduled_output_tsv = path("$launchDir/results/process_largest/fastmatch_10.scheduled.tsv")
 
             def lines = scheduled_output_tsv.text.split("\n")
-            assert lines[0] == "query_id\tfastmatch_status\tfastmatch_top_samples\tfastmatch_matched_samples_count\tfastmatch_threshold\tfastmatch_date\tfastmatch_code_match\tfastmatch_top_genomic_address\tfastmatch_results_filename"
+            assert lines[0] == "query_id\tfastmatch_status\tfastmatch_top_samples_10\tfastmatch_matched_samples_count_10\tfastmatch_threshold\tfastmatch_date\tfastmatch_code_match_10\tfastmatch_top_genomic_address_10\tfastmatch_results_filename"
 
-            def sample1_regex = /sample1\tCompleted\tsample1,sample2,sample3\t3\t10.0\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3\t1.1.1.1,1.1.1.2,2.3.4.5\tfastmatch.xlsx/
+            def sample1_regex = /sample1\tCompleted\tsample1,sample2,sample3\t3\t10\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3\t1.1.1.1,1.1.1.2,2.3.4.5\tfastmatch_10.xlsx/
             assert lines[1].matches(sample1_regex)
 
-            def sample2_regex = /sample2\tCompleted\tsample2,sample1,sample3\t3\t10.0\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3\t1.1.1.2,1.1.1.1,2.3.4.5\tfastmatch.xlsx/
+            def sample2_regex = /sample2\tCompleted\tsample2,sample1,sample3\t3\t10\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3\t1.1.1.2,1.1.1.1,2.3.4.5\tfastmatch_10.xlsx/
             assert lines[2].matches(sample2_regex)
 
             assert processed_output_tsv.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tgenomic_address_name\tnational_outbreak_code\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8\tmetadata_9\tmetadata_10\tmetadata_11\tmetadata_12\tmetadata_13\tmetadata_14\tmetadata_15\tmetadata_16")
@@ -68,30 +68,30 @@ nextflow_pipeline {
             def iridanext_samples = iridanext_json.files.samples
             def iridanext_metadata = iridanext_json.metadata.samples
 
-            assert iridanext_global.findAll { it.path == "process/fastmatch.xlsx" }.size() == 1
-            assert iridanext_global.findAll { it.path == "process/fastmatch.tsv" }.size() == 0
+            assert iridanext_global.findAll { it.path == "process_largest/fastmatch_10.xlsx" }.size() == 1
+            assert iridanext_global.findAll { it.path == "process_largest/fastmatch_10.tsv" }.size() == 0
 
             assert iridanext_metadata.size() == 2
 
             assert iridanext_metadata.containsKey("sample1")
             assert iridanext_metadata.sample1.fastmatch_status == "Completed"
-            assert iridanext_metadata.sample1.fastmatch_top_samples == "sample1,sample2,sample3"
-            assert iridanext_metadata.sample1.fastmatch_matched_samples_count == "3"
-            assert iridanext_metadata.sample1.fastmatch_threshold == "10.0"
+            assert iridanext_metadata.sample1.fastmatch_top_samples_10 == "sample1,sample2,sample3"
+            assert iridanext_metadata.sample1.fastmatch_matched_samples_count_10 == "3"
+            assert iridanext_metadata.sample1.fastmatch_threshold == "10"
             assert iridanext_metadata.sample1.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
-            assert iridanext_metadata.sample1.fastmatch_code_match == "1,2,3"
-            assert iridanext_metadata.sample1.fastmatch_top_genomic_address == "1.1.1.1,1.1.1.2,2.3.4.5"
-            assert iridanext_metadata.sample1.fastmatch_results_filename == "fastmatch.xlsx"
+            assert iridanext_metadata.sample1.fastmatch_code_match_10 == "1,2,3"
+            assert iridanext_metadata.sample1.fastmatch_top_genomic_address_10 == "1.1.1.1,1.1.1.2,2.3.4.5"
+            assert iridanext_metadata.sample1.fastmatch_results_filename == "fastmatch_10.xlsx"
 
             assert iridanext_metadata.containsKey("sample2")
             assert iridanext_metadata.sample2.fastmatch_status == "Completed"
-            assert iridanext_metadata.sample2.fastmatch_top_samples == "sample2,sample1,sample3"
-            assert iridanext_metadata.sample2.fastmatch_matched_samples_count == "3"
-            assert iridanext_metadata.sample2.fastmatch_threshold == "10.0"
+            assert iridanext_metadata.sample2.fastmatch_top_samples_10 == "sample2,sample1,sample3"
+            assert iridanext_metadata.sample2.fastmatch_matched_samples_count_10 == "3"
+            assert iridanext_metadata.sample2.fastmatch_threshold == "10"
             assert iridanext_metadata.sample2.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
-            assert iridanext_metadata.sample2.fastmatch_code_match == "1,2,3"
-            assert iridanext_metadata.sample2.fastmatch_top_genomic_address == "1.1.1.2,1.1.1.1,2.3.4.5"
-            assert iridanext_metadata.sample2.fastmatch_results_filename == "fastmatch.xlsx"
+            assert iridanext_metadata.sample2.fastmatch_code_match_10 == "1,2,3"
+            assert iridanext_metadata.sample2.fastmatch_top_genomic_address_10 == "1.1.1.2,1.1.1.1,2.3.4.5"
+            assert iridanext_metadata.sample2.fastmatch_results_filename == "fastmatch_10.xlsx"
 
             assert iridanext_samples.isEmpty()
         }
@@ -129,23 +129,23 @@ nextflow_pipeline {
             assert path("$launchDir/results/append/distances_and_metadata.tsv").exists()
             assert path("$launchDir/results/locidex/concat/query/profile_concat_query.tsv").exists()
             assert path("$launchDir/results/locidex/concat/reference/profile_concat_ref.tsv").exists()
-            assert path("$launchDir/results/process/PREFIX_fastmatch.tsv").exists()
-            assert path("$launchDir/results/process/PREFIX_fastmatch.xlsx").exists()
-            assert path("$launchDir/results/process/PREFIX_fastmatch.scheduled.tsv").exists()
+            assert path("$launchDir/results/process_largest/PREFIX_fastmatch_10.tsv").exists()
+            assert path("$launchDir/results/process_largest/PREFIX_fastmatch_10.xlsx").exists()
+            assert path("$launchDir/results/process_largest/PREFIX_fastmatch_10.scheduled.tsv").exists()
             assert path("$launchDir/results/distances/profile_dists.results.tsv").exists()
 
             // Check Processed Output
-            def processed_output_tsv = path("$launchDir/results/process/PREFIX_fastmatch.tsv")
-            def processed_output_xlsx = path("$launchDir/results/process/PREFIX_fastmatch.xlsx")
-            def scheduled_output_tsv = path("$launchDir/results/process/PREFIX_fastmatch.scheduled.tsv")
+            def processed_output_tsv = path("$launchDir/results/process_largest/PREFIX_fastmatch_10.tsv")
+            def processed_output_xlsx = path("$launchDir/results/process_largest/PREFIX_fastmatch_10.xlsx")
+            def scheduled_output_tsv = path("$launchDir/results/process_largest/PREFIX_fastmatch_10.scheduled.tsv")
 
             def lines = scheduled_output_tsv.text.split("\n")
-            assert lines[0] == "query_id\tfastmatch_status\tfastmatch_top_samples\tfastmatch_matched_samples_count\tfastmatch_threshold\tfastmatch_date\tfastmatch_code_match\tfastmatch_top_genomic_address\tfastmatch_results_filename"
+            assert lines[0] == "query_id\tfastmatch_status\tfastmatch_top_samples_10\tfastmatch_matched_samples_count_10\tfastmatch_threshold\tfastmatch_date\tfastmatch_code_match_10\tfastmatch_top_genomic_address_10\tfastmatch_results_filename"
 
-            def sample1_regex = /sample1\tCompleted\tsample1,sample2,sample3\t3\t10.0\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3\t1.1.1.1,1.1.1.2,2.3.4.5\tPREFIX_fastmatch.xlsx/
+            def sample1_regex = /sample1\tCompleted\tsample1,sample2,sample3\t3\t10\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3\t1.1.1.1,1.1.1.2,2.3.4.5\tPREFIX_fastmatch_10.xlsx/
             assert lines[1].matches(sample1_regex)
 
-            def sample2_regex = /sample2\tCompleted\tsample2,sample1,sample3\t3\t10.0\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3\t1.1.1.2,1.1.1.1,2.3.4.5\tPREFIX_fastmatch.xlsx/
+            def sample2_regex = /sample2\tCompleted\tsample2,sample1,sample3\t3\t10\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3\t1.1.1.2,1.1.1.1,2.3.4.5\tPREFIX_fastmatch_10.xlsx/
             assert lines[2].matches(sample2_regex)
 
             assert processed_output_tsv.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tgenomic_address_name\tnational_outbreak_code\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8\tmetadata_9\tmetadata_10\tmetadata_11\tmetadata_12\tmetadata_13\tmetadata_14\tmetadata_15\tmetadata_16")
@@ -162,30 +162,30 @@ nextflow_pipeline {
             def iridanext_samples = iridanext_json.files.samples
             def iridanext_metadata = iridanext_json.metadata.samples
 
-            assert iridanext_global.findAll { it.path == "process/PREFIX_fastmatch.xlsx" }.size() == 1
-            assert iridanext_global.findAll { it.path == "process/PREFIX_fastmatch.tsv" }.size() == 0
+            assert iridanext_global.findAll { it.path == "process_largest/PREFIX_fastmatch_10.xlsx" }.size() == 1
+            assert iridanext_global.findAll { it.path == "process_largest/PREFIX_fastmatch_10.tsv" }.size() == 0
 
             assert iridanext_metadata.size() == 2
 
             assert iridanext_metadata.containsKey("sample1")
             assert iridanext_metadata.sample1.fastmatch_status == "Completed"
-            assert iridanext_metadata.sample1.fastmatch_top_samples == "sample1,sample2,sample3"
-            assert iridanext_metadata.sample1.fastmatch_matched_samples_count == "3"
-            assert iridanext_metadata.sample1.fastmatch_threshold == "10.0"
+            assert iridanext_metadata.sample1.fastmatch_top_samples_10 == "sample1,sample2,sample3"
+            assert iridanext_metadata.sample1.fastmatch_matched_samples_count_10 == "3"
+            assert iridanext_metadata.sample1.fastmatch_threshold == "10"
             assert iridanext_metadata.sample1.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
-            assert iridanext_metadata.sample1.fastmatch_code_match == "1,2,3"
-            assert iridanext_metadata.sample1.fastmatch_top_genomic_address == "1.1.1.1,1.1.1.2,2.3.4.5"
-            assert iridanext_metadata.sample1.fastmatch_results_filename == "PREFIX_fastmatch.xlsx"
+            assert iridanext_metadata.sample1.fastmatch_matched_samples_count_10 == "3"
+            assert iridanext_metadata.sample1.fastmatch_matched_samples_count_10 == "3"
+            assert iridanext_metadata.sample1.fastmatch_results_filename == "PREFIX_fastmatch_10.xlsx"
 
             assert iridanext_metadata.containsKey("sample2")
             assert iridanext_metadata.sample2.fastmatch_status == "Completed"
-            assert iridanext_metadata.sample2.fastmatch_top_samples == "sample2,sample1,sample3"
-            assert iridanext_metadata.sample2.fastmatch_matched_samples_count == "3"
-            assert iridanext_metadata.sample2.fastmatch_threshold == "10.0"
+            assert iridanext_metadata.sample2.fastmatch_top_samples_10 == "sample2,sample1,sample3"
+            assert iridanext_metadata.sample2.fastmatch_matched_samples_count_10 == "3"
+            assert iridanext_metadata.sample2.fastmatch_threshold == "10"
             assert iridanext_metadata.sample2.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
-            assert iridanext_metadata.sample2.fastmatch_code_match == "1,2,3"
-            assert iridanext_metadata.sample2.fastmatch_top_genomic_address == "1.1.1.2,1.1.1.1,2.3.4.5"
-            assert iridanext_metadata.sample2.fastmatch_results_filename == "PREFIX_fastmatch.xlsx"
+            assert iridanext_metadata.sample2.fastmatch_code_match_10 == "1,2,3"
+            assert iridanext_metadata.sample2.fastmatch_top_genomic_address_10 == "1.1.1.2,1.1.1.1,2.3.4.5"
+            assert iridanext_metadata.sample2.fastmatch_results_filename == "PREFIX_fastmatch_10.xlsx"
 
             assert iridanext_samples.isEmpty()
         }
@@ -225,42 +225,42 @@ nextflow_pipeline {
             assert path("$launchDir/results/locidex/concat/reference/profile_concat_ref.tsv").exists()
             assert path("$launchDir/results/distances/profile_dists.results.tsv").exists()
 
-            def filepaths = path("$launchDir/results/process/").list()
+            def filepaths = path("$launchDir/results/process_largest/").list()
 
             // FastMatch TSV
-            def fastmatch_tsv_path = filepaths.find(filepath -> filepath.toString().endsWith("fastmatch.tsv"))
+            def fastmatch_tsv_path = filepaths.find(filepath -> filepath.toString().endsWith("fastmatch_10.tsv"))
             assert fastmatch_tsv_path != null
 
             def fastmatch_tsv_path_last_element = fastmatch_tsv_path.getName(fastmatch_tsv_path.getNameCount() - 1)
-            // Example: 2026-03-31T1454Z_fastmatch.tsv
-            def fastmatch_tsv_regex = /\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch\.tsv/
+            // Example: 2026-03-31T1454Z_fastmatch_10.tsv
+            def fastmatch_tsv_regex = /\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_10\.tsv/
             assert fastmatch_tsv_path_last_element.toString().matches(fastmatch_tsv_regex)
 
             // FastMatch XLSX
-            def fastmatch_xlsx_path = filepaths.find(filepath -> filepath.toString().endsWith("fastmatch.xlsx"))
+            def fastmatch_xlsx_path = filepaths.find(filepath -> filepath.toString().endsWith("fastmatch_10.xlsx"))
             assert fastmatch_xlsx_path != null
 
             def fastmatch_xlsx_path_last_element = fastmatch_xlsx_path.getName(fastmatch_xlsx_path.getNameCount() - 1)
-            // Example: 2026-03-31T1454Z_fastmatch.xlsx
-            def fastmatch_xlsx_regex = /\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch\.xlsx/
+            // Example: 2026-03-31T1454Z_fastmatch_10.xlsx
+            def fastmatch_xlsx_regex = /\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_10\.xlsx/
             assert fastmatch_xlsx_path_last_element.toString().matches(fastmatch_xlsx_regex)
 
             // Scheduled TSV
-            def scheduled_tsv_path = filepaths.find(filepath -> filepath.toString().endsWith("fastmatch.scheduled.tsv"))
+            def scheduled_tsv_path = filepaths.find(filepath -> filepath.toString().endsWith("fastmatch_10.scheduled.tsv"))
             assert scheduled_tsv_path != null
 
             def scheduled_tsv_path_last_element = scheduled_tsv_path.getName(scheduled_tsv_path.getNameCount() - 1)
             // Example: 2026-03-31T1454Z_fastmatch.scheduled.tsv
-            def scheduled_tsv_regex = /\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch\.scheduled\.tsv/
+            def scheduled_tsv_regex = /\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_10\.scheduled\.tsv/
             assert scheduled_tsv_path_last_element.toString().matches(scheduled_tsv_regex)
 
             def lines = scheduled_tsv_path.text.split("\n")
-            assert lines[0] == "query_id\tfastmatch_status\tfastmatch_top_samples\tfastmatch_matched_samples_count\tfastmatch_threshold\tfastmatch_date\tfastmatch_code_match\tfastmatch_top_genomic_address\tfastmatch_results_filename"
+            assert lines[0] == "query_id\tfastmatch_status\tfastmatch_top_samples_10\tfastmatch_matched_samples_count_10\tfastmatch_threshold\tfastmatch_date\tfastmatch_code_match_10\tfastmatch_top_genomic_address_10\tfastmatch_results_filename"
 
-            def sample1_regex = /sample1\tCompleted\tsample1,sample2,sample3\t3\t10.0\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3\t1.1.1.1,1.1.1.2,2.3.4.5\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch.xlsx/
+            def sample1_regex = /sample1\tCompleted\tsample1,sample2,sample3\t3\t10\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3\t1.1.1.1,1.1.1.2,2.3.4.5\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_10.xlsx/
             assert lines[1].matches(sample1_regex)
 
-            def sample2_regex = /sample2\tCompleted\tsample2,sample1,sample3\t3\t10.0\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3\t1.1.1.2,1.1.1.1,2.3.4.5\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch.xlsx/
+            def sample2_regex = /sample2\tCompleted\tsample2,sample1,sample3\t3\t10\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3\t1.1.1.2,1.1.1.1,2.3.4.5\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_10.xlsx/
             assert lines[2].matches(sample2_regex)
 
             assert fastmatch_tsv_path.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tgenomic_address_name\tnational_outbreak_code\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8\tmetadata_9\tmetadata_10\tmetadata_11\tmetadata_12\tmetadata_13\tmetadata_14\tmetadata_15\tmetadata_16")
@@ -277,30 +277,30 @@ nextflow_pipeline {
             def iridanext_samples = iridanext_json.files.samples
             def iridanext_metadata = iridanext_json.metadata.samples
 
-            assert iridanext_global.findAll { it.path.matches("process/\\d{4}-\\d{2}-\\d{2}T\\d{2}\\d{2}Z_fastmatch.xlsx") }.size() == 1
-            assert iridanext_global.findAll { it.path.matches("process/\\d{4}-\\d{2}-\\d{2}T\\d{2}\\d{2}Z_fastmatch.tsv") }.size() == 0
+            assert iridanext_global.findAll { it.path.matches("process_largest/\\d{4}-\\d{2}-\\d{2}T\\d{2}\\d{2}Z_fastmatch_10.xlsx") }.size() == 1
+            assert iridanext_global.findAll { it.path.matches("process_largest/\\d{4}-\\d{2}-\\d{2}T\\d{2}\\d{2}Z_fastmatch_10.tsv") }.size() == 0
 
             assert iridanext_metadata.size() == 2
 
             assert iridanext_metadata.containsKey("sample1")
             assert iridanext_metadata.sample1.fastmatch_status == "Completed"
-            assert iridanext_metadata.sample1.fastmatch_top_samples == "sample1,sample2,sample3"
-            assert iridanext_metadata.sample1.fastmatch_matched_samples_count == "3"
-            assert iridanext_metadata.sample1.fastmatch_threshold == "10.0"
+            assert iridanext_metadata.sample1.fastmatch_top_samples_10 == "sample1,sample2,sample3"
+            assert iridanext_metadata.sample1.fastmatch_matched_samples_count_10 == "3"
+            assert iridanext_metadata.sample1.fastmatch_threshold == "10"
             assert iridanext_metadata.sample1.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
-            assert iridanext_metadata.sample1.fastmatch_code_match == "1,2,3"
-            assert iridanext_metadata.sample1.fastmatch_top_genomic_address == "1.1.1.1,1.1.1.2,2.3.4.5"
-            assert iridanext_metadata.sample1.fastmatch_results_filename.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch.xlsx/)
+            assert iridanext_metadata.sample1.fastmatch_matched_samples_count_10 == "3"
+            assert iridanext_metadata.sample1.fastmatch_matched_samples_count_10 == "3"
+            assert iridanext_metadata.sample1.fastmatch_results_filename.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_10.xlsx/)
 
             assert iridanext_metadata.containsKey("sample2")
             assert iridanext_metadata.sample2.fastmatch_status == "Completed"
-            assert iridanext_metadata.sample2.fastmatch_top_samples == "sample2,sample1,sample3"
-            assert iridanext_metadata.sample2.fastmatch_matched_samples_count == "3"
-            assert iridanext_metadata.sample2.fastmatch_threshold == "10.0"
+            assert iridanext_metadata.sample2.fastmatch_top_samples_10 == "sample2,sample1,sample3"
+            assert iridanext_metadata.sample2.fastmatch_matched_samples_count_10 == "3"
+            assert iridanext_metadata.sample2.fastmatch_threshold == "10"
             assert iridanext_metadata.sample2.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
-            assert iridanext_metadata.sample2.fastmatch_code_match == "1,2,3"
-            assert iridanext_metadata.sample2.fastmatch_top_genomic_address == "1.1.1.2,1.1.1.1,2.3.4.5"
-            assert iridanext_metadata.sample2.fastmatch_results_filename.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch.xlsx/)
+            assert iridanext_metadata.sample2.fastmatch_code_match_10 == "1,2,3"
+            assert iridanext_metadata.sample2.fastmatch_top_genomic_address_10 == "1.1.1.2,1.1.1.1,2.3.4.5"
+            assert iridanext_metadata.sample2.fastmatch_results_filename.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_10.xlsx/)
 
             assert iridanext_samples.isEmpty()
         }
@@ -340,42 +340,42 @@ nextflow_pipeline {
             assert path("$launchDir/results/locidex/concat/reference/profile_concat_ref.tsv").exists()
             assert path("$launchDir/results/distances/profile_dists.results.tsv").exists()
 
-            def filepaths = path("$launchDir/results/process/").list()
+            def filepaths = path("$launchDir/results/process_largest/").list()
 
             // FastMatch TSV
-            def fastmatch_tsv_path = filepaths.find(filepath -> filepath.toString().endsWith("fastmatch.tsv"))
+            def fastmatch_tsv_path = filepaths.find(filepath -> filepath.toString().endsWith("fastmatch_10.tsv"))
             assert fastmatch_tsv_path != null
 
             def fastmatch_tsv_path_last_element = fastmatch_tsv_path.getName(fastmatch_tsv_path.getNameCount() - 1)
-            // Example: PREFIX_2026-03-31T1454Z_fastmatch.tsv
-            def fastmatch_tsv_regex = /PREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch\.tsv/
+            // Example: PREFIX_2026-03-31T1454Z_fastmatch_10.tsv
+            def fastmatch_tsv_regex = /PREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_10\.tsv/
             assert fastmatch_tsv_path_last_element.toString().matches(fastmatch_tsv_regex)
 
             // FastMatch XLSX
-            def fastmatch_xlsx_path = filepaths.find(filepath -> filepath.toString().endsWith("fastmatch.xlsx"))
+            def fastmatch_xlsx_path = filepaths.find(filepath -> filepath.toString().endsWith("fastmatch_10.xlsx"))
             assert fastmatch_xlsx_path != null
 
             def fastmatch_xlsx_path_last_element = fastmatch_xlsx_path.getName(fastmatch_xlsx_path.getNameCount() - 1)
-            // Example: PREFIX_2026-03-31T1454Z_fastmatch.xlsx
-            def fastmatch_xlsx_regex = /PREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch\.xlsx/
+            // Example: PREFIX_2026-03-31T1454Z_fastmatch_10.xlsx
+            def fastmatch_xlsx_regex = /PREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_10\.xlsx/
             assert fastmatch_xlsx_path_last_element.toString().matches(fastmatch_xlsx_regex)
 
             // Scheduled TSV
-            def scheduled_tsv_path = filepaths.find(filepath -> filepath.toString().endsWith("fastmatch.scheduled.tsv"))
+            def scheduled_tsv_path = filepaths.find(filepath -> filepath.toString().endsWith("fastmatch_10.scheduled.tsv"))
             assert scheduled_tsv_path != null
 
             def scheduled_tsv_path_last_element = scheduled_tsv_path.getName(scheduled_tsv_path.getNameCount() - 1)
             // Example: PREFIX_2026-03-31T1454Z_fastmatch.scheduled.tsv
-            def scheduled_tsv_regex = /PREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch\.scheduled\.tsv/
+            def scheduled_tsv_regex = /PREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_10\.scheduled\.tsv/
             assert scheduled_tsv_path_last_element.toString().matches(scheduled_tsv_regex)
 
             def lines = scheduled_tsv_path.text.split("\n")
-            assert lines[0] == "query_id\tfastmatch_status\tfastmatch_top_samples\tfastmatch_matched_samples_count\tfastmatch_threshold\tfastmatch_date\tfastmatch_code_match\tfastmatch_top_genomic_address\tfastmatch_results_filename"
+            assert lines[0] == "query_id\tfastmatch_status\tfastmatch_top_samples_10\tfastmatch_matched_samples_count_10\tfastmatch_threshold\tfastmatch_date\tfastmatch_code_match_10\tfastmatch_top_genomic_address_10\tfastmatch_results_filename"
 
-            def sample1_regex = /sample1\tCompleted\tsample1,sample2,sample3\t3\t10.0\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3\t1.1.1.1,1.1.1.2,2.3.4.5\tPREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch.xlsx/
+            def sample1_regex = /sample1\tCompleted\tsample1,sample2,sample3\t3\t10\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3\t1.1.1.1,1.1.1.2,2.3.4.5\tPREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_10.xlsx/
             assert lines[1].matches(sample1_regex)
 
-            def sample2_regex = /sample2\tCompleted\tsample2,sample1,sample3\t3\t10.0\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3\t1.1.1.2,1.1.1.1,2.3.4.5\tPREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch.xlsx/
+            def sample2_regex = /sample2\tCompleted\tsample2,sample1,sample3\t3\t10\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3\t1.1.1.2,1.1.1.1,2.3.4.5\tPREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_10.xlsx/
             assert lines[2].matches(sample2_regex)
 
             assert fastmatch_tsv_path.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tgenomic_address_name\tnational_outbreak_code\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8\tmetadata_9\tmetadata_10\tmetadata_11\tmetadata_12\tmetadata_13\tmetadata_14\tmetadata_15\tmetadata_16")
@@ -392,30 +392,30 @@ nextflow_pipeline {
             def iridanext_samples = iridanext_json.files.samples
             def iridanext_metadata = iridanext_json.metadata.samples
 
-            assert iridanext_global.findAll { it.path.matches("process/PREFIX_\\d{4}-\\d{2}-\\d{2}T\\d{2}\\d{2}Z_fastmatch.xlsx") }.size() == 1
-            assert iridanext_global.findAll { it.path.matches("process/PREFIX_\\d{4}-\\d{2}-\\d{2}T\\d{2}\\d{2}Z_fastmatch.tsv") }.size() == 0
+            assert iridanext_global.findAll { it.path.matches("process_largest/PREFIX_\\d{4}-\\d{2}-\\d{2}T\\d{2}\\d{2}Z_fastmatch_10.xlsx") }.size() == 1
+            assert iridanext_global.findAll { it.path.matches("process_largest/PREFIX_\\d{4}-\\d{2}-\\d{2}T\\d{2}\\d{2}Z_fastmatch_10.tsv") }.size() == 0
 
             assert iridanext_metadata.size() == 2
 
             assert iridanext_metadata.containsKey("sample1")
             assert iridanext_metadata.sample1.fastmatch_status == "Completed"
-            assert iridanext_metadata.sample1.fastmatch_top_samples == "sample1,sample2,sample3"
-            assert iridanext_metadata.sample1.fastmatch_matched_samples_count == "3"
-            assert iridanext_metadata.sample1.fastmatch_threshold == "10.0"
+            assert iridanext_metadata.sample1.fastmatch_top_samples_10 == "sample1,sample2,sample3"
+            assert iridanext_metadata.sample1.fastmatch_matched_samples_count_10 == "3"
+            assert iridanext_metadata.sample1.fastmatch_threshold == "10"
             assert iridanext_metadata.sample1.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
-            assert iridanext_metadata.sample1.fastmatch_code_match == "1,2,3"
-            assert iridanext_metadata.sample1.fastmatch_top_genomic_address == "1.1.1.1,1.1.1.2,2.3.4.5"
-            assert iridanext_metadata.sample1.fastmatch_results_filename.matches(/PREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch.xlsx/)
+            assert iridanext_metadata.sample1.fastmatch_matched_samples_count_10 == "3"
+            assert iridanext_metadata.sample1.fastmatch_matched_samples_count_10 == "3"
+            assert iridanext_metadata.sample1.fastmatch_results_filename.matches(/PREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_10.xlsx/)
 
             assert iridanext_metadata.containsKey("sample2")
             assert iridanext_metadata.sample2.fastmatch_status == "Completed"
-            assert iridanext_metadata.sample2.fastmatch_top_samples == "sample2,sample1,sample3"
-            assert iridanext_metadata.sample2.fastmatch_matched_samples_count == "3"
-            assert iridanext_metadata.sample2.fastmatch_threshold == "10.0"
+            assert iridanext_metadata.sample2.fastmatch_top_samples_10 == "sample2,sample1,sample3"
+            assert iridanext_metadata.sample2.fastmatch_matched_samples_count_10 == "3"
+            assert iridanext_metadata.sample2.fastmatch_threshold == "10"
             assert iridanext_metadata.sample2.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
-            assert iridanext_metadata.sample2.fastmatch_code_match == "1,2,3"
-            assert iridanext_metadata.sample2.fastmatch_top_genomic_address == "1.1.1.2,1.1.1.1,2.3.4.5"
-            assert iridanext_metadata.sample2.fastmatch_results_filename.matches(/PREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch.xlsx/)
+            assert iridanext_metadata.sample2.fastmatch_code_match_10 == "1,2,3"
+            assert iridanext_metadata.sample2.fastmatch_top_genomic_address_10 == "1.1.1.2,1.1.1.1,2.3.4.5"
+            assert iridanext_metadata.sample2.fastmatch_results_filename.matches(/PREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_10.xlsx/)
 
             assert iridanext_samples.isEmpty()
         }
@@ -453,35 +453,35 @@ nextflow_pipeline {
             assert path("$launchDir/results/append/distances_and_metadata.tsv").exists()
             assert path("$launchDir/results/locidex/concat/query/profile_concat_query.tsv").exists()
             assert path("$launchDir/results/locidex/concat/reference/profile_concat_ref.tsv").exists()
-            assert path("$launchDir/results/process/fastmatch.tsv").exists()
-            assert path("$launchDir/results/process/fastmatch.xlsx").exists()
-            assert path("$launchDir/results/process/fastmatch.scheduled.tsv").exists()
+            assert path("$launchDir/results/process_largest/fastmatch_10.tsv").exists()
+            assert path("$launchDir/results/process_largest/fastmatch_10.xlsx").exists()
+            assert path("$launchDir/results/process_largest/fastmatch_10.scheduled.tsv").exists()
             assert path("$launchDir/results/distances/profile_dists.results.tsv").exists()
 
             // Check Processed Output
-            def processed_output_tsv = path("$launchDir/results/process/fastmatch.tsv")
-            def processed_output_xlsx = path("$launchDir/results/process/fastmatch.xlsx")
-            def scheduled_output_tsv = path("$launchDir/results/process/fastmatch.scheduled.tsv")
+            def processed_output_tsv = path("$launchDir/results/process_largest/fastmatch_10.tsv")
+            def processed_output_xlsx = path("$launchDir/results/process_largest/fastmatch_10.xlsx")
+            def scheduled_output_tsv = path("$launchDir/results/process_largest/fastmatch_10.scheduled.tsv")
 
             def lines = scheduled_output_tsv.text.split("\n")
-            assert lines[0] == "query_id\tfastmatch_status\tfastmatch_top_samples\tfastmatch_matched_samples_count\tfastmatch_threshold\tfastmatch_date\tfastmatch_code_match\tfastmatch_top_genomic_address\tfastmatch_results_filename"
+            assert lines[0] == "query_id\tfastmatch_status\tfastmatch_top_samples_10\tfastmatch_matched_samples_count_10\tfastmatch_threshold\tfastmatch_date\tfastmatch_code_match_10\tfastmatch_top_genomic_address_10\tfastmatch_results_filename"
 
-            def sample1_regex = /sample1\tCompleted\tsample1,sample2,sample3,sample8,sample4\t8\t10.0\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3,4,5,6,7,8\t1.1.1.1,2.2.2.2,3.3.3.3,8.8.8.8,4.4.4.4\tfastmatch.xlsx/
+            def sample1_regex = /sample1\tCompleted\tsample1,sample2,sample3,sample8,sample4\t8\t10\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3,4,5,6,7,8\t1.1.1.1,2.2.2.2,3.3.3.3,8.8.8.8,4.4.4.4\tfastmatch_10.xlsx/
             assert lines[1].matches(sample1_regex)
 
-            def sample2_regex = /sample2\tCompleted\tsample2,sample1,sample3,sample8,sample4\t8\t10.0\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3,4,5,6,7,8\t2.2.2.2,1.1.1.1,3.3.3.3,8.8.8.8,4.4.4.4\tfastmatch.xlsx/
+            def sample2_regex = /sample2\tCompleted\tsample2,sample1,sample3,sample8,sample4\t8\t10\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3,4,5,6,7,8\t2.2.2.2,1.1.1.1,3.3.3.3,8.8.8.8,4.4.4.4\tfastmatch_10.xlsx/
             assert lines[2].matches(sample2_regex)
 
-            def sample3_regex = /sample3\tCompleted\tsample3,sample1,sample2,sample6,sample7\t8\t10.0\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3,4,5,6,7,8\t3.3.3.3,1.1.1.1,2.2.2.2,6.6.6.6,7.7.7.7\tfastmatch.xlsx/
+            def sample3_regex = /sample3\tCompleted\tsample3,sample1,sample2,sample6,sample7\t8\t10\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3,4,5,6,7,8\t3.3.3.3,1.1.1.1,2.2.2.2,6.6.6.6,7.7.7.7\tfastmatch_10.xlsx/
             assert lines[3].matches(sample3_regex)
 
-            def sample4_regex = /sample4\tCompleted\tsample4,sample8,sample5,sample1,sample2\t8\t10.0\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3,4,5,6,7,8\t4.4.4.4,8.8.8.8,5.5.5.5,1.1.1.1,2.2.2.2\tfastmatch.xlsx/
+            def sample4_regex = /sample4\tCompleted\tsample4,sample8,sample5,sample1,sample2\t8\t10\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3,4,5,6,7,8\t4.4.4.4,8.8.8.8,5.5.5.5,1.1.1.1,2.2.2.2\tfastmatch_10.xlsx/
             assert lines[4].matches(sample4_regex)
 
-            def sample5_regex = /sample5\tCompleted\tsample5,sample8,sample4,sample7,sample1\t8\t10.0\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3,4,5,6,7,8\t5.5.5.5,8.8.8.8,4.4.4.4,7.7.7.7,1.1.1.1\tfastmatch.xlsx/
+            def sample5_regex = /sample5\tCompleted\tsample5,sample8,sample4,sample7,sample1\t8\t10\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3,4,5,6,7,8\t5.5.5.5,8.8.8.8,4.4.4.4,7.7.7.7,1.1.1.1\tfastmatch_10.xlsx/
             assert lines[5].matches(sample5_regex)
 
-            def sample6_regex = /sample6\tCompleted\tsample6,sample7,sample3,sample4,sample8\t8\t10.0\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3,4,5,6,7,8\t6.6.6.6,7.7.7.7,3.3.3.3,4.4.4.4,8.8.8.8\tfastmatch.xlsx/
+            def sample6_regex = /sample6\tCompleted\tsample6,sample7,sample3,sample4,sample8\t8\t10\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3,4,5,6,7,8\t6.6.6.6,7.7.7.7,3.3.3.3,4.4.4.4,8.8.8.8\tfastmatch_10.xlsx/
             assert lines[6].matches(sample6_regex)
 
             assert processed_output_tsv.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tgenomic_address_name\tnational_outbreak_code\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8\tmetadata_9\tmetadata_10\tmetadata_11\tmetadata_12\tmetadata_13\tmetadata_14\tmetadata_15\tmetadata_16")
@@ -540,70 +540,70 @@ nextflow_pipeline {
             def iridanext_samples = iridanext_json.files.samples
             def iridanext_metadata = iridanext_json.metadata.samples
 
-            assert iridanext_global.findAll { it.path == "process/fastmatch.xlsx" }.size() == 1
-            assert iridanext_global.findAll { it.path == "process/fastmatch.tsv" }.size() == 0
+            assert iridanext_global.findAll { it.path == "process_largest/fastmatch_10.xlsx" }.size() == 1
+            assert iridanext_global.findAll { it.path == "process_largest/fastmatch_10.tsv" }.size() == 0
 
             assert iridanext_metadata.size() == 6
 
             assert iridanext_metadata.containsKey("sample1")
             assert iridanext_metadata.sample1.fastmatch_status == "Completed"
-            assert iridanext_metadata.sample1.fastmatch_top_samples == "sample1,sample2,sample3,sample8,sample4"
-            assert iridanext_metadata.sample1.fastmatch_matched_samples_count == "8"
-            assert iridanext_metadata.sample1.fastmatch_threshold == "10.0"
+            assert iridanext_metadata.sample1.fastmatch_top_samples_10 == "sample1,sample2,sample3,sample8,sample4"
+            assert iridanext_metadata.sample1.fastmatch_matched_samples_count_10 == "8"
+            assert iridanext_metadata.sample1.fastmatch_threshold == "10"
             assert iridanext_metadata.sample1.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
-            assert iridanext_metadata.sample1.fastmatch_code_match == "1,2,3,4,5,6,7,8"
-            assert iridanext_metadata.sample1.fastmatch_top_genomic_address == "1.1.1.1,2.2.2.2,3.3.3.3,8.8.8.8,4.4.4.4"
-            assert iridanext_metadata.sample1.fastmatch_results_filename == "fastmatch.xlsx"
+            assert iridanext_metadata.sample1.fastmatch_code_match_10 == "1,2,3,4,5,6,7,8"
+            assert iridanext_metadata.sample1.fastmatch_top_genomic_address_10 == "1.1.1.1,2.2.2.2,3.3.3.3,8.8.8.8,4.4.4.4"
+            assert iridanext_metadata.sample1.fastmatch_results_filename == "fastmatch_10.xlsx"
 
             assert iridanext_metadata.containsKey("sample2")
             assert iridanext_metadata.sample2.fastmatch_status == "Completed"
-            assert iridanext_metadata.sample2.fastmatch_top_samples == "sample2,sample1,sample3,sample8,sample4"
-            assert iridanext_metadata.sample2.fastmatch_matched_samples_count == "8"
-            assert iridanext_metadata.sample2.fastmatch_threshold == "10.0"
+            assert iridanext_metadata.sample2.fastmatch_top_samples_10 == "sample2,sample1,sample3,sample8,sample4"
+            assert iridanext_metadata.sample2.fastmatch_matched_samples_count_10 == "8"
+            assert iridanext_metadata.sample2.fastmatch_threshold == "10"
             assert iridanext_metadata.sample2.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
-            assert iridanext_metadata.sample2.fastmatch_code_match == "1,2,3,4,5,6,7,8"
-            assert iridanext_metadata.sample2.fastmatch_top_genomic_address == "2.2.2.2,1.1.1.1,3.3.3.3,8.8.8.8,4.4.4.4"
-            assert iridanext_metadata.sample2.fastmatch_results_filename == "fastmatch.xlsx"
+            assert iridanext_metadata.sample2.fastmatch_code_match_10 == "1,2,3,4,5,6,7,8"
+            assert iridanext_metadata.sample2.fastmatch_top_genomic_address_10 == "2.2.2.2,1.1.1.1,3.3.3.3,8.8.8.8,4.4.4.4"
+            assert iridanext_metadata.sample2.fastmatch_results_filename == "fastmatch_10.xlsx"
 
             assert iridanext_metadata.containsKey("sample3")
             assert iridanext_metadata.sample3.fastmatch_status == "Completed"
-            assert iridanext_metadata.sample3.fastmatch_top_samples == "sample3,sample1,sample2,sample6,sample7"
-            assert iridanext_metadata.sample3.fastmatch_matched_samples_count == "8"
-            assert iridanext_metadata.sample3.fastmatch_threshold == "10.0"
+            assert iridanext_metadata.sample3.fastmatch_top_samples_10 == "sample3,sample1,sample2,sample6,sample7"
+            assert iridanext_metadata.sample3.fastmatch_matched_samples_count_10 == "8"
+            assert iridanext_metadata.sample3.fastmatch_threshold == "10"
             assert iridanext_metadata.sample3.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
-            assert iridanext_metadata.sample3.fastmatch_code_match == "1,2,3,4,5,6,7,8"
-            assert iridanext_metadata.sample3.fastmatch_top_genomic_address == "3.3.3.3,1.1.1.1,2.2.2.2,6.6.6.6,7.7.7.7"
-            assert iridanext_metadata.sample3.fastmatch_results_filename == "fastmatch.xlsx"
+            assert iridanext_metadata.sample3.fastmatch_code_match_10 == "1,2,3,4,5,6,7,8"
+            assert iridanext_metadata.sample3.fastmatch_top_genomic_address_10 == "3.3.3.3,1.1.1.1,2.2.2.2,6.6.6.6,7.7.7.7"
+            assert iridanext_metadata.sample3.fastmatch_results_filename == "fastmatch_10.xlsx"
 
             assert iridanext_metadata.containsKey("sample4")
             assert iridanext_metadata.sample4.fastmatch_status == "Completed"
-            assert iridanext_metadata.sample4.fastmatch_top_samples == "sample4,sample8,sample5,sample1,sample2"
-            assert iridanext_metadata.sample4.fastmatch_matched_samples_count == "8"
-            assert iridanext_metadata.sample4.fastmatch_threshold == "10.0"
+            assert iridanext_metadata.sample4.fastmatch_top_samples_10 == "sample4,sample8,sample5,sample1,sample2"
+            assert iridanext_metadata.sample4.fastmatch_matched_samples_count_10 == "8"
+            assert iridanext_metadata.sample4.fastmatch_threshold == "10"
             assert iridanext_metadata.sample4.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
-            assert iridanext_metadata.sample4.fastmatch_code_match == "1,2,3,4,5,6,7,8"
-            assert iridanext_metadata.sample4.fastmatch_top_genomic_address == "4.4.4.4,8.8.8.8,5.5.5.5,1.1.1.1,2.2.2.2"
-            assert iridanext_metadata.sample4.fastmatch_results_filename == "fastmatch.xlsx"
+            assert iridanext_metadata.sample4.fastmatch_code_match_10 == "1,2,3,4,5,6,7,8"
+            assert iridanext_metadata.sample4.fastmatch_top_genomic_address_10 == "4.4.4.4,8.8.8.8,5.5.5.5,1.1.1.1,2.2.2.2"
+            assert iridanext_metadata.sample4.fastmatch_results_filename == "fastmatch_10.xlsx"
 
             assert iridanext_metadata.containsKey("sample5")
             assert iridanext_metadata.sample5.fastmatch_status == "Completed"
-            assert iridanext_metadata.sample5.fastmatch_top_samples == "sample5,sample8,sample4,sample7,sample1"
-            assert iridanext_metadata.sample5.fastmatch_matched_samples_count == "8"
-            assert iridanext_metadata.sample5.fastmatch_threshold == "10.0"
+            assert iridanext_metadata.sample5.fastmatch_top_samples_10 == "sample5,sample8,sample4,sample7,sample1"
+            assert iridanext_metadata.sample5.fastmatch_matched_samples_count_10 == "8"
+            assert iridanext_metadata.sample5.fastmatch_threshold == "10"
             assert iridanext_metadata.sample5.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
-            assert iridanext_metadata.sample5.fastmatch_code_match == "1,2,3,4,5,6,7,8"
-            assert iridanext_metadata.sample5.fastmatch_top_genomic_address == "5.5.5.5,8.8.8.8,4.4.4.4,7.7.7.7,1.1.1.1"
-            assert iridanext_metadata.sample5.fastmatch_results_filename == "fastmatch.xlsx"
+            assert iridanext_metadata.sample5.fastmatch_code_match_10 == "1,2,3,4,5,6,7,8"
+            assert iridanext_metadata.sample5.fastmatch_top_genomic_address_10 == "5.5.5.5,8.8.8.8,4.4.4.4,7.7.7.7,1.1.1.1"
+            assert iridanext_metadata.sample5.fastmatch_results_filename == "fastmatch_10.xlsx"
 
             assert iridanext_metadata.containsKey("sample6")
             assert iridanext_metadata.sample6.fastmatch_status == "Completed"
-            assert iridanext_metadata.sample6.fastmatch_top_samples == "sample6,sample7,sample3,sample4,sample8"
-            assert iridanext_metadata.sample6.fastmatch_matched_samples_count == "8"
-            assert iridanext_metadata.sample6.fastmatch_threshold == "10.0"
+            assert iridanext_metadata.sample6.fastmatch_top_samples_10 == "sample6,sample7,sample3,sample4,sample8"
+            assert iridanext_metadata.sample6.fastmatch_matched_samples_count_10 == "8"
+            assert iridanext_metadata.sample6.fastmatch_threshold == "10"
             assert iridanext_metadata.sample6.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
-            assert iridanext_metadata.sample6.fastmatch_code_match == "1,2,3,4,5,6,7,8"
-            assert iridanext_metadata.sample6.fastmatch_top_genomic_address == "6.6.6.6,7.7.7.7,3.3.3.3,4.4.4.4,8.8.8.8"
-            assert iridanext_metadata.sample6.fastmatch_results_filename == "fastmatch.xlsx"
+            assert iridanext_metadata.sample6.fastmatch_code_match_10 == "1,2,3,4,5,6,7,8"
+            assert iridanext_metadata.sample6.fastmatch_top_genomic_address_10 == "6.6.6.6,7.7.7.7,3.3.3.3,4.4.4.4,8.8.8.8"
+            assert iridanext_metadata.sample6.fastmatch_results_filename == "fastmatch_10.xlsx"
 
             assert iridanext_samples.isEmpty()
 
@@ -642,35 +642,35 @@ nextflow_pipeline {
             assert path("$launchDir/results/append/distances_and_metadata.tsv").exists()
             assert path("$launchDir/results/locidex/concat/query/profile_concat_query.tsv").exists()
             assert path("$launchDir/results/locidex/concat/reference/profile_concat_ref.tsv").exists()
-            assert path("$launchDir/results/process/fastmatch.tsv").exists()
-            assert path("$launchDir/results/process/fastmatch.xlsx").exists()
-            assert path("$launchDir/results/process/fastmatch.scheduled.tsv").exists()
+            assert path("$launchDir/results/process_largest/fastmatch_10.tsv").exists()
+            assert path("$launchDir/results/process_largest/fastmatch_10.xlsx").exists()
+            assert path("$launchDir/results/process_largest/fastmatch_10.scheduled.tsv").exists()
             assert path("$launchDir/results/distances/profile_dists.results.tsv").exists()
 
             // Check Processed Output
-            def processed_output_tsv = path("$launchDir/results/process/fastmatch.tsv")
-            def processed_output_xlsx = path("$launchDir/results/process/fastmatch.xlsx")
-            def scheduled_output_tsv = path("$launchDir/results/process/fastmatch.scheduled.tsv")
+            def processed_output_tsv = path("$launchDir/results/process_largest/fastmatch_10.tsv")
+            def processed_output_xlsx = path("$launchDir/results/process_largest/fastmatch_10.xlsx")
+            def scheduled_output_tsv = path("$launchDir/results/process_largest/fastmatch_10.scheduled.tsv")
 
             def lines = scheduled_output_tsv.text.split("\n")
-            assert lines[0] == "query_id\tfastmatch_status\tfastmatch_top_samples\tfastmatch_matched_samples_count\tfastmatch_threshold\tfastmatch_date\tfastmatch_code_match\tfastmatch_top_genomic_address\tfastmatch_results_filename"
+            assert lines[0] == "query_id\tfastmatch_status\tfastmatch_top_samples_10\tfastmatch_matched_samples_count_10\tfastmatch_threshold\tfastmatch_date\tfastmatch_code_match_10\tfastmatch_top_genomic_address_10\tfastmatch_results_filename"
 
-            def sample1_regex = /sample1\tCompleted\tsample1\t8\t10.0\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3,4,5,6,7,8\t1.1.1.1\tfastmatch.xlsx/
+            def sample1_regex = /sample1\tCompleted\tsample1\t8\t10\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3,4,5,6,7,8\t1.1.1.1\tfastmatch_10.xlsx/
             assert lines[1].matches(sample1_regex)
 
-            def sample2_regex = /sample2\tCompleted\tsample2\t8\t10.0\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3,4,5,6,7,8\t2.2.2.2\tfastmatch.xlsx/
+            def sample2_regex = /sample2\tCompleted\tsample2\t8\t10\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3,4,5,6,7,8\t2.2.2.2\tfastmatch_10.xlsx/
             assert lines[2].matches(sample2_regex)
 
-            def sample3_regex = /sample3\tCompleted\tsample3\t8\t10.0\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3,4,5,6,7,8\t3.3.3.3\tfastmatch.xlsx/
+            def sample3_regex = /sample3\tCompleted\tsample3\t8\t10\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3,4,5,6,7,8\t3.3.3.3\tfastmatch_10.xlsx/
             assert lines[3].matches(sample3_regex)
 
-            def sample4_regex = /sample4\tCompleted\tsample4\t8\t10.0\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3,4,5,6,7,8\t4.4.4.4\tfastmatch.xlsx/
+            def sample4_regex = /sample4\tCompleted\tsample4\t8\t10\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3,4,5,6,7,8\t4.4.4.4\tfastmatch_10.xlsx/
             assert lines[4].matches(sample4_regex)
 
-            def sample5_regex = /sample5\tCompleted\tsample5\t8\t10.0\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3,4,5,6,7,8\t5.5.5.5\tfastmatch.xlsx/
+            def sample5_regex = /sample5\tCompleted\tsample5\t8\t10\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3,4,5,6,7,8\t5.5.5.5\tfastmatch_10.xlsx/
             assert lines[5].matches(sample5_regex)
 
-            def sample6_regex = /sample6\tCompleted\tsample6\t8\t10.0\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3,4,5,6,7,8\t6.6.6.6\tfastmatch.xlsx/
+            def sample6_regex = /sample6\tCompleted\tsample6\t8\t10\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3,4,5,6,7,8\t6.6.6.6\tfastmatch_10.xlsx/
             assert lines[6].matches(sample6_regex)
 
             assert processed_output_tsv.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tgenomic_address_name\tnational_outbreak_code\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8\tmetadata_9\tmetadata_10\tmetadata_11\tmetadata_12\tmetadata_13\tmetadata_14\tmetadata_15\tmetadata_16")
@@ -729,70 +729,70 @@ nextflow_pipeline {
             def iridanext_samples = iridanext_json.files.samples
             def iridanext_metadata = iridanext_json.metadata.samples
 
-            assert iridanext_global.findAll { it.path == "process/fastmatch.xlsx" }.size() == 1
-            assert iridanext_global.findAll { it.path == "process/fastmatch.tsv" }.size() == 0
+            assert iridanext_global.findAll { it.path == "process_largest/fastmatch_10.xlsx" }.size() == 1
+            assert iridanext_global.findAll { it.path == "process_largest/fastmatch_10.tsv" }.size() == 0
 
             assert iridanext_metadata.size() == 6
 
             assert iridanext_metadata.containsKey("sample1")
             assert iridanext_metadata.sample1.fastmatch_status == "Completed"
-            assert iridanext_metadata.sample1.fastmatch_top_samples == "sample1"
-            assert iridanext_metadata.sample1.fastmatch_matched_samples_count == "8"
-            assert iridanext_metadata.sample1.fastmatch_threshold == "10.0"
+            assert iridanext_metadata.sample1.fastmatch_top_samples_10 == "sample1"
+            assert iridanext_metadata.sample1.fastmatch_matched_samples_count_10 == "8"
+            assert iridanext_metadata.sample1.fastmatch_threshold == "10"
             assert iridanext_metadata.sample1.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
-            assert iridanext_metadata.sample1.fastmatch_code_match == "1,2,3,4,5,6,7,8"
-            assert iridanext_metadata.sample1.fastmatch_top_genomic_address == "1.1.1.1"
-            assert iridanext_metadata.sample1.fastmatch_results_filename == "fastmatch.xlsx"
+            assert iridanext_metadata.sample1.fastmatch_code_match_10 == "1,2,3,4,5,6,7,8"
+            assert iridanext_metadata.sample1.fastmatch_top_genomic_address_10 == "1.1.1.1"
+            assert iridanext_metadata.sample1.fastmatch_results_filename == "fastmatch_10.xlsx"
 
             assert iridanext_metadata.containsKey("sample2")
             assert iridanext_metadata.sample2.fastmatch_status == "Completed"
-            assert iridanext_metadata.sample2.fastmatch_top_samples == "sample2"
-            assert iridanext_metadata.sample2.fastmatch_matched_samples_count == "8"
-            assert iridanext_metadata.sample2.fastmatch_threshold == "10.0"
+            assert iridanext_metadata.sample2.fastmatch_top_samples_10 == "sample2"
+            assert iridanext_metadata.sample2.fastmatch_matched_samples_count_10 == "8"
+            assert iridanext_metadata.sample2.fastmatch_threshold == "10"
             assert iridanext_metadata.sample2.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
-            assert iridanext_metadata.sample2.fastmatch_code_match == "1,2,3,4,5,6,7,8"
-            assert iridanext_metadata.sample2.fastmatch_top_genomic_address == "2.2.2.2"
-            assert iridanext_metadata.sample2.fastmatch_results_filename == "fastmatch.xlsx"
+            assert iridanext_metadata.sample2.fastmatch_code_match_10 == "1,2,3,4,5,6,7,8"
+            assert iridanext_metadata.sample2.fastmatch_top_genomic_address_10 == "2.2.2.2"
+            assert iridanext_metadata.sample2.fastmatch_results_filename == "fastmatch_10.xlsx"
 
             assert iridanext_metadata.containsKey("sample3")
             assert iridanext_metadata.sample3.fastmatch_status == "Completed"
-            assert iridanext_metadata.sample3.fastmatch_top_samples == "sample3"
-            assert iridanext_metadata.sample3.fastmatch_matched_samples_count == "8"
-            assert iridanext_metadata.sample3.fastmatch_threshold == "10.0"
+            assert iridanext_metadata.sample3.fastmatch_top_samples_10 == "sample3"
+            assert iridanext_metadata.sample3.fastmatch_matched_samples_count_10 == "8"
+            assert iridanext_metadata.sample3.fastmatch_threshold == "10"
             assert iridanext_metadata.sample3.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
-            assert iridanext_metadata.sample3.fastmatch_code_match == "1,2,3,4,5,6,7,8"
-            assert iridanext_metadata.sample3.fastmatch_top_genomic_address == "3.3.3.3"
-            assert iridanext_metadata.sample3.fastmatch_results_filename == "fastmatch.xlsx"
+            assert iridanext_metadata.sample3.fastmatch_code_match_10 == "1,2,3,4,5,6,7,8"
+            assert iridanext_metadata.sample3.fastmatch_top_genomic_address_10 == "3.3.3.3"
+            assert iridanext_metadata.sample3.fastmatch_results_filename == "fastmatch_10.xlsx"
 
             assert iridanext_metadata.containsKey("sample4")
             assert iridanext_metadata.sample4.fastmatch_status == "Completed"
-            assert iridanext_metadata.sample4.fastmatch_top_samples == "sample4"
-            assert iridanext_metadata.sample4.fastmatch_matched_samples_count == "8"
-            assert iridanext_metadata.sample4.fastmatch_threshold == "10.0"
+            assert iridanext_metadata.sample4.fastmatch_top_samples_10 == "sample4"
+            assert iridanext_metadata.sample4.fastmatch_matched_samples_count_10 == "8"
+            assert iridanext_metadata.sample4.fastmatch_threshold == "10"
             assert iridanext_metadata.sample4.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
-            assert iridanext_metadata.sample4.fastmatch_code_match == "1,2,3,4,5,6,7,8"
-            assert iridanext_metadata.sample4.fastmatch_top_genomic_address == "4.4.4.4"
-            assert iridanext_metadata.sample4.fastmatch_results_filename == "fastmatch.xlsx"
+            assert iridanext_metadata.sample4.fastmatch_code_match_10 == "1,2,3,4,5,6,7,8"
+            assert iridanext_metadata.sample4.fastmatch_top_genomic_address_10 == "4.4.4.4"
+            assert iridanext_metadata.sample4.fastmatch_results_filename == "fastmatch_10.xlsx"
 
             assert iridanext_metadata.containsKey("sample5")
             assert iridanext_metadata.sample5.fastmatch_status == "Completed"
-            assert iridanext_metadata.sample5.fastmatch_top_samples == "sample5"
-            assert iridanext_metadata.sample5.fastmatch_matched_samples_count == "8"
-            assert iridanext_metadata.sample5.fastmatch_threshold == "10.0"
+            assert iridanext_metadata.sample5.fastmatch_top_samples_10 == "sample5"
+            assert iridanext_metadata.sample5.fastmatch_matched_samples_count_10 == "8"
+            assert iridanext_metadata.sample5.fastmatch_threshold == "10"
             assert iridanext_metadata.sample5.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
-            assert iridanext_metadata.sample5.fastmatch_code_match == "1,2,3,4,5,6,7,8"
-            assert iridanext_metadata.sample5.fastmatch_top_genomic_address == "5.5.5.5"
-            assert iridanext_metadata.sample5.fastmatch_results_filename == "fastmatch.xlsx"
+            assert iridanext_metadata.sample5.fastmatch_code_match_10 == "1,2,3,4,5,6,7,8"
+            assert iridanext_metadata.sample5.fastmatch_top_genomic_address_10 == "5.5.5.5"
+            assert iridanext_metadata.sample5.fastmatch_results_filename == "fastmatch_10.xlsx"
 
             assert iridanext_metadata.containsKey("sample6")
             assert iridanext_metadata.sample6.fastmatch_status == "Completed"
-            assert iridanext_metadata.sample6.fastmatch_top_samples == "sample6"
-            assert iridanext_metadata.sample6.fastmatch_matched_samples_count == "8"
-            assert iridanext_metadata.sample6.fastmatch_threshold == "10.0"
+            assert iridanext_metadata.sample6.fastmatch_top_samples_10 == "sample6"
+            assert iridanext_metadata.sample6.fastmatch_matched_samples_count_10 == "8"
+            assert iridanext_metadata.sample6.fastmatch_threshold == "10"
             assert iridanext_metadata.sample6.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
-            assert iridanext_metadata.sample6.fastmatch_code_match == "1,2,3,4,5,6,7,8"
-            assert iridanext_metadata.sample6.fastmatch_top_genomic_address == "6.6.6.6"
-            assert iridanext_metadata.sample6.fastmatch_results_filename == "fastmatch.xlsx"
+            assert iridanext_metadata.sample6.fastmatch_code_match_10 == "1,2,3,4,5,6,7,8"
+            assert iridanext_metadata.sample6.fastmatch_top_genomic_address_10 == "6.6.6.6"
+            assert iridanext_metadata.sample6.fastmatch_results_filename == "fastmatch_10.xlsx"
 
             assert iridanext_samples.isEmpty()
 
@@ -831,35 +831,35 @@ nextflow_pipeline {
             assert path("$launchDir/results/append/distances_and_metadata.tsv").exists()
             assert path("$launchDir/results/locidex/concat/query/profile_concat_query.tsv").exists()
             assert path("$launchDir/results/locidex/concat/reference/profile_concat_ref.tsv").exists()
-            assert path("$launchDir/results/process/fastmatch.tsv").exists()
-            assert path("$launchDir/results/process/fastmatch.xlsx").exists()
-            assert path("$launchDir/results/process/fastmatch.scheduled.tsv").exists()
+            assert path("$launchDir/results/process_largest/fastmatch_10.tsv").exists()
+            assert path("$launchDir/results/process_largest/fastmatch_10.xlsx").exists()
+            assert path("$launchDir/results/process_largest/fastmatch_10.scheduled.tsv").exists()
             assert path("$launchDir/results/distances/profile_dists.results.tsv").exists()
 
             // Check Processed Output
-            def processed_output_tsv = path("$launchDir/results/process/fastmatch.tsv")
-            def processed_output_xlsx = path("$launchDir/results/process/fastmatch.xlsx")
-            def scheduled_output_tsv = path("$launchDir/results/process/fastmatch.scheduled.tsv")
+            def processed_output_tsv = path("$launchDir/results/process_largest/fastmatch_10.tsv")
+            def processed_output_xlsx = path("$launchDir/results/process_largest/fastmatch_10.xlsx")
+            def scheduled_output_tsv = path("$launchDir/results/process_largest/fastmatch_10.scheduled.tsv")
 
             def lines = scheduled_output_tsv.text.split("\n")
-            assert lines[0] == "query_id\tfastmatch_status\tfastmatch_top_samples\tfastmatch_matched_samples_count\tfastmatch_threshold\tfastmatch_date\tfastmatch_code_match\tfastmatch_top_genomic_address\tfastmatch_results_filename"
+            assert lines[0] == "query_id\tfastmatch_status\tfastmatch_top_samples_10\tfastmatch_matched_samples_count_10\tfastmatch_threshold\tfastmatch_date\tfastmatch_code_match_10\tfastmatch_top_genomic_address_10\tfastmatch_results_filename"
 
-            def sample1_regex = /sample1\tCompleted\tsample1,sample2,sample3,sample8,sample4,sample5,sample7,sample6\t8\t10.0\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3,4,5,6,7,8\t1.1.1.1,2.2.2.2,3.3.3.3,8.8.8.8,4.4.4.4,5.5.5.5,7.7.7.7,6.6.6.6\tfastmatch.xlsx/
+            def sample1_regex = /sample1\tCompleted\tsample1,sample2,sample3,sample8,sample4,sample5,sample7,sample6\t8\t10\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3,4,5,6,7,8\t1.1.1.1,2.2.2.2,3.3.3.3,8.8.8.8,4.4.4.4,5.5.5.5,7.7.7.7,6.6.6.6\tfastmatch_10.xlsx/
             assert lines[1].matches(sample1_regex)
 
-            def sample2_regex = /sample2\tCompleted\tsample2,sample1,sample3,sample8,sample4,sample5,sample7,sample6\t8\t10.0\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3,4,5,6,7,8\t2.2.2.2,1.1.1.1,3.3.3.3,8.8.8.8,4.4.4.4,5.5.5.5,7.7.7.7,6.6.6.6\tfastmatch.xlsx/
+            def sample2_regex = /sample2\tCompleted\tsample2,sample1,sample3,sample8,sample4,sample5,sample7,sample6\t8\t10\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3,4,5,6,7,8\t2.2.2.2,1.1.1.1,3.3.3.3,8.8.8.8,4.4.4.4,5.5.5.5,7.7.7.7,6.6.6.6\tfastmatch_10.xlsx/
             assert lines[2].matches(sample2_regex)
 
-            def sample3_regex = /sample3\tCompleted\tsample3,sample1,sample2,sample6,sample7,sample8,sample4,sample5\t8\t10.0\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3,4,5,6,7,8\t3.3.3.3,1.1.1.1,2.2.2.2,6.6.6.6,7.7.7.7,8.8.8.8,4.4.4.4,5.5.5.5\tfastmatch.xlsx/
+            def sample3_regex = /sample3\tCompleted\tsample3,sample1,sample2,sample6,sample7,sample8,sample4,sample5\t8\t10\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3,4,5,6,7,8\t3.3.3.3,1.1.1.1,2.2.2.2,6.6.6.6,7.7.7.7,8.8.8.8,4.4.4.4,5.5.5.5\tfastmatch_10.xlsx/
             assert lines[3].matches(sample3_regex)
 
-            def sample4_regex = /sample4\tCompleted\tsample4,sample8,sample5,sample1,sample2,sample6,sample7,sample3\t8\t10.0\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3,4,5,6,7,8\t4.4.4.4,8.8.8.8,5.5.5.5,1.1.1.1,2.2.2.2,6.6.6.6,7.7.7.7,3.3.3.3\tfastmatch.xlsx/
+            def sample4_regex = /sample4\tCompleted\tsample4,sample8,sample5,sample1,sample2,sample6,sample7,sample3\t8\t10\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3,4,5,6,7,8\t4.4.4.4,8.8.8.8,5.5.5.5,1.1.1.1,2.2.2.2,6.6.6.6,7.7.7.7,3.3.3.3\tfastmatch_10.xlsx/
             assert lines[4].matches(sample4_regex)
 
-            def sample5_regex = /sample5\tCompleted\tsample5,sample8,sample4,sample7,sample1,sample2,sample3,sample6\t8\t10.0\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3,4,5,6,7,8\t5.5.5.5,8.8.8.8,4.4.4.4,7.7.7.7,1.1.1.1,2.2.2.2,3.3.3.3,6.6.6.6\tfastmatch.xlsx/
+            def sample5_regex = /sample5\tCompleted\tsample5,sample8,sample4,sample7,sample1,sample2,sample3,sample6\t8\t10\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3,4,5,6,7,8\t5.5.5.5,8.8.8.8,4.4.4.4,7.7.7.7,1.1.1.1,2.2.2.2,3.3.3.3,6.6.6.6\tfastmatch_10.xlsx/
             assert lines[5].matches(sample5_regex)
 
-            def sample6_regex = /sample6\tCompleted\tsample6,sample7,sample3,sample4,sample8,sample1,sample2,sample5\t8\t10.0\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3,4,5,6,7,8\t6.6.6.6,7.7.7.7,3.3.3.3,4.4.4.4,8.8.8.8,1.1.1.1,2.2.2.2,5.5.5.5\tfastmatch.xlsx/
+            def sample6_regex = /sample6\tCompleted\tsample6,sample7,sample3,sample4,sample8,sample1,sample2,sample5\t8\t10\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3,4,5,6,7,8\t6.6.6.6,7.7.7.7,3.3.3.3,4.4.4.4,8.8.8.8,1.1.1.1,2.2.2.2,5.5.5.5\tfastmatch_10.xlsx/
             assert lines[6].matches(sample6_regex)
 
             assert processed_output_tsv.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tgenomic_address_name\tnational_outbreak_code\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8\tmetadata_9\tmetadata_10\tmetadata_11\tmetadata_12\tmetadata_13\tmetadata_14\tmetadata_15\tmetadata_16")
@@ -918,70 +918,70 @@ nextflow_pipeline {
             def iridanext_samples = iridanext_json.files.samples
             def iridanext_metadata = iridanext_json.metadata.samples
 
-            assert iridanext_global.findAll { it.path == "process/fastmatch.xlsx" }.size() == 1
-            assert iridanext_global.findAll { it.path == "process/fastmatch.tsv" }.size() == 0
+            assert iridanext_global.findAll { it.path == "process_largest/fastmatch_10.xlsx" }.size() == 1
+            assert iridanext_global.findAll { it.path == "process_largest/fastmatch_10.tsv" }.size() == 0
 
             assert iridanext_metadata.size() == 6
 
             assert iridanext_metadata.containsKey("sample1")
             assert iridanext_metadata.sample1.fastmatch_status == "Completed"
-            assert iridanext_metadata.sample1.fastmatch_top_samples == "sample1,sample2,sample3,sample8,sample4,sample5,sample7,sample6"
-            assert iridanext_metadata.sample1.fastmatch_matched_samples_count == "8"
-            assert iridanext_metadata.sample1.fastmatch_threshold == "10.0"
+            assert iridanext_metadata.sample1.fastmatch_top_samples_10 == "sample1,sample2,sample3,sample8,sample4,sample5,sample7,sample6"
+            assert iridanext_metadata.sample1.fastmatch_matched_samples_count_10 == "8"
+            assert iridanext_metadata.sample1.fastmatch_threshold == "10"
             assert iridanext_metadata.sample1.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
-            assert iridanext_metadata.sample1.fastmatch_code_match == "1,2,3,4,5,6,7,8"
-            assert iridanext_metadata.sample1.fastmatch_top_genomic_address == "1.1.1.1,2.2.2.2,3.3.3.3,8.8.8.8,4.4.4.4,5.5.5.5,7.7.7.7,6.6.6.6"
-            assert iridanext_metadata.sample1.fastmatch_results_filename == "fastmatch.xlsx"
+            assert iridanext_metadata.sample1.fastmatch_code_match_10 == "1,2,3,4,5,6,7,8"
+            assert iridanext_metadata.sample1.fastmatch_top_genomic_address_10 == "1.1.1.1,2.2.2.2,3.3.3.3,8.8.8.8,4.4.4.4,5.5.5.5,7.7.7.7,6.6.6.6"
+            assert iridanext_metadata.sample1.fastmatch_results_filename == "fastmatch_10.xlsx"
 
             assert iridanext_metadata.containsKey("sample2")
             assert iridanext_metadata.sample2.fastmatch_status == "Completed"
-            assert iridanext_metadata.sample2.fastmatch_top_samples == "sample2,sample1,sample3,sample8,sample4,sample5,sample7,sample6"
-            assert iridanext_metadata.sample2.fastmatch_matched_samples_count == "8"
-            assert iridanext_metadata.sample2.fastmatch_threshold == "10.0"
+            assert iridanext_metadata.sample2.fastmatch_top_samples_10 == "sample2,sample1,sample3,sample8,sample4,sample5,sample7,sample6"
+            assert iridanext_metadata.sample2.fastmatch_matched_samples_count_10 == "8"
+            assert iridanext_metadata.sample2.fastmatch_threshold == "10"
             assert iridanext_metadata.sample2.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
-            assert iridanext_metadata.sample2.fastmatch_code_match == "1,2,3,4,5,6,7,8"
-            assert iridanext_metadata.sample2.fastmatch_top_genomic_address == "2.2.2.2,1.1.1.1,3.3.3.3,8.8.8.8,4.4.4.4,5.5.5.5,7.7.7.7,6.6.6.6"
-            assert iridanext_metadata.sample2.fastmatch_results_filename == "fastmatch.xlsx"
+            assert iridanext_metadata.sample2.fastmatch_code_match_10 == "1,2,3,4,5,6,7,8"
+            assert iridanext_metadata.sample2.fastmatch_top_genomic_address_10 == "2.2.2.2,1.1.1.1,3.3.3.3,8.8.8.8,4.4.4.4,5.5.5.5,7.7.7.7,6.6.6.6"
+            assert iridanext_metadata.sample2.fastmatch_results_filename == "fastmatch_10.xlsx"
 
             assert iridanext_metadata.containsKey("sample3")
             assert iridanext_metadata.sample3.fastmatch_status == "Completed"
-            assert iridanext_metadata.sample3.fastmatch_top_samples == "sample3,sample1,sample2,sample6,sample7,sample8,sample4,sample5"
-            assert iridanext_metadata.sample3.fastmatch_matched_samples_count == "8"
-            assert iridanext_metadata.sample3.fastmatch_threshold == "10.0"
+            assert iridanext_metadata.sample3.fastmatch_top_samples_10 == "sample3,sample1,sample2,sample6,sample7,sample8,sample4,sample5"
+            assert iridanext_metadata.sample3.fastmatch_matched_samples_count_10 == "8"
+            assert iridanext_metadata.sample3.fastmatch_threshold == "10"
             assert iridanext_metadata.sample3.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
-            assert iridanext_metadata.sample3.fastmatch_code_match == "1,2,3,4,5,6,7,8"
-            assert iridanext_metadata.sample3.fastmatch_top_genomic_address == "3.3.3.3,1.1.1.1,2.2.2.2,6.6.6.6,7.7.7.7,8.8.8.8,4.4.4.4,5.5.5.5"
-            assert iridanext_metadata.sample3.fastmatch_results_filename == "fastmatch.xlsx"
+            assert iridanext_metadata.sample3.fastmatch_code_match_10 == "1,2,3,4,5,6,7,8"
+            assert iridanext_metadata.sample3.fastmatch_top_genomic_address_10 == "3.3.3.3,1.1.1.1,2.2.2.2,6.6.6.6,7.7.7.7,8.8.8.8,4.4.4.4,5.5.5.5"
+            assert iridanext_metadata.sample3.fastmatch_results_filename == "fastmatch_10.xlsx"
 
             assert iridanext_metadata.containsKey("sample4")
             assert iridanext_metadata.sample4.fastmatch_status == "Completed"
-            assert iridanext_metadata.sample4.fastmatch_top_samples == "sample4,sample8,sample5,sample1,sample2,sample6,sample7,sample3"
-            assert iridanext_metadata.sample4.fastmatch_matched_samples_count == "8"
-            assert iridanext_metadata.sample4.fastmatch_threshold == "10.0"
+            assert iridanext_metadata.sample4.fastmatch_top_samples_10 == "sample4,sample8,sample5,sample1,sample2,sample6,sample7,sample3"
+            assert iridanext_metadata.sample4.fastmatch_matched_samples_count_10 == "8"
+            assert iridanext_metadata.sample4.fastmatch_threshold == "10"
             assert iridanext_metadata.sample4.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
-            assert iridanext_metadata.sample4.fastmatch_code_match == "1,2,3,4,5,6,7,8"
-            assert iridanext_metadata.sample4.fastmatch_top_genomic_address == "4.4.4.4,8.8.8.8,5.5.5.5,1.1.1.1,2.2.2.2,6.6.6.6,7.7.7.7,3.3.3.3"
-            assert iridanext_metadata.sample4.fastmatch_results_filename == "fastmatch.xlsx"
+            assert iridanext_metadata.sample4.fastmatch_code_match_10 == "1,2,3,4,5,6,7,8"
+            assert iridanext_metadata.sample4.fastmatch_top_genomic_address_10 == "4.4.4.4,8.8.8.8,5.5.5.5,1.1.1.1,2.2.2.2,6.6.6.6,7.7.7.7,3.3.3.3"
+            assert iridanext_metadata.sample4.fastmatch_results_filename == "fastmatch_10.xlsx"
 
             assert iridanext_metadata.containsKey("sample5")
             assert iridanext_metadata.sample5.fastmatch_status == "Completed"
-            assert iridanext_metadata.sample5.fastmatch_top_samples == "sample5,sample8,sample4,sample7,sample1,sample2,sample3,sample6"
-            assert iridanext_metadata.sample5.fastmatch_matched_samples_count == "8"
-            assert iridanext_metadata.sample5.fastmatch_threshold == "10.0"
+            assert iridanext_metadata.sample5.fastmatch_top_samples_10 == "sample5,sample8,sample4,sample7,sample1,sample2,sample3,sample6"
+            assert iridanext_metadata.sample5.fastmatch_matched_samples_count_10 == "8"
+            assert iridanext_metadata.sample5.fastmatch_threshold == "10"
             assert iridanext_metadata.sample5.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
-            assert iridanext_metadata.sample5.fastmatch_code_match == "1,2,3,4,5,6,7,8"
-            assert iridanext_metadata.sample5.fastmatch_top_genomic_address == "5.5.5.5,8.8.8.8,4.4.4.4,7.7.7.7,1.1.1.1,2.2.2.2,3.3.3.3,6.6.6.6"
-            assert iridanext_metadata.sample5.fastmatch_results_filename == "fastmatch.xlsx"
+            assert iridanext_metadata.sample5.fastmatch_code_match_10 == "1,2,3,4,5,6,7,8"
+            assert iridanext_metadata.sample5.fastmatch_top_genomic_address_10 == "5.5.5.5,8.8.8.8,4.4.4.4,7.7.7.7,1.1.1.1,2.2.2.2,3.3.3.3,6.6.6.6"
+            assert iridanext_metadata.sample5.fastmatch_results_filename == "fastmatch_10.xlsx"
 
             assert iridanext_metadata.containsKey("sample6")
             assert iridanext_metadata.sample6.fastmatch_status == "Completed"
-            assert iridanext_metadata.sample6.fastmatch_top_samples == "sample6,sample7,sample3,sample4,sample8,sample1,sample2,sample5"
-            assert iridanext_metadata.sample6.fastmatch_matched_samples_count == "8"
-            assert iridanext_metadata.sample6.fastmatch_threshold == "10.0"
+            assert iridanext_metadata.sample6.fastmatch_top_samples_10 == "sample6,sample7,sample3,sample4,sample8,sample1,sample2,sample5"
+            assert iridanext_metadata.sample6.fastmatch_matched_samples_count_10 == "8"
+            assert iridanext_metadata.sample6.fastmatch_threshold == "10"
             assert iridanext_metadata.sample6.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
-            assert iridanext_metadata.sample6.fastmatch_code_match == "1,2,3,4,5,6,7,8"
-            assert iridanext_metadata.sample6.fastmatch_top_genomic_address == "6.6.6.6,7.7.7.7,3.3.3.3,4.4.4.4,8.8.8.8,1.1.1.1,2.2.2.2,5.5.5.5"
-            assert iridanext_metadata.sample6.fastmatch_results_filename == "fastmatch.xlsx"
+            assert iridanext_metadata.sample6.fastmatch_code_match_10 == "1,2,3,4,5,6,7,8"
+            assert iridanext_metadata.sample6.fastmatch_top_genomic_address_10 == "6.6.6.6,7.7.7.7,3.3.3.3,4.4.4.4,8.8.8.8,1.1.1.1,2.2.2.2,5.5.5.5"
+            assert iridanext_metadata.sample6.fastmatch_results_filename == "fastmatch_10.xlsx"
 
             assert iridanext_samples.isEmpty()
 
@@ -1022,23 +1022,23 @@ nextflow_pipeline {
             assert path("$launchDir/results/append/distances_and_metadata.tsv").exists()
             assert path("$launchDir/results/locidex/concat/query/profile_concat_query.tsv").exists()
             assert path("$launchDir/results/locidex/concat/reference/profile_concat_ref.tsv").exists()
-            assert path("$launchDir/results/process/fastmatch.tsv").exists()
-            assert path("$launchDir/results/process/fastmatch.xlsx").exists()
-            assert path("$launchDir/results/process/fastmatch.scheduled.tsv").exists()
+            assert path("$launchDir/results/process_largest/fastmatch_10.tsv").exists()
+            assert path("$launchDir/results/process_largest/fastmatch_10.xlsx").exists()
+            assert path("$launchDir/results/process_largest/fastmatch_10.scheduled.tsv").exists()
             assert path("$launchDir/results/distances/profile_dists.results.tsv").exists()
 
             // Check Processed Output
-            def processed_output_tsv = path("$launchDir/results/process/fastmatch.tsv")
-            def processed_output_xlsx = path("$launchDir/results/process/fastmatch.xlsx")
-            def scheduled_output_tsv = path("$launchDir/results/process/fastmatch.scheduled.tsv")
+            def processed_output_tsv = path("$launchDir/results/process_largest/fastmatch_10.tsv")
+            def processed_output_xlsx = path("$launchDir/results/process_largest/fastmatch_10.xlsx")
+            def scheduled_output_tsv = path("$launchDir/results/process_largest/fastmatch_10.scheduled.tsv")
 
             def lines = scheduled_output_tsv.text.split("\n")
-            assert lines[0] == "query_id\tfastmatch_status\tfastmatch_top_samples\tfastmatch_matched_samples_count\tfastmatch_threshold\tfastmatch_date\tfastmatch_code_match\tfastmatch_top_genomic_address\tfastmatch_results_filename"
+            assert lines[0] == "query_id\tfastmatch_status\tfastmatch_top_samples_10\tfastmatch_matched_samples_count_10\tfastmatch_threshold\tfastmatch_date\tfastmatch_code_match_10\tfastmatch_top_genomic_address_10\tfastmatch_results_filename"
 
-            def sample1_regex = /sample1\tCompleted\tsample1,sample2,sample3\t3\t10.0\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3\t1.1.1.1,1.1.1.2,2.3.4.5\tfastmatch.xlsx/
+            def sample1_regex = /sample1\tCompleted\tsample1,sample2,sample3\t3\t10\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3\t1.1.1.1,1.1.1.2,2.3.4.5\tfastmatch_10.xlsx/
             assert lines[1].matches(sample1_regex)
 
-            def sample2_regex = /sample2\tCompleted\tsample2,sample1,sample3\t3\t10.0\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3\t1.1.1.2,1.1.1.1,2.3.4.5\tfastmatch.xlsx/
+            def sample2_regex = /sample2\tCompleted\tsample2,sample1,sample3\t3\t10\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3\t1.1.1.2,1.1.1.1,2.3.4.5\tfastmatch_10.xlsx/
             assert lines[2].matches(sample2_regex)
 
             assert processed_output_tsv.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tgenomic_address_name\tnational_outbreak_code\tfastmatch_status\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8\tmetadata_9\tmetadata_10\tmetadata_11\tmetadata_12\tmetadata_13\tmetadata_14\tmetadata_15\tmetadata_16")
@@ -1055,30 +1055,30 @@ nextflow_pipeline {
             def iridanext_samples = iridanext_json.files.samples
             def iridanext_metadata = iridanext_json.metadata.samples
 
-            assert iridanext_global.findAll { it.path == "process/fastmatch.xlsx" }.size() == 1
-            assert iridanext_global.findAll { it.path == "process/fastmatch.tsv" }.size() == 0
+            assert iridanext_global.findAll { it.path == "process_largest/fastmatch_10.xlsx" }.size() == 1
+            assert iridanext_global.findAll { it.path == "process_largest/fastmatch_10.tsv" }.size() == 0
 
             assert iridanext_metadata.size() == 2
 
             assert iridanext_metadata.containsKey("sample1")
             assert iridanext_metadata.sample1.fastmatch_status == "Completed"
-            assert iridanext_metadata.sample1.fastmatch_top_samples == "sample1,sample2,sample3"
-            assert iridanext_metadata.sample1.fastmatch_matched_samples_count == "3"
-            assert iridanext_metadata.sample1.fastmatch_threshold == "10.0"
+            assert iridanext_metadata.sample1.fastmatch_top_samples_10 == "sample1,sample2,sample3"
+            assert iridanext_metadata.sample1.fastmatch_matched_samples_count_10 == "3"
+            assert iridanext_metadata.sample1.fastmatch_threshold == "10"
             assert iridanext_metadata.sample1.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
-            assert iridanext_metadata.sample1.fastmatch_code_match == "1,2,3"
-            assert iridanext_metadata.sample1.fastmatch_top_genomic_address == "1.1.1.1,1.1.1.2,2.3.4.5"
-            assert iridanext_metadata.sample1.fastmatch_results_filename == "fastmatch.xlsx"
+            assert iridanext_metadata.sample1.fastmatch_matched_samples_count_10 == "3"
+            assert iridanext_metadata.sample1.fastmatch_matched_samples_count_10 == "3"
+            assert iridanext_metadata.sample1.fastmatch_results_filename == "fastmatch_10.xlsx"
 
             assert iridanext_metadata.containsKey("sample2")
             assert iridanext_metadata.sample2.fastmatch_status == "Completed"
-            assert iridanext_metadata.sample2.fastmatch_top_samples == "sample2,sample1,sample3"
-            assert iridanext_metadata.sample2.fastmatch_matched_samples_count == "3"
-            assert iridanext_metadata.sample2.fastmatch_threshold == "10.0"
+            assert iridanext_metadata.sample2.fastmatch_top_samples_10 == "sample2,sample1,sample3"
+            assert iridanext_metadata.sample2.fastmatch_matched_samples_count_10 == "3"
+            assert iridanext_metadata.sample2.fastmatch_threshold == "10"
             assert iridanext_metadata.sample2.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
-            assert iridanext_metadata.sample2.fastmatch_code_match == "1,2,3"
-            assert iridanext_metadata.sample2.fastmatch_top_genomic_address == "1.1.1.2,1.1.1.1,2.3.4.5"
-            assert iridanext_metadata.sample2.fastmatch_results_filename == "fastmatch.xlsx"
+            assert iridanext_metadata.sample2.fastmatch_code_match_10 == "1,2,3"
+            assert iridanext_metadata.sample2.fastmatch_top_genomic_address_10 == "1.1.1.2,1.1.1.1,2.3.4.5"
+            assert iridanext_metadata.sample2.fastmatch_results_filename == "fastmatch_10.xlsx"
 
             assert iridanext_samples.isEmpty()
         }
@@ -1116,23 +1116,23 @@ nextflow_pipeline {
             assert path("$launchDir/results/append/distances_and_metadata.tsv").exists()
             assert path("$launchDir/results/locidex/concat/query/profile_concat_query.tsv").exists()
             assert path("$launchDir/results/locidex/concat/reference/profile_concat_ref.tsv").exists()
-            assert path("$launchDir/results/process/fastmatch.tsv").exists()
-            assert path("$launchDir/results/process/fastmatch.xlsx").exists()
-            assert path("$launchDir/results/process/fastmatch.scheduled.tsv").exists()
+            assert path("$launchDir/results/process_largest/fastmatch_10.tsv").exists()
+            assert path("$launchDir/results/process_largest/fastmatch_10.xlsx").exists()
+            assert path("$launchDir/results/process_largest/fastmatch_10.scheduled.tsv").exists()
             assert path("$launchDir/results/distances/profile_dists.results.tsv").exists()
 
             // Check Processed Output
-            def processed_output_tsv = path("$launchDir/results/process/fastmatch.tsv")
-            def processed_output_xlsx = path("$launchDir/results/process/fastmatch.xlsx")
-            def scheduled_output_tsv = path("$launchDir/results/process/fastmatch.scheduled.tsv")
+            def processed_output_tsv = path("$launchDir/results/process_largest/fastmatch_10.tsv")
+            def processed_output_xlsx = path("$launchDir/results/process_largest/fastmatch_10.xlsx")
+            def scheduled_output_tsv = path("$launchDir/results/process_largest/fastmatch_10.scheduled.tsv")
 
             def lines = scheduled_output_tsv.text.split("\n")
-            assert lines[0] == "query_id\tfastmatch_status\tfastmatch_top_samples\tfastmatch_matched_samples_count\tfastmatch_threshold\tfastmatch_date\tfastmatch_code_match\tfastmatch_top_genomic_address\tfastmatch_results_filename"
+            assert lines[0] == "query_id\tfastmatch_status\tfastmatch_top_samples_10\tfastmatch_matched_samples_count_10\tfastmatch_threshold\tfastmatch_date\tfastmatch_code_match_10\tfastmatch_top_genomic_address_10\tfastmatch_results_filename"
 
-            def sample1_regex = /sample1\tCompleted\tsample1,sample2,sample3\t3\t10.0\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3\t\tfastmatch.xlsx/
+            def sample1_regex = /sample1\tCompleted\tsample1,sample2,sample3\t3\t10\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3\t\tfastmatch_10.xlsx/
             assert lines[1].matches(sample1_regex)
 
-            def sample2_regex = /sample2\tCompleted\tsample2,sample1,sample3\t3\t10.0\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3\t\tfastmatch.xlsx/
+            def sample2_regex = /sample2\tCompleted\tsample2,sample1,sample3\t3\t10\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3\t\tfastmatch_10.xlsx/
             assert lines[2].matches(sample2_regex)
 
             assert processed_output_tsv.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tgenomic_address_name\tnational_outbreak_code\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8\tmetadata_9\tmetadata_10\tmetadata_11\tmetadata_12\tmetadata_13\tmetadata_14\tmetadata_15\tmetadata_16")
@@ -1149,30 +1149,30 @@ nextflow_pipeline {
             def iridanext_samples = iridanext_json.files.samples
             def iridanext_metadata = iridanext_json.metadata.samples
 
-            assert iridanext_global.findAll { it.path == "process/fastmatch.xlsx" }.size() == 1
-            assert iridanext_global.findAll { it.path == "process/fastmatch.tsv" }.size() == 0
+            assert iridanext_global.findAll { it.path == "process_largest/fastmatch_10.xlsx" }.size() == 1
+            assert iridanext_global.findAll { it.path == "process_largest/fastmatch_10.tsv" }.size() == 0
 
             assert iridanext_metadata.size() == 2
 
             assert iridanext_metadata.containsKey("sample1")
             assert iridanext_metadata.sample1.fastmatch_status == "Completed"
-            assert iridanext_metadata.sample1.fastmatch_top_samples == "sample1,sample2,sample3"
-            assert iridanext_metadata.sample1.fastmatch_matched_samples_count == "3"
-            assert iridanext_metadata.sample1.fastmatch_threshold == "10.0"
+            assert iridanext_metadata.sample1.fastmatch_top_samples_10 == "sample1,sample2,sample3"
+            assert iridanext_metadata.sample1.fastmatch_matched_samples_count_10 == "3"
+            assert iridanext_metadata.sample1.fastmatch_threshold == "10"
             assert iridanext_metadata.sample1.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
-            assert iridanext_metadata.sample1.fastmatch_code_match == "1,2,3"
-            assert iridanext_metadata.sample1.fastmatch_top_genomic_address == ""
-            assert iridanext_metadata.sample1.fastmatch_results_filename == "fastmatch.xlsx"
+            assert iridanext_metadata.sample1.fastmatch_matched_samples_count_10 == "3"
+            assert iridanext_metadata.sample1.fastmatch_top_genomic_address_10 == ""
+            assert iridanext_metadata.sample1.fastmatch_results_filename == "fastmatch_10.xlsx"
 
             assert iridanext_metadata.containsKey("sample2")
             assert iridanext_metadata.sample2.fastmatch_status == "Completed"
-            assert iridanext_metadata.sample2.fastmatch_top_samples == "sample2,sample1,sample3"
-            assert iridanext_metadata.sample2.fastmatch_matched_samples_count == "3"
-            assert iridanext_metadata.sample2.fastmatch_threshold == "10.0"
+            assert iridanext_metadata.sample2.fastmatch_top_samples_10 == "sample2,sample1,sample3"
+            assert iridanext_metadata.sample2.fastmatch_matched_samples_count_10 == "3"
+            assert iridanext_metadata.sample2.fastmatch_threshold == "10"
             assert iridanext_metadata.sample2.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
-            assert iridanext_metadata.sample2.fastmatch_code_match == "1,2,3"
-            assert iridanext_metadata.sample2.fastmatch_top_genomic_address == ""
-            assert iridanext_metadata.sample2.fastmatch_results_filename == "fastmatch.xlsx"
+            assert iridanext_metadata.sample2.fastmatch_code_match_10 == "1,2,3"
+            assert iridanext_metadata.sample2.fastmatch_top_genomic_address_10 == ""
+            assert iridanext_metadata.sample2.fastmatch_results_filename == "fastmatch_10.xlsx"
 
             assert iridanext_samples.isEmpty()
         }
@@ -1210,23 +1210,23 @@ nextflow_pipeline {
             assert path("$launchDir/results/append/distances_and_metadata.tsv").exists()
             assert path("$launchDir/results/locidex/concat/query/profile_concat_query.tsv").exists()
             assert path("$launchDir/results/locidex/concat/reference/profile_concat_ref.tsv").exists()
-            assert path("$launchDir/results/process/fastmatch.tsv").exists()
-            assert path("$launchDir/results/process/fastmatch.xlsx").exists()
-            assert path("$launchDir/results/process/fastmatch.scheduled.tsv").exists()
+            assert path("$launchDir/results/process_largest/fastmatch_10.tsv").exists()
+            assert path("$launchDir/results/process_largest/fastmatch_10.xlsx").exists()
+            assert path("$launchDir/results/process_largest/fastmatch_10.scheduled.tsv").exists()
             assert path("$launchDir/results/distances/profile_dists.results.tsv").exists()
 
             // Check Processed Output
-            def processed_output_tsv = path("$launchDir/results/process/fastmatch.tsv")
-            def processed_output_xlsx = path("$launchDir/results/process/fastmatch.xlsx")
-            def scheduled_output_tsv = path("$launchDir/results/process/fastmatch.scheduled.tsv")
+            def processed_output_tsv = path("$launchDir/results/process_largest/fastmatch_10.tsv")
+            def processed_output_xlsx = path("$launchDir/results/process_largest/fastmatch_10.xlsx")
+            def scheduled_output_tsv = path("$launchDir/results/process_largest/fastmatch_10.scheduled.tsv")
 
             def lines = scheduled_output_tsv.text.split("\n")
-            assert lines[0] == "query_id\tfastmatch_status\tfastmatch_top_samples\tfastmatch_matched_samples_count\tfastmatch_threshold\tfastmatch_date\tfastmatch_code_match\tfastmatch_top_genomic_address\tfastmatch_results_filename"
+            assert lines[0] == "query_id\tfastmatch_status\tfastmatch_top_samples_10\tfastmatch_matched_samples_count_10\tfastmatch_threshold\tfastmatch_date\tfastmatch_code_match_10\tfastmatch_top_genomic_address_10\tfastmatch_results_filename"
 
-            def sample1_regex = /sample1\tCompleted\tsample1,sample2,sample3\t3\t10.0\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t\t1.1.1.1,1.1.1.2,2.3.4.5\tfastmatch.xlsx/
+            def sample1_regex = /sample1\tCompleted\tsample1,sample2,sample3\t3\t10\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t\t1.1.1.1,1.1.1.2,2.3.4.5\tfastmatch_10.xlsx/
             assert lines[1].matches(sample1_regex)
 
-            def sample2_regex = /sample2\tCompleted\tsample2,sample1,sample3\t3\t10.0\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t\t1.1.1.2,1.1.1.1,2.3.4.5\tfastmatch.xlsx/
+            def sample2_regex = /sample2\tCompleted\tsample2,sample1,sample3\t3\t10\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t\t1.1.1.2,1.1.1.1,2.3.4.5\tfastmatch_10.xlsx/
             assert lines[2].matches(sample2_regex)
 
             assert processed_output_tsv.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tgenomic_address_name\tnational_outbreak_code\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8\tmetadata_9\tmetadata_10\tmetadata_11\tmetadata_12\tmetadata_13\tmetadata_14\tmetadata_15\tmetadata_16")
@@ -1243,30 +1243,30 @@ nextflow_pipeline {
             def iridanext_samples = iridanext_json.files.samples
             def iridanext_metadata = iridanext_json.metadata.samples
 
-            assert iridanext_global.findAll { it.path == "process/fastmatch.xlsx" }.size() == 1
-            assert iridanext_global.findAll { it.path == "process/fastmatch.tsv" }.size() == 0
+            assert iridanext_global.findAll { it.path == "process_largest/fastmatch_10.xlsx" }.size() == 1
+            assert iridanext_global.findAll { it.path == "process_largest/fastmatch_10.tsv" }.size() == 0
 
             assert iridanext_metadata.size() == 2
 
             assert iridanext_metadata.containsKey("sample1")
             assert iridanext_metadata.sample1.fastmatch_status == "Completed"
-            assert iridanext_metadata.sample1.fastmatch_top_samples == "sample1,sample2,sample3"
-            assert iridanext_metadata.sample1.fastmatch_matched_samples_count == "3"
-            assert iridanext_metadata.sample1.fastmatch_threshold == "10.0"
+            assert iridanext_metadata.sample1.fastmatch_top_samples_10 == "sample1,sample2,sample3"
+            assert iridanext_metadata.sample1.fastmatch_matched_samples_count_10 == "3"
+            assert iridanext_metadata.sample1.fastmatch_threshold == "10"
             assert iridanext_metadata.sample1.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
-            assert iridanext_metadata.sample1.fastmatch_code_match == ""
-            assert iridanext_metadata.sample1.fastmatch_top_genomic_address == "1.1.1.1,1.1.1.2,2.3.4.5"
-            assert iridanext_metadata.sample1.fastmatch_results_filename == "fastmatch.xlsx"
+            assert iridanext_metadata.sample1.fastmatch_code_match_10 == ""
+            assert iridanext_metadata.sample1.fastmatch_matched_samples_count_10 == "3"
+            assert iridanext_metadata.sample1.fastmatch_results_filename == "fastmatch_10.xlsx"
 
             assert iridanext_metadata.containsKey("sample2")
             assert iridanext_metadata.sample2.fastmatch_status == "Completed"
-            assert iridanext_metadata.sample2.fastmatch_top_samples == "sample2,sample1,sample3"
-            assert iridanext_metadata.sample2.fastmatch_matched_samples_count == "3"
-            assert iridanext_metadata.sample2.fastmatch_threshold == "10.0"
+            assert iridanext_metadata.sample2.fastmatch_top_samples_10 == "sample2,sample1,sample3"
+            assert iridanext_metadata.sample2.fastmatch_matched_samples_count_10 == "3"
+            assert iridanext_metadata.sample2.fastmatch_threshold == "10"
             assert iridanext_metadata.sample2.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
-            assert iridanext_metadata.sample2.fastmatch_code_match == ""
-            assert iridanext_metadata.sample2.fastmatch_top_genomic_address == "1.1.1.2,1.1.1.1,2.3.4.5"
-            assert iridanext_metadata.sample2.fastmatch_results_filename == "fastmatch.xlsx"
+            assert iridanext_metadata.sample2.fastmatch_code_match_10 == ""
+            assert iridanext_metadata.sample2.fastmatch_top_genomic_address_10 == "1.1.1.2,1.1.1.1,2.3.4.5"
+            assert iridanext_metadata.sample2.fastmatch_results_filename == "fastmatch_10.xlsx"
 
             assert iridanext_samples.isEmpty()
         }
@@ -1304,23 +1304,23 @@ nextflow_pipeline {
             assert path("$launchDir/results/append/distances_and_metadata.tsv").exists()
             assert path("$launchDir/results/locidex/concat/query/profile_concat_query.tsv").exists()
             assert path("$launchDir/results/locidex/concat/reference/profile_concat_ref.tsv").exists()
-            assert path("$launchDir/results/process/fastmatch.tsv").exists()
-            assert path("$launchDir/results/process/fastmatch.xlsx").exists()
-            assert path("$launchDir/results/process/fastmatch.scheduled.tsv").exists()
+            assert path("$launchDir/results/process_largest/fastmatch_10.tsv").exists()
+            assert path("$launchDir/results/process_largest/fastmatch_10.xlsx").exists()
+            assert path("$launchDir/results/process_largest/fastmatch_10.scheduled.tsv").exists()
             assert path("$launchDir/results/distances/profile_dists.results.tsv").exists()
 
             // Check Processed Output
-            def processed_output_tsv = path("$launchDir/results/process/fastmatch.tsv")
-            def processed_output_xlsx = path("$launchDir/results/process/fastmatch.xlsx")
-            def scheduled_output_tsv = path("$launchDir/results/process/fastmatch.scheduled.tsv")
+            def processed_output_tsv = path("$launchDir/results/process_largest/fastmatch_10.tsv")
+            def processed_output_xlsx = path("$launchDir/results/process_largest/fastmatch_10.xlsx")
+            def scheduled_output_tsv = path("$launchDir/results/process_largest/fastmatch_10.scheduled.tsv")
 
             def lines = scheduled_output_tsv.text.split("\n")
-            assert lines[0] == "query_id\tfastmatch_status\tfastmatch_top_samples\tfastmatch_matched_samples_count\tfastmatch_threshold\tfastmatch_date\tfastmatch_code_match\tfastmatch_top_genomic_address\tfastmatch_results_filename"
+            assert lines[0] == "query_id\tfastmatch_status\tfastmatch_top_samples_10\tfastmatch_matched_samples_count_10\tfastmatch_threshold\tfastmatch_date\tfastmatch_code_match_10\tfastmatch_top_genomic_address_10\tfastmatch_results_filename"
 
-            def sample1_regex = /sample1\tCompleted\tsample1,sample2,sample3\t3\t10.0\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t\t\tfastmatch.xlsx/
+            def sample1_regex = /sample1\tCompleted\tsample1,sample2,sample3\t3\t10\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t\t\tfastmatch_10.xlsx/
             assert lines[1].matches(sample1_regex)
 
-            def sample2_regex = /sample2\tCompleted\tsample2,sample1,sample3\t3\t10.0\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t\t\tfastmatch.xlsx/
+            def sample2_regex = /sample2\tCompleted\tsample2,sample1,sample3\t3\t10\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t\t\tfastmatch_10.xlsx/
             assert lines[2].matches(sample2_regex)
 
             assert processed_output_tsv.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tgenomic_address_name\tnational_outbreak_code\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8\tmetadata_9\tmetadata_10\tmetadata_11\tmetadata_12\tmetadata_13\tmetadata_14\tmetadata_15\tmetadata_16")
@@ -1337,30 +1337,30 @@ nextflow_pipeline {
             def iridanext_samples = iridanext_json.files.samples
             def iridanext_metadata = iridanext_json.metadata.samples
 
-            assert iridanext_global.findAll { it.path == "process/fastmatch.xlsx" }.size() == 1
-            assert iridanext_global.findAll { it.path == "process/fastmatch.tsv" }.size() == 0
+            assert iridanext_global.findAll { it.path == "process_largest/fastmatch_10.xlsx" }.size() == 1
+            assert iridanext_global.findAll { it.path == "process_largest/fastmatch_10.tsv" }.size() == 0
 
             assert iridanext_metadata.size() == 2
 
             assert iridanext_metadata.containsKey("sample1")
             assert iridanext_metadata.sample1.fastmatch_status == "Completed"
-            assert iridanext_metadata.sample1.fastmatch_top_samples == "sample1,sample2,sample3"
-            assert iridanext_metadata.sample1.fastmatch_matched_samples_count == "3"
-            assert iridanext_metadata.sample1.fastmatch_threshold == "10.0"
+            assert iridanext_metadata.sample1.fastmatch_top_samples_10 == "sample1,sample2,sample3"
+            assert iridanext_metadata.sample1.fastmatch_matched_samples_count_10 == "3"
+            assert iridanext_metadata.sample1.fastmatch_threshold == "10"
             assert iridanext_metadata.sample1.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
-            assert iridanext_metadata.sample1.fastmatch_code_match == ""
-            assert iridanext_metadata.sample1.fastmatch_top_genomic_address == ""
-            assert iridanext_metadata.sample1.fastmatch_results_filename == "fastmatch.xlsx"
+            assert iridanext_metadata.sample1.fastmatch_code_match_10 == ""
+            assert iridanext_metadata.sample1.fastmatch_top_genomic_address_10 == ""
+            assert iridanext_metadata.sample1.fastmatch_results_filename == "fastmatch_10.xlsx"
 
             assert iridanext_metadata.containsKey("sample2")
             assert iridanext_metadata.sample2.fastmatch_status == "Completed"
-            assert iridanext_metadata.sample2.fastmatch_top_samples == "sample2,sample1,sample3"
-            assert iridanext_metadata.sample2.fastmatch_matched_samples_count == "3"
-            assert iridanext_metadata.sample2.fastmatch_threshold == "10.0"
+            assert iridanext_metadata.sample2.fastmatch_top_samples_10 == "sample2,sample1,sample3"
+            assert iridanext_metadata.sample2.fastmatch_matched_samples_count_10 == "3"
+            assert iridanext_metadata.sample2.fastmatch_threshold == "10"
             assert iridanext_metadata.sample2.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
-            assert iridanext_metadata.sample2.fastmatch_code_match == ""
-            assert iridanext_metadata.sample2.fastmatch_top_genomic_address == ""
-            assert iridanext_metadata.sample2.fastmatch_results_filename == "fastmatch.xlsx"
+            assert iridanext_metadata.sample2.fastmatch_code_match_10 == ""
+            assert iridanext_metadata.sample2.fastmatch_top_genomic_address_10 == ""
+            assert iridanext_metadata.sample2.fastmatch_results_filename == "fastmatch_10.xlsx"
 
             assert iridanext_samples.isEmpty()
         }
@@ -1398,23 +1398,23 @@ nextflow_pipeline {
             assert path("$launchDir/results/append/distances_and_metadata.tsv").exists()
             assert path("$launchDir/results/locidex/concat/query/profile_concat_query.tsv").exists()
             assert path("$launchDir/results/locidex/concat/reference/profile_concat_ref.tsv").exists()
-            assert path("$launchDir/results/process/fastmatch.tsv").exists()
-            assert path("$launchDir/results/process/fastmatch.xlsx").exists()
-            assert path("$launchDir/results/process/fastmatch.scheduled.tsv").exists()
+            assert path("$launchDir/results/process_largest/fastmatch_10.tsv").exists()
+            assert path("$launchDir/results/process_largest/fastmatch_10.xlsx").exists()
+            assert path("$launchDir/results/process_largest/fastmatch_10.scheduled.tsv").exists()
             assert path("$launchDir/results/distances/profile_dists.results.tsv").exists()
 
             // Check Processed Output
-            def processed_output_tsv = path("$launchDir/results/process/fastmatch.tsv")
-            def processed_output_xlsx = path("$launchDir/results/process/fastmatch.xlsx")
-            def scheduled_output_tsv = path("$launchDir/results/process/fastmatch.scheduled.tsv")
+            def processed_output_tsv = path("$launchDir/results/process_largest/fastmatch_10.tsv")
+            def processed_output_xlsx = path("$launchDir/results/process_largest/fastmatch_10.xlsx")
+            def scheduled_output_tsv = path("$launchDir/results/process_largest/fastmatch_10.scheduled.tsv")
 
             def lines = scheduled_output_tsv.text.split("\n")
-            assert lines[0] == "query_id\tfastmatch_status\tfastmatch_top_samples\tfastmatch_matched_samples_count\tfastmatch_threshold\tfastmatch_date\tfastmatch_code_match\tfastmatch_top_genomic_address\tfastmatch_results_filename"
+            assert lines[0] == "query_id\tfastmatch_status\tfastmatch_top_samples_10\tfastmatch_matched_samples_count_10\tfastmatch_threshold\tfastmatch_date\tfastmatch_code_match_10\tfastmatch_top_genomic_address_10\tfastmatch_results_filename"
 
-            def sample1_regex = /sample1\tCompleted\tsample1,sample2,sample3\t3\t10.0\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1\t1.1.1.1\tfastmatch.xlsx/
+            def sample1_regex = /sample1\tCompleted\tsample1,sample2,sample3\t3\t10\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1\t1.1.1.1\tfastmatch_10.xlsx/
             assert lines[1].matches(sample1_regex)
 
-            def sample2_regex = /sample2\tCompleted\tsample2,sample1,sample3\t3\t10.0\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1\t1.1.1.1\tfastmatch.xlsx/
+            def sample2_regex = /sample2\tCompleted\tsample2,sample1,sample3\t3\t10\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1\t1.1.1.1\tfastmatch_10.xlsx/
             assert lines[2].matches(sample2_regex)
 
             assert processed_output_tsv.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tgenomic_address_name\tnational_outbreak_code\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8\tmetadata_9\tmetadata_10\tmetadata_11\tmetadata_12\tmetadata_13\tmetadata_14\tmetadata_15\tmetadata_16")
@@ -1431,30 +1431,30 @@ nextflow_pipeline {
             def iridanext_samples = iridanext_json.files.samples
             def iridanext_metadata = iridanext_json.metadata.samples
 
-            assert iridanext_global.findAll { it.path == "process/fastmatch.xlsx" }.size() == 1
-            assert iridanext_global.findAll { it.path == "process/fastmatch.tsv" }.size() == 0
+            assert iridanext_global.findAll { it.path == "process_largest/fastmatch_10.xlsx" }.size() == 1
+            assert iridanext_global.findAll { it.path == "process_largest/fastmatch_10.tsv" }.size() == 0
 
             assert iridanext_metadata.size() == 2
 
             assert iridanext_metadata.containsKey("sample1")
             assert iridanext_metadata.sample1.fastmatch_status == "Completed"
-            assert iridanext_metadata.sample1.fastmatch_top_samples == "sample1,sample2,sample3"
-            assert iridanext_metadata.sample1.fastmatch_matched_samples_count == "3"
-            assert iridanext_metadata.sample1.fastmatch_threshold == "10.0"
+            assert iridanext_metadata.sample1.fastmatch_top_samples_10 == "sample1,sample2,sample3"
+            assert iridanext_metadata.sample1.fastmatch_matched_samples_count_10 == "3"
+            assert iridanext_metadata.sample1.fastmatch_threshold == "10"
             assert iridanext_metadata.sample1.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
-            assert iridanext_metadata.sample1.fastmatch_code_match == "1"
-            assert iridanext_metadata.sample1.fastmatch_top_genomic_address == "1.1.1.1"
-            assert iridanext_metadata.sample1.fastmatch_results_filename == "fastmatch.xlsx"
+            assert iridanext_metadata.sample1.fastmatch_code_match_10 == "1"
+            assert iridanext_metadata.sample1.fastmatch_top_genomic_address_10 == "1.1.1.1"
+            assert iridanext_metadata.sample1.fastmatch_results_filename == "fastmatch_10.xlsx"
 
             assert iridanext_metadata.containsKey("sample2")
             assert iridanext_metadata.sample2.fastmatch_status == "Completed"
-            assert iridanext_metadata.sample2.fastmatch_top_samples == "sample2,sample1,sample3"
-            assert iridanext_metadata.sample2.fastmatch_matched_samples_count == "3"
-            assert iridanext_metadata.sample2.fastmatch_threshold == "10.0"
+            assert iridanext_metadata.sample2.fastmatch_top_samples_10 == "sample2,sample1,sample3"
+            assert iridanext_metadata.sample2.fastmatch_matched_samples_count_10 == "3"
+            assert iridanext_metadata.sample2.fastmatch_threshold == "10"
             assert iridanext_metadata.sample2.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
-            assert iridanext_metadata.sample2.fastmatch_code_match == "1"
-            assert iridanext_metadata.sample2.fastmatch_top_genomic_address == "1.1.1.1"
-            assert iridanext_metadata.sample2.fastmatch_results_filename == "fastmatch.xlsx"
+            assert iridanext_metadata.sample2.fastmatch_code_match_10 == "1"
+            assert iridanext_metadata.sample2.fastmatch_top_genomic_address_10 == "1.1.1.1"
+            assert iridanext_metadata.sample2.fastmatch_results_filename == "fastmatch_10.xlsx"
 
             assert iridanext_samples.isEmpty()
         }
@@ -1492,23 +1492,23 @@ nextflow_pipeline {
             assert path("$launchDir/results/append/distances_and_metadata.tsv").exists()
             assert path("$launchDir/results/locidex/concat/query/profile_concat_query.tsv").exists()
             assert path("$launchDir/results/locidex/concat/reference/profile_concat_ref.tsv").exists()
-            assert path("$launchDir/results/process/fastmatch.tsv").exists()
-            assert path("$launchDir/results/process/fastmatch.xlsx").exists()
-            assert path("$launchDir/results/process/fastmatch.scheduled.tsv").exists()
+            assert path("$launchDir/results/process_largest/fastmatch_10.tsv").exists()
+            assert path("$launchDir/results/process_largest/fastmatch_10.xlsx").exists()
+            assert path("$launchDir/results/process_largest/fastmatch_10.scheduled.tsv").exists()
             assert path("$launchDir/results/distances/profile_dists.results.tsv").exists()
 
             // Check Processed Output
-            def processed_output_tsv = path("$launchDir/results/process/fastmatch.tsv")
-            def processed_output_xlsx = path("$launchDir/results/process/fastmatch.xlsx")
-            def scheduled_output_tsv = path("$launchDir/results/process/fastmatch.scheduled.tsv")
+            def processed_output_tsv = path("$launchDir/results/process_largest/fastmatch_10.tsv")
+            def processed_output_xlsx = path("$launchDir/results/process_largest/fastmatch_10.xlsx")
+            def scheduled_output_tsv = path("$launchDir/results/process_largest/fastmatch_10.scheduled.tsv")
 
             def lines = scheduled_output_tsv.text.split("\n")
-            assert lines[0] == "query_id\tfastmatch_status\tfastmatch_top_samples\tfastmatch_matched_samples_count\tfastmatch_threshold\tfastmatch_date\tfastmatch_code_match\tfastmatch_top_genomic_address\tfastmatch_results_filename"
+            assert lines[0] == "query_id\tfastmatch_status\tfastmatch_top_samples_10\tfastmatch_matched_samples_count_10\tfastmatch_threshold\tfastmatch_date\tfastmatch_code_match_10\tfastmatch_top_genomic_address_10\tfastmatch_results_filename"
 
-            def sample1_regex = /sample1\tCompleted\tsample1,sample2,sample3\t3\t10.0\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,3\t1.1.1.2\tfastmatch.xlsx/
+            def sample1_regex = /sample1\tCompleted\tsample1,sample2,sample3\t3\t10\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,3\t1.1.1.2\tfastmatch_10.xlsx/
             assert lines[1].matches(sample1_regex)
 
-            def sample2_regex = /sample2\tCompleted\tsample2,sample1,sample3\t3\t10.0\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,3\t1.1.1.2\tfastmatch.xlsx/
+            def sample2_regex = /sample2\tCompleted\tsample2,sample1,sample3\t3\t10\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,3\t1.1.1.2\tfastmatch_10.xlsx/
             assert lines[2].matches(sample2_regex)
 
             assert processed_output_tsv.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tgenomic_address_name\tnational_outbreak_code\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8\tmetadata_9\tmetadata_10\tmetadata_11\tmetadata_12\tmetadata_13\tmetadata_14\tmetadata_15\tmetadata_16")
@@ -1525,30 +1525,30 @@ nextflow_pipeline {
             def iridanext_samples = iridanext_json.files.samples
             def iridanext_metadata = iridanext_json.metadata.samples
 
-            assert iridanext_global.findAll { it.path == "process/fastmatch.xlsx" }.size() == 1
-            assert iridanext_global.findAll { it.path == "process/fastmatch.tsv" }.size() == 0
+            assert iridanext_global.findAll { it.path == "process_largest/fastmatch_10.xlsx" }.size() == 1
+            assert iridanext_global.findAll { it.path == "process_largest/fastmatch_10.tsv" }.size() == 0
 
             assert iridanext_metadata.size() == 2
 
             assert iridanext_metadata.containsKey("sample1")
             assert iridanext_metadata.sample1.fastmatch_status == "Completed"
-            assert iridanext_metadata.sample1.fastmatch_top_samples == "sample1,sample2,sample3"
-            assert iridanext_metadata.sample1.fastmatch_matched_samples_count == "3"
-            assert iridanext_metadata.sample1.fastmatch_threshold == "10.0"
+            assert iridanext_metadata.sample1.fastmatch_top_samples_10 == "sample1,sample2,sample3"
+            assert iridanext_metadata.sample1.fastmatch_matched_samples_count_10 == "3"
+            assert iridanext_metadata.sample1.fastmatch_threshold == "10"
             assert iridanext_metadata.sample1.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
-            assert iridanext_metadata.sample1.fastmatch_code_match == "1,3"
-            assert iridanext_metadata.sample1.fastmatch_top_genomic_address == "1.1.1.2"
-            assert iridanext_metadata.sample1.fastmatch_results_filename == "fastmatch.xlsx"
+            assert iridanext_metadata.sample1.fastmatch_code_match_10 == "1,3"
+            assert iridanext_metadata.sample1.fastmatch_top_genomic_address_10 == "1.1.1.2"
+            assert iridanext_metadata.sample1.fastmatch_results_filename == "fastmatch_10.xlsx"
 
             assert iridanext_metadata.containsKey("sample2")
             assert iridanext_metadata.sample2.fastmatch_status == "Completed"
-            assert iridanext_metadata.sample2.fastmatch_top_samples == "sample2,sample1,sample3"
-            assert iridanext_metadata.sample2.fastmatch_matched_samples_count == "3"
-            assert iridanext_metadata.sample2.fastmatch_threshold == "10.0"
+            assert iridanext_metadata.sample2.fastmatch_top_samples_10 == "sample2,sample1,sample3"
+            assert iridanext_metadata.sample2.fastmatch_matched_samples_count_10 == "3"
+            assert iridanext_metadata.sample2.fastmatch_threshold == "10"
             assert iridanext_metadata.sample2.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
-            assert iridanext_metadata.sample2.fastmatch_code_match == "1,3"
-            assert iridanext_metadata.sample2.fastmatch_top_genomic_address == "1.1.1.2"
-            assert iridanext_metadata.sample2.fastmatch_results_filename == "fastmatch.xlsx"
+            assert iridanext_metadata.sample2.fastmatch_code_match_10 == "1,3"
+            assert iridanext_metadata.sample2.fastmatch_top_genomic_address_10 == "1.1.1.2"
+            assert iridanext_metadata.sample2.fastmatch_results_filename == "fastmatch_10.xlsx"
 
             assert iridanext_samples.isEmpty()
         }
@@ -1586,23 +1586,23 @@ nextflow_pipeline {
             assert path("$launchDir/results/append/distances_and_metadata.tsv").exists()
             assert path("$launchDir/results/locidex/concat/query/profile_concat_query.tsv").exists()
             assert path("$launchDir/results/locidex/concat/reference/profile_concat_ref.tsv").exists()
-            assert path("$launchDir/results/process/fastmatch.tsv").exists()
-            assert path("$launchDir/results/process/fastmatch.xlsx").exists()
-            assert path("$launchDir/results/process/fastmatch.scheduled.tsv").exists()
+            assert path("$launchDir/results/process_largest/fastmatch_100.0.tsv").exists()
+            assert path("$launchDir/results/process_largest/fastmatch_100.0.xlsx").exists()
+            assert path("$launchDir/results/process_largest/fastmatch_100.0.scheduled.tsv").exists()
             assert path("$launchDir/results/distances/profile_dists.results.tsv").exists()
 
             // Check Processed Output
-            def processed_output_tsv = path("$launchDir/results/process/fastmatch.tsv")
-            def processed_output_xlsx = path("$launchDir/results/process/fastmatch.xlsx")
-            def scheduled_output_tsv = path("$launchDir/results/process/fastmatch.scheduled.tsv")
+            def processed_output_tsv = path("$launchDir/results/process_largest/fastmatch_100.0.tsv")
+            def processed_output_xlsx = path("$launchDir/results/process_largest/fastmatch_100.0.xlsx")
+            def scheduled_output_tsv = path("$launchDir/results/process_largest/fastmatch_100.0.scheduled.tsv")
 
             def lines = scheduled_output_tsv.text.split("\n")
-            assert lines[0] == "query_id\tfastmatch_status\tfastmatch_top_samples\tfastmatch_matched_samples_count\tfastmatch_threshold\tfastmatch_date\tfastmatch_code_match\tfastmatch_top_genomic_address\tfastmatch_results_filename"
+            assert lines[0] == "query_id\tfastmatch_status\tfastmatch_top_samples_100.0\tfastmatch_matched_samples_count_100.0\tfastmatch_threshold\tfastmatch_date\tfastmatch_code_match_100.0\tfastmatch_top_genomic_address_100.0\tfastmatch_results_filename"
 
-            def sample1_regex = /sample1\tCompleted\tsample1,sample2,sample3\t3\t100.0\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3\t1.1.1.1,1.1.1.2,2.3.4.5\tfastmatch.xlsx/
+            def sample1_regex = /sample1\tCompleted\tsample1,sample2,sample3\t3\t100.0\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3\t1.1.1.1,1.1.1.2,2.3.4.5\tfastmatch_100.0.xlsx/
             assert lines[1].matches(sample1_regex)
 
-            def sample2_regex = /sample2\tCompleted\tsample2,sample1,sample3\t3\t100.0\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3\t1.1.1.2,1.1.1.1,2.3.4.5\tfastmatch.xlsx/
+            def sample2_regex = /sample2\tCompleted\tsample2,sample1,sample3\t3\t100.0\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,3\t1.1.1.2,1.1.1.1,2.3.4.5\tfastmatch_100.0.xlsx/
             assert lines[2].matches(sample2_regex)
 
             assert processed_output_tsv.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tgenomic_address_name\tnational_outbreak_code\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8\tmetadata_9\tmetadata_10\tmetadata_11\tmetadata_12\tmetadata_13\tmetadata_14\tmetadata_15\tmetadata_16")
@@ -1619,30 +1619,30 @@ nextflow_pipeline {
             def iridanext_samples = iridanext_json.files.samples
             def iridanext_metadata = iridanext_json.metadata.samples
 
-            assert iridanext_global.findAll { it.path == "process/fastmatch.xlsx" }.size() == 1
-            assert iridanext_global.findAll { it.path == "process/fastmatch.tsv" }.size() == 0
+            assert iridanext_global.findAll { it.path == "process_largest/fastmatch_100.0.xlsx" }.size() == 1
+            assert iridanext_global.findAll { it.path == "process_largest/fastmatch_100.0.tsv" }.size() == 0
 
             assert iridanext_metadata.size() == 2
 
             assert iridanext_metadata.containsKey("sample1")
             assert iridanext_metadata.sample1.fastmatch_status == "Completed"
-            assert iridanext_metadata.sample1.fastmatch_top_samples == "sample1,sample2,sample3"
-            assert iridanext_metadata.sample1.fastmatch_matched_samples_count == "3"
+            assert iridanext_metadata.sample1."fastmatch_top_samples_100.0" == "sample1,sample2,sample3"
+            assert iridanext_metadata.sample1."fastmatch_matched_samples_count_100.0" == "3"
             assert iridanext_metadata.sample1.fastmatch_threshold == "100.0"
             assert iridanext_metadata.sample1.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
-            assert iridanext_metadata.sample1.fastmatch_code_match == "1,2,3"
-            assert iridanext_metadata.sample1.fastmatch_top_genomic_address == "1.1.1.1,1.1.1.2,2.3.4.5"
-            assert iridanext_metadata.sample1.fastmatch_results_filename == "fastmatch.xlsx"
+            assert iridanext_metadata.sample1."fastmatch_matched_samples_count_100.0" == "3"
+            assert iridanext_metadata.sample1."fastmatch_matched_samples_count_100.0" == "3"
+            assert iridanext_metadata.sample1.fastmatch_results_filename == "fastmatch_100.0.xlsx"
 
             assert iridanext_metadata.containsKey("sample2")
             assert iridanext_metadata.sample2.fastmatch_status == "Completed"
-            assert iridanext_metadata.sample2.fastmatch_top_samples == "sample2,sample1,sample3"
-            assert iridanext_metadata.sample2.fastmatch_matched_samples_count == "3"
+            assert iridanext_metadata.sample2."fastmatch_top_samples_100.0" == "sample2,sample1,sample3"
+            assert iridanext_metadata.sample2."fastmatch_matched_samples_count_100.0" == "3"
             assert iridanext_metadata.sample2.fastmatch_threshold == "100.0"
             assert iridanext_metadata.sample2.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
-            assert iridanext_metadata.sample2.fastmatch_code_match == "1,2,3"
-            assert iridanext_metadata.sample2.fastmatch_top_genomic_address == "1.1.1.2,1.1.1.1,2.3.4.5"
-            assert iridanext_metadata.sample2.fastmatch_results_filename == "fastmatch.xlsx"
+            assert iridanext_metadata.sample2."fastmatch_code_match_100.0" == "1,2,3"
+            assert iridanext_metadata.sample2."fastmatch_top_genomic_address_100.0" == "1.1.1.2,1.1.1.1,2.3.4.5"
+            assert iridanext_metadata.sample2.fastmatch_results_filename == "fastmatch_100.0.xlsx"
 
             assert iridanext_samples.isEmpty()
         }
@@ -1683,23 +1683,23 @@ nextflow_pipeline {
             assert path("$launchDir/results/append/distances_and_metadata.tsv").exists()
             assert path("$launchDir/results/locidex/concat/query/profile_concat_query.tsv").exists()
             assert path("$launchDir/results/locidex/concat/reference/profile_concat_ref.tsv").exists()
-            assert path("$launchDir/results/process/fastmatch.tsv").exists()
-            assert path("$launchDir/results/process/fastmatch.xlsx").exists()
-            assert path("$launchDir/results/process/fastmatch.scheduled.tsv").exists()
+            assert path("$launchDir/results/process_largest/fastmatch_50.tsv").exists()
+            assert path("$launchDir/results/process_largest/fastmatch_50.xlsx").exists()
+            assert path("$launchDir/results/process_largest/fastmatch_50.scheduled.tsv").exists()
             assert path("$launchDir/results/distances/profile_dists.results.tsv").exists()
 
             // Check Processed Output
-            def processed_output_tsv = path("$launchDir/results/process/fastmatch.tsv")
-            def processed_output_xlsx = path("$launchDir/results/process/fastmatch.xlsx")
-            def scheduled_output_tsv = path("$launchDir/results/process/fastmatch.scheduled.tsv")
+            def processed_output_tsv = path("$launchDir/results/process_largest/fastmatch_50.tsv")
+            def processed_output_xlsx = path("$launchDir/results/process_largest/fastmatch_50.xlsx")
+            def scheduled_output_tsv = path("$launchDir/results/process_largest/fastmatch_50.scheduled.tsv")
 
             def lines = scheduled_output_tsv.text.split("\n")
-            assert lines[0] == "query_id\tfastmatch_status\tfastmatch_top_samples\tfastmatch_matched_samples_count\tfastmatch_threshold\tfastmatch_date\tfastmatch_code_match\tfastmatch_top_genomic_address\tfastmatch_results_filename"
+            assert lines[0] == "query_id\tfastmatch_status\tfastmatch_top_samples_50\tfastmatch_matched_samples_count_50\tfastmatch_threshold\tfastmatch_date\tfastmatch_code_match_50\tfastmatch_top_genomic_address_50\tfastmatch_results_filename"
 
-            def sample1_regex = /sample1\tCompleted\tsample1,sample3,sample4,sample2,sample5\t5\t50.0\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,4.0,6\t1,3.3.3,2.2,5.5.5.5\tfastmatch.xlsx/
+            def sample1_regex = /sample1\tCompleted\tsample1,sample3,sample4,sample2,sample5\t5\t50\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,4.0,6\t1,3.3.3,2.2,5.5.5.5\tfastmatch_50.xlsx/
             assert lines[1].matches(sample1_regex)
 
-            def sample2_regex = /sample2\tCompleted\tsample2,sample1,sample3,sample4\t4\t50.0\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,4.0\t2.2,1,3.3.3\tfastmatch.xlsx/
+            def sample2_regex = /sample2\tCompleted\tsample2,sample1,sample3,sample4\t4\t50\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,2,4.0\t2.2,1,3.3.3\tfastmatch_50.xlsx/
             assert lines[2].matches(sample2_regex)
 
             assert processed_output_tsv.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tmetadata_1\tmetadata_2\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8\tgenomic_address_name\tfastmatch_status\tnational_outbreak_code\tmetadata_12\tmetadata_13\tmetadata_14\tmetadata_15\tmetadata_16")
@@ -1719,30 +1719,234 @@ nextflow_pipeline {
             def iridanext_samples = iridanext_json.files.samples
             def iridanext_metadata = iridanext_json.metadata.samples
 
-            assert iridanext_global.findAll { it.path == "process/fastmatch.xlsx" }.size() == 1
-            assert iridanext_global.findAll { it.path == "process/fastmatch.tsv" }.size() == 0
+            assert iridanext_global.findAll { it.path == "process_largest/fastmatch_50.xlsx" }.size() == 1
+            assert iridanext_global.findAll { it.path == "process_largest/fastmatch_50.tsv" }.size() == 0
 
             assert iridanext_metadata.size() == 2
 
             assert iridanext_metadata.containsKey("sample1")
             assert iridanext_metadata.sample1.fastmatch_status == "Completed"
-            assert iridanext_metadata.sample1.fastmatch_top_samples == "sample1,sample3,sample4,sample2,sample5"
-            assert iridanext_metadata.sample1.fastmatch_matched_samples_count == "5"
-            assert iridanext_metadata.sample1.fastmatch_threshold == "50.0"
+            assert iridanext_metadata.sample1.fastmatch_top_samples_50 == "sample1,sample3,sample4,sample2,sample5"
+            assert iridanext_metadata.sample1.fastmatch_matched_samples_count_50 == "5"
+            assert iridanext_metadata.sample1.fastmatch_threshold == "50" // 50.0 because non-multithreshold doesn't maintain the string representation of it
             assert iridanext_metadata.sample1.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
-            assert iridanext_metadata.sample1.fastmatch_code_match == "1,2,4.0,6"
-            assert iridanext_metadata.sample1.fastmatch_top_genomic_address == "1,3.3.3,2.2,5.5.5.5"
-            assert iridanext_metadata.sample1.fastmatch_results_filename == "fastmatch.xlsx"
+            assert iridanext_metadata.sample1.fastmatch_code_match_50 == "1,2,4.0,6"
+            assert iridanext_metadata.sample1.fastmatch_top_genomic_address_50 == "1,3.3.3,2.2,5.5.5.5"
+            assert iridanext_metadata.sample1.fastmatch_results_filename == "fastmatch_50.xlsx"
 
             assert iridanext_metadata.containsKey("sample2")
             assert iridanext_metadata.sample2.fastmatch_status == "Completed"
-            assert iridanext_metadata.sample2.fastmatch_top_samples == "sample2,sample1,sample3,sample4"
-            assert iridanext_metadata.sample2.fastmatch_matched_samples_count == "4"
-            assert iridanext_metadata.sample2.fastmatch_threshold == "50.0"
+            assert iridanext_metadata.sample2.fastmatch_top_samples_50 == "sample2,sample1,sample3,sample4"
+            assert iridanext_metadata.sample2.fastmatch_matched_samples_count_50 == "4"
+            assert iridanext_metadata.sample2.fastmatch_threshold == "50"
             assert iridanext_metadata.sample2.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
-            assert iridanext_metadata.sample2.fastmatch_code_match == "1,2,4.0"
-            assert iridanext_metadata.sample2.fastmatch_top_genomic_address == "2.2,1,3.3.3"
-            assert iridanext_metadata.sample2.fastmatch_results_filename == "fastmatch.xlsx"
+            assert iridanext_metadata.sample2.fastmatch_code_match_50 == "1,2,4.0"
+            assert iridanext_metadata.sample2.fastmatch_top_genomic_address_50 == "2.2,1,3.3.3"
+            assert iridanext_metadata.sample2.fastmatch_results_filename == "fastmatch_50.xlsx"
+
+            assert iridanext_samples.isEmpty()
+        }
+    }
+
+    test("Multiple Thresholds - Prefix, Date") {
+        tag "pipeline_scheduled"
+        tag "pipeline_scheduled_multiple_thresholds_prefix_date"
+
+        when {
+            params {
+                input = "$baseDir/tests/data/samplesheets/scheduled_multiple_thresholds.csv"
+                outdir = "results"
+
+                output_type = "scheduled"
+
+                pd_distm = "hamming"
+                threshold = 10  // Should be ignored for multiple_thresholds
+                multiple_thresholds = "1,2,3"
+                fastmatch_top_samples_threshold = 5
+
+                output_prefix = "PREFIX_"
+                prefix_include_date = true
+
+                metadata_1_header = "genomic_address_name"
+                metadata_2_header = "national_outbreak_code"
+            }
+        }
+
+        then {
+            assert workflow.success
+
+            // Check Files Exist
+            assert path("$launchDir/results").exists()
+
+            assert path("$launchDir/results/append/distances_and_metadata.tsv").exists()
+            assert path("$launchDir/results/locidex/concat/query/profile_concat_query.tsv").exists()
+            assert path("$launchDir/results/locidex/concat/reference/profile_concat_ref.tsv").exists()
+            assert path("$launchDir/results/distances/profile_dists.results.tsv").exists()
+            assert path("$launchDir/results/combine/combined.tsv").exists()
+
+            def filepaths_largest = path("$launchDir/results/process_largest/").list()
+            def filepaths_other = path("$launchDir/results/process_other/").list()
+
+            // FastMatch TSV: Largest (3)
+            def fastmatch_tsv_path_3 = filepaths_largest.find(filepath -> filepath.toString().endsWith("fastmatch_3.tsv"))
+            assert fastmatch_tsv_path_3 != null
+
+            def fastmatch_tsv_path_last_element_3 = fastmatch_tsv_path_3.getName(fastmatch_tsv_path_3.getNameCount() - 1)
+            // Example: PREFIX_2026-03-31T1454Z_fastmatch_3.tsv
+            def fastmatch_tsv_regex_3 = /PREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_3\.tsv/
+            assert fastmatch_tsv_path_last_element_3.toString().matches(fastmatch_tsv_regex_3)
+
+            // FastMatch TSV: Other (2)
+            def fastmatch_tsv_path_2 = filepaths_other.find(filepath -> filepath.toString().endsWith("fastmatch_2.tsv"))
+            assert fastmatch_tsv_path_2 != null
+
+            def fastmatch_tsv_path_last_element_2 = fastmatch_tsv_path_2.getName(fastmatch_tsv_path_2.getNameCount() - 1)
+            // Example: PREFIX_2026-03-31T1454Z_fastmatch_2.tsv
+            def fastmatch_tsv_regex_2 = /PREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_2\.tsv/
+            assert fastmatch_tsv_path_last_element_2.toString().matches(fastmatch_tsv_regex_2)
+
+            // FastMatch TSV: Other (1)
+            def fastmatch_tsv_path_1 = filepaths_other.find(filepath -> filepath.toString().endsWith("fastmatch_1.tsv"))
+            assert fastmatch_tsv_path_1 != null
+
+            def fastmatch_tsv_path_last_element_1 = fastmatch_tsv_path_1.getName(fastmatch_tsv_path_1.getNameCount() - 1)
+            // Example: PREFIX_2026-03-31T1454Z_fastmatch_1.tsv
+            def fastmatch_tsv_regex_1 = /PREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_1\.tsv/
+            assert fastmatch_tsv_path_last_element_1.toString().matches(fastmatch_tsv_regex_1)
+
+            // FastMatch XLSX
+            def fastmatch_xlsx_path = filepaths_largest.find(filepath -> filepath.toString().endsWith("fastmatch_3.xlsx"))
+            assert fastmatch_xlsx_path != null
+
+            def fastmatch_xlsx_path_last_element = fastmatch_xlsx_path.getName(fastmatch_xlsx_path.getNameCount() - 1)
+            // Example: PREFIX_2026-03-31T1454Z_fastmatch_2.xlsx
+            def fastmatch_xlsx_regex = /PREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_3\.xlsx/
+            assert fastmatch_xlsx_path_last_element.toString().matches(fastmatch_xlsx_regex)
+
+            // Scheduled TSV (3)
+            def scheduled_tsv_path_3 = filepaths_largest.find(filepath -> filepath.toString().endsWith("fastmatch_3.scheduled.tsv"))
+            assert scheduled_tsv_path_3 != null
+
+            def scheduled_tsv_path_last_element_3 = scheduled_tsv_path_3.getName(scheduled_tsv_path_3.getNameCount() - 1)
+            // Example: PREFIX_2026-03-31T1454Z_fastmatch_3.scheduled.tsv
+            def scheduled_tsv_regex = /PREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_3\.scheduled\.tsv/
+            assert scheduled_tsv_path_last_element_3.toString().matches(scheduled_tsv_regex)
+
+            def lines = scheduled_tsv_path_3.text.split("\n")
+            assert lines[0] == "query_id\tfastmatch_status\tfastmatch_top_samples_3\tfastmatch_matched_samples_count_3\tfastmatch_threshold\tfastmatch_date\tfastmatch_code_match_3\tfastmatch_top_genomic_address_3\tfastmatch_results_filename"
+
+            def sample1_regex = /sample1\tCompleted\tsample1,sample3,sample5\t3\t3\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,3,5\t1.1.1.1,2.3.4.5,5.5.5.5\tPREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_3.xlsx/
+            assert lines[1].matches(sample1_regex)
+
+            def sample5_regex = /sample5\tCompleted\tsample5,sample1,sample3\t3\t3\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,3,5\t5.5.5.5,1.1.1.1,2.3.4.5\tPREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_3.xlsx/
+            assert lines[2].matches(sample5_regex)
+
+            // Scheduled TSV (2)
+            def scheduled_tsv_path_2 = filepaths_other.find(filepath -> filepath.toString().endsWith("fastmatch_2.scheduled.tsv"))
+            assert scheduled_tsv_path_2 != null
+
+            def scheduled_tsv_path_last_element_2 = scheduled_tsv_path_2.getName(scheduled_tsv_path_2.getNameCount() - 1)
+            // Example: PREFIX_2026-03-31T1454Z_fastmatch_2.scheduled.tsv
+            scheduled_tsv_regex = /PREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_2\.scheduled\.tsv/
+            assert scheduled_tsv_path_last_element_2.toString().matches(scheduled_tsv_regex)
+
+            lines = scheduled_tsv_path_2.text.split("\n")
+            assert lines[0] == "query_id\tfastmatch_status\tfastmatch_top_samples_2\tfastmatch_matched_samples_count_2\tfastmatch_threshold\tfastmatch_date\tfastmatch_code_match_2\tfastmatch_top_genomic_address_2\tfastmatch_results_filename"
+
+            sample1_regex = /sample1\tCompleted\tsample1,sample3,sample5\t3\t2\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,3,5\t1.1.1.1,2.3.4.5,5.5.5.5\tPREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_2.xlsx/
+            assert lines[1].matches(sample1_regex)
+
+            sample5_regex = /sample5\tCompleted\tsample5,sample1\t2\t2\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,5\t5.5.5.5,1.1.1.1\tPREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_2.xlsx/
+            assert lines[2].matches(sample5_regex)
+
+            // Scheduled TSV (1)
+            def scheduled_tsv_path_1 = filepaths_other.find(filepath -> filepath.toString().endsWith("fastmatch_1.scheduled.tsv"))
+            assert scheduled_tsv_path_1 != null
+
+            def scheduled_tsv_path_last_element_1 = scheduled_tsv_path_1.getName(scheduled_tsv_path_1.getNameCount() - 1)
+            // Example: PREFIX_2026-03-31T1454Z_fastmatch_1.scheduled.tsv
+            scheduled_tsv_regex = /PREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_1\.scheduled\.tsv/
+            assert scheduled_tsv_path_last_element_1.toString().matches(scheduled_tsv_regex)
+
+            lines = scheduled_tsv_path_1.text.split("\n")
+            assert lines[0] == "query_id\tfastmatch_status\tfastmatch_top_samples_1\tfastmatch_matched_samples_count_1\tfastmatch_threshold\tfastmatch_date\tfastmatch_code_match_1\tfastmatch_top_genomic_address_1\tfastmatch_results_filename"
+
+            sample1_regex = /sample1\tCompleted\tsample1,sample3\t2\t1\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t1,3\t1.1.1.1,2.3.4.5\tPREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_1.xlsx/
+            assert lines[1].matches(sample1_regex)
+
+            sample5_regex = /sample5\tCompleted\tsample5\t1\t1\t\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z\t5\t5.5.5.5\tPREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_1.xlsx/
+            assert lines[2].matches(sample5_regex)
+
+            assert fastmatch_tsv_path_3.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tgenomic_address_name\tnational_outbreak_code\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8\tmetadata_9\tmetadata_10\tmetadata_11\tmetadata_12\tmetadata_13\tmetadata_14\tmetadata_15\tmetadata_16")
+            assert fastmatch_tsv_path_3.text.contains("sample1\tsample1\tsample1\tsample1\t0\t1.1.1.1\t1")
+            assert fastmatch_tsv_path_3.text.contains("sample1\tsample1\tsample5\tsample5\t2\t5.5.5.5\t5")
+            assert fastmatch_tsv_path_3.text.contains("sample1\tsample1\tsample3\tsample3\t1\t2.3.4.5\t3")
+            assert fastmatch_tsv_path_3.text.contains("sample5\tsample5\tsample1\tsample1\t2\t1.1.1.1\t1")
+            assert fastmatch_tsv_path_3.text.contains("sample5\tsample5\tsample5\tsample5\t0\t5.5.5.5\t5")
+            assert fastmatch_tsv_path_3.text.contains("sample5\tsample5\tsample3\tsample3\t3\t2.3.4.5\t3")
+
+            assert fastmatch_tsv_path_2.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tgenomic_address_name\tnational_outbreak_code\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8\tmetadata_9\tmetadata_10\tmetadata_11\tmetadata_12\tmetadata_13\tmetadata_14\tmetadata_15\tmetadata_16")
+            assert fastmatch_tsv_path_2.text.contains("sample1\tsample1\tsample1\tsample1\t0\t1.1.1.1\t1")
+            assert fastmatch_tsv_path_2.text.contains("sample1\tsample1\tsample5\tsample5\t2\t5.5.5.5\t5")
+            assert fastmatch_tsv_path_2.text.contains("sample1\tsample1\tsample3\tsample3\t1\t2.3.4.5\t3")
+            assert fastmatch_tsv_path_2.text.contains("sample5\tsample5\tsample1\tsample1\t2\t1.1.1.1\t1")
+            assert fastmatch_tsv_path_2.text.contains("sample5\tsample5\tsample5\tsample5\t0\t5.5.5.5\t5")
+
+            assert fastmatch_tsv_path_1.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tgenomic_address_name\tnational_outbreak_code\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8\tmetadata_9\tmetadata_10\tmetadata_11\tmetadata_12\tmetadata_13\tmetadata_14\tmetadata_15\tmetadata_16")
+            assert fastmatch_tsv_path_1.text.contains("sample1\tsample1\tsample1\tsample1\t0\t1.1.1.1\t1")
+            assert fastmatch_tsv_path_1.text.contains("sample1\tsample1\tsample3\tsample3\t1\t2.3.4.5\t3")
+            assert fastmatch_tsv_path_1.text.contains("sample5\tsample5\tsample5\tsample5\t0\t5.5.5.5\t5")
+
+            // Check JSON Output
+            def iridanext_json = path("$launchDir/results/iridanext.output.json").json
+            def iridanext_global = iridanext_json.files.global
+            def iridanext_samples = iridanext_json.files.samples
+            def iridanext_metadata = iridanext_json.metadata.samples
+
+            assert iridanext_global.findAll { it.path.matches("process_largest/PREFIX_\\d{4}-\\d{2}-\\d{2}T\\d{2}\\d{2}Z_fastmatch_3.xlsx") }.size() == 1
+            assert iridanext_global.findAll { it.path.matches("process_largest/PREFIX_\\d{4}-\\d{2}-\\d{2}T\\d{2}\\d{2}Z_fastmatch_3.tsv") }.size() == 0
+            assert iridanext_global.findAll { it.path.matches("process_other/PREFIX_\\d{4}-\\d{2}-\\d{2}T\\d{2}\\d{2}Z_fastmatch_2.xlsx") }.size() == 0
+            assert iridanext_global.findAll { it.path.matches("process_other/PREFIX_\\d{4}-\\d{2}-\\d{2}T\\d{2}\\d{2}Z_fastmatch_2.tsv") }.size() == 0
+            assert iridanext_global.findAll { it.path.matches("process_other/PREFIX_\\d{4}-\\d{2}-\\d{2}T\\d{2}\\d{2}Z_fastmatch_1.xlsx") }.size() == 0
+            assert iridanext_global.findAll { it.path.matches("process_other/PREFIX_\\d{4}-\\d{2}-\\d{2}T\\d{2}\\d{2}Z_fastmatch_1.tsv") }.size() == 0
+
+            assert iridanext_metadata.size() == 2
+
+            assert iridanext_metadata.containsKey("sample1")
+            assert iridanext_metadata.sample1.fastmatch_status == "Completed"
+            assert iridanext_metadata.sample1.fastmatch_top_samples_1 == "sample1,sample3"
+            assert iridanext_metadata.sample1.fastmatch_top_samples_2 == "sample1,sample3,sample5"
+            assert iridanext_metadata.sample1.fastmatch_top_samples_3 == "sample1,sample3,sample5"
+            assert iridanext_metadata.sample1.fastmatch_matched_samples_count_1 == "2"
+            assert iridanext_metadata.sample1.fastmatch_matched_samples_count_2 == "3"
+            assert iridanext_metadata.sample1.fastmatch_matched_samples_count_3 == "3"
+            assert iridanext_metadata.sample1.fastmatch_code_match_1 == "1,3"
+            assert iridanext_metadata.sample1.fastmatch_code_match_2 == "1,3,5"
+            assert iridanext_metadata.sample1.fastmatch_code_match_3 == "1,3,5"
+            assert iridanext_metadata.sample1.fastmatch_top_genomic_address_1 == "1.1.1.1,2.3.4.5"
+            assert iridanext_metadata.sample1.fastmatch_top_genomic_address_2 == "1.1.1.1,2.3.4.5,5.5.5.5"
+            assert iridanext_metadata.sample1.fastmatch_top_genomic_address_3 == "1.1.1.1,2.3.4.5,5.5.5.5"
+            assert iridanext_metadata.sample1.fastmatch_threshold == "1,2,3"
+            assert iridanext_metadata.sample1.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
+            assert iridanext_metadata.sample1.fastmatch_results_filename.matches(/PREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_3.xlsx/)
+
+            assert iridanext_metadata.containsKey("sample5")
+            assert iridanext_metadata.sample5.fastmatch_status == "Completed"
+            assert iridanext_metadata.sample5.fastmatch_top_samples_1 == "sample5"
+            assert iridanext_metadata.sample5.fastmatch_top_samples_2 == "sample5,sample1"
+            assert iridanext_metadata.sample5.fastmatch_top_samples_3 == "sample5,sample1,sample3"
+            assert iridanext_metadata.sample5.fastmatch_matched_samples_count_1 == "1"
+            assert iridanext_metadata.sample5.fastmatch_matched_samples_count_2 == "2"
+            assert iridanext_metadata.sample5.fastmatch_matched_samples_count_3 == "3"
+            assert iridanext_metadata.sample5.fastmatch_threshold == "1,2,3"
+            assert iridanext_metadata.sample5.fastmatch_date.matches(/\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z/)
+            assert iridanext_metadata.sample5.fastmatch_code_match_1 == "5"
+            assert iridanext_metadata.sample5.fastmatch_code_match_2 == "1,5"
+            assert iridanext_metadata.sample5.fastmatch_code_match_3 == "1,3,5"
+            assert iridanext_metadata.sample5.fastmatch_top_genomic_address_1 == "5.5.5.5"
+            assert iridanext_metadata.sample5.fastmatch_top_genomic_address_2 == "5.5.5.5,1.1.1.1"
+            assert iridanext_metadata.sample5.fastmatch_top_genomic_address_3 == "5.5.5.5,1.1.1.1,2.3.4.5"
+            assert iridanext_metadata.sample5.fastmatch_results_filename.matches(/PREFIX_\d{4}-\d{2}-\d{2}T\d{2}\d{2}Z_fastmatch_3.xlsx/)
 
             assert iridanext_samples.isEmpty()
         }

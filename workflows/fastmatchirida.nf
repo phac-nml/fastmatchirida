@@ -27,15 +27,17 @@ Workflowfastmatchirida.initialise(params, log)
     IMPORT LOCAL MODULES/SUBWORKFLOWS
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 */
-include { WRITE_METADATA                         } from '../modules/local/write/main'
-include { COPY_FILE                              } from '../modules/local/copyFile/main'
-include { LOCIDEX_MERGE as LOCIDEX_MERGE_REF     } from '../modules/local/locidex/merge/main'
-include { LOCIDEX_MERGE as LOCIDEX_MERGE_QUERY   } from '../modules/local/locidex/merge/main'
-include { LOCIDEX_CONCAT as LOCIDEX_CONCAT_QUERY } from '../modules/local/locidex/concat/main'
-include { LOCIDEX_CONCAT as LOCIDEX_CONCAT_REF   } from '../modules/local/locidex/concat/main'
-include { PROFILE_DISTS                          } from '../modules/local/profile_dists/main'
-include { PROCESS_OUTPUT                         } from '../modules/local/process_output/main'
-include { APPEND_METADATA                        } from '../modules/local/append_metadata/main'
+include { WRITE_METADATA                           } from '../modules/local/write/main'
+include { COPY_FILE                                } from '../modules/local/copyFile/main'
+include { LOCIDEX_MERGE as LOCIDEX_MERGE_REF       } from '../modules/local/locidex/merge/main'
+include { LOCIDEX_MERGE as LOCIDEX_MERGE_QUERY     } from '../modules/local/locidex/merge/main'
+include { LOCIDEX_CONCAT as LOCIDEX_CONCAT_QUERY   } from '../modules/local/locidex/concat/main'
+include { LOCIDEX_CONCAT as LOCIDEX_CONCAT_REF     } from '../modules/local/locidex/concat/main'
+include { PROFILE_DISTS                            } from '../modules/local/profile_dists/main'
+include { PROCESS_OUTPUT as PROCESS_OUTPUT_LARGEST } from '../modules/local/process_output/main'
+include { PROCESS_OUTPUT as PROCESS_OUTPUT_OTHER   } from '../modules/local/process_output/main'
+include { APPEND_METADATA                          } from '../modules/local/append_metadata/main'
+include { COMBINE_RESULTS                          } from '../modules/local/combine_results/main'
 
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -236,7 +238,7 @@ workflow FASTMATCH {
 
     merge_tsv = WRITE_METADATA (write_metadata_headers, write_metadata_rows).results.first() // MLST override file value channel
 
-        // LOCIDEX Step 1:
+    // LOCIDEX Step 1:
     // Merge MLST files into TSV
 
     // 1A) Divide up inputs into groups for LOCIDEX
@@ -294,13 +296,25 @@ workflow FASTMATCH {
         error "'--pd_distm ${params.pd_distm}' is an invalid value. Please set to either 'hamming' or 'scaled'."
     }
 
+    def thresholds = process_thresholds(params.threshold, params.multiple_thresholds)
+    def threshold_values = thresholds[0]
+    def threshold_labels = thresholds[1]
+
     // Check that when using scaled distances, the threshold exists between 0-100
     if (params.pd_distm == 'scaled') {
-        if ((params.threshold < 0.0) || (params.threshold > 100.0)) {
-            error ("'--pd_distm ${params.pd_distm}' is set, but '--threshold ${params.threshold}' contains thresholds outside of range [0, 100]."
-                  + " Please either set '--threshold' or adjust the threshold values.")
+        if ((threshold_values.any { threshold -> threshold < 0.0 }) || (threshold_values.any { threshold -> threshold > 100.0 })) {
+            error ("'--pd_distm ${params.pd_distm}' is set, but one or more thresholds (${threshold_values}) were outside of range [0, 100].")
         }
     }
+
+    largest_threshold_value = threshold_values.removeLast()
+    largest_threshold_label = threshold_labels.removeLast()
+
+    largest_threshold_value_channel = channel.value(largest_threshold_value)
+    largest_threshold_label_channel = channel.value(largest_threshold_label)
+
+    other_threshold_values_channel = channel.fromList(threshold_values)
+    other_threshold_labels_channel = channel.fromList(threshold_labels)
 
     // Options related to profile dists
     mapping_format = Channel.value("pairwise")
@@ -309,15 +323,74 @@ workflow FASTMATCH {
     ch_versions = ch_versions.mix(distances.versions)
 
     // Append metadata to references:
-    distances_metadata = APPEND_METADATA(distances.results, metadata_rows, metadata_headers)
+    distances_metadata = APPEND_METADATA(distances.results, metadata_rows, metadata_headers).distances.first() // .first() converts the single item channel into a value channel that won't be exhausted
 
-    // Process the output:
-    processed_output = PROCESS_OUTPUT(distances_metadata.distances, params.threshold)
-    ch_versions = ch_versions.mix(processed_output.versions)
+    // Process the largest threshold output (always 1 threshold):
+    process_output_largest = PROCESS_OUTPUT_LARGEST(distances_metadata, largest_threshold_value_channel, largest_threshold_label_channel, true)
+    ch_versions = ch_versions.mix(process_output_largest.versions)
+
+    // Process the other threshold outputs (0 to many thresholds)
+    process_output_other = PROCESS_OUTPUT_OTHER(distances_metadata, other_threshold_values_channel, other_threshold_labels_channel, false)
+    ch_versions = ch_versions.mix(process_output_other.versions)
+
+    // Combine results
+    results_files = process_output_largest.scheduled.concat(process_output_other.scheduled).collect()
+    combined_results = COMBINE_RESULTS(results_files)
 
     CUSTOM_DUMPSOFTWAREVERSIONS (
         ch_versions.unique().collectFile(name: 'collated_versions.yml')
     )
+}
+
+def process_thresholds(threshold, multiple_thresholds)
+{
+    /*
+    threshold (number): the single threshold
+    multiple_thresholds (string: "1,2,3"): multiple thresholds
+
+    returns: a tuple of threshold lists: (threshold_values, threshold_labels)
+
+    When both threshold and multiple_thresholds are provided,
+    multiple_thresholds should take precedence. The function will
+    generate an error if the threshold is not valid (ex: negative
+    number).
+    */
+
+    DELIMITER = ","
+
+    // Multiple thresholds parameter specified:
+    if (multiple_thresholds != null)
+    {
+        thresholds = []
+        tokens = multiple_thresholds.toString().split(DELIMITER) // .toString is safety because a single threshold will type as a number or integer
+
+        try
+        {
+            thresholds = tokens.collect { token -> return new Tuple(token.toDouble(), token.strip()) }
+        }
+        catch (NumberFormatException nfe)
+        {
+            error ("Unable to format the thresholds provided by '--multiple_thresholds ${multiple_thresholds}'")
+        }
+    }
+    // Single threshold (multiple threshold parameter not specified):
+    else
+    {
+        thresholds = [new Tuple(threshold.toDouble(), threshold.toString())]
+    }
+
+    thresholds = thresholds.sort{ it[0] } // Sort on the value, not the label.
+    threshold_values = thresholds.collect { it[0] } // Ex: 0.5,10.0,20.0
+    threshold_labels = thresholds.collect { it[1] } // Ex: "0.5","10","20.0"
+
+    if (threshold_values.any{ item -> item < 0 })
+    {
+        error ("At least one of the provided thresholds (${threshold_values}) was negative.")
+    }
+
+    result = new Tuple(threshold_values, threshold_labels)
+
+    return result
 }
 
 /*

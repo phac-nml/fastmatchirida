@@ -59,11 +59,11 @@ nextflow_pipeline {
             assert merged_reference.text.contains("sample2\t1\t2\t1\t1\t1\n")
 
             // Check Processed Output
-            def processed_output_tsv = path("$launchDir/results/process/fastmatch.tsv")
+            def processed_output_tsv = path("$launchDir/results/process_largest/fastmatch_1.tsv")
             assert processed_output_tsv.exists()
-            def processed_output_xlsx = path("$launchDir/results/process/fastmatch.xlsx")
+            def processed_output_xlsx = path("$launchDir/results/process_largest/fastmatch_1.xlsx")
             assert processed_output_xlsx.exists()
-            assert path("$launchDir/results/process/fastmatch.scheduled.tsv").exists() == false
+            assert path("$launchDir/results/process_largest/fastmatch_1.scheduled.tsv").exists() == false
 
             assert processed_output_tsv.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tmetadata_1\tmetadata_2\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8\tmetadata_9\tmetadata_10\tmetadata_11\tmetadata_12\tmetadata_13\tmetadata_14\tmetadata_15\tmetadata_16")
             assert processed_output_tsv.text.contains("sample1\tsample1\tsample1\tsample1\t0")
@@ -147,11 +147,11 @@ nextflow_pipeline {
             assert merged_reference.text.contains("sample2\t1\t2\t1\t1\t1\n")
 
             // Check Processed Output
-            def processed_output_tsv = path("$launchDir/results/process/fastmatch.tsv")
+            def processed_output_tsv = path("$launchDir/results/process_largest/fastmatch_3.tsv")
             assert processed_output_tsv.exists()
-            def processed_output_xlsx = path("$launchDir/results/process/fastmatch.xlsx")
+            def processed_output_xlsx = path("$launchDir/results/process_largest/fastmatch_3.xlsx")
             assert processed_output_xlsx.exists()
-            assert path("$launchDir/results/process/fastmatch.scheduled.tsv").exists() == false
+            assert path("$launchDir/results/process_largest/fastmatch_3.scheduled.tsv").exists() == false
 
             assert processed_output_tsv.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tmetadata_1\tmetadata_2\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8")
             assert processed_output_tsv.text.contains("sample1\tsample1\tsample1\tsample1\t0")
@@ -245,11 +245,11 @@ nextflow_pipeline {
             assert merged_reference.text.contains("sample2\t1\t2\t1\t1\t1\n")
 
             // Check Processed Output
-            def processed_output_tsv = path("$launchDir/results/process/fastmatch.tsv")
+            def processed_output_tsv = path("$launchDir/results/process_largest/fastmatch_1.tsv")
             assert processed_output_tsv.exists()
-            def processed_output_xlsx = path("$launchDir/results/process/fastmatch.xlsx")
+            def processed_output_xlsx = path("$launchDir/results/process_largest/fastmatch_1.xlsx")
             assert processed_output_xlsx.exists()
-            assert path("$launchDir/results/process/fastmatch.scheduled.tsv").exists() == false
+            assert path("$launchDir/results/process_largest/fastmatch_1.scheduled.tsv").exists() == false
 
             assert processed_output_tsv.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tmetadata_1\tmetadata_2\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8")
             assert processed_output_tsv.text.contains("sample1\tsample1\tsample1\tsample1\t0")
@@ -350,11 +350,11 @@ nextflow_pipeline {
             assert merged_reference.text.contains("sample2\t1\t2\t1\t1\t1\n")
 
             // Check Processed Output
-            def processed_output_tsv = path("$launchDir/results/process/fastmatch.tsv")
+            def processed_output_tsv = path("$launchDir/results/process_largest/fastmatch_1.tsv")
             assert processed_output_tsv.exists()
-            def processed_output_xlsx = path("$launchDir/results/process/fastmatch.xlsx")
+            def processed_output_xlsx = path("$launchDir/results/process_largest/fastmatch_1.xlsx")
             assert processed_output_xlsx.exists()
-            assert path("$launchDir/results/process/fastmatch.scheduled.tsv").exists() == false
+            assert path("$launchDir/results/process_largest/fastmatch_1.scheduled.tsv").exists() == false
 
             assert processed_output_tsv.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\torganism\tsubtype\tcountry\tserovar\tage\tdate\tsource\tspecial")
             assert processed_output_tsv.text.contains("sample1\tsample1\tsample1\tsample1\t0\tEscherichia coli\tEHEC/STEC\tCanada\tO157:H7\t21\t2024/05/30\tbeef\ttrue\ts1-meta9\ts1-meta10\ts1-meta11\ts1-meta12\ts1-meta13\ts1-meta14\ts1-meta15\ts1-meta16")
@@ -438,11 +438,11 @@ nextflow_pipeline {
             assert merged_reference.text.contains("sample2\t1\t2\t1\t1\t1\n")
 
             // Check Processed Output
-            def processed_output_tsv = path("$launchDir/results/process/fastmatch.tsv")
+            def processed_output_tsv = path("$launchDir/results/process_largest/fastmatch_50.0.tsv")
             assert processed_output_tsv.exists()
-            def processed_output_xlsx = path("$launchDir/results/process/fastmatch.xlsx")
+            def processed_output_xlsx = path("$launchDir/results/process_largest/fastmatch_50.0.xlsx")
             assert processed_output_xlsx.exists()
-            assert path("$launchDir/results/process/fastmatch.scheduled.tsv").exists() == false
+            assert path("$launchDir/results/process_largest/fastmatch_50.0.scheduled.tsv").exists() == false
 
             assert processed_output_tsv.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tmetadata_1\tmetadata_2\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8")
             assert processed_output_tsv.text.contains("sample1\tsample1\tsample1\tsample1\t0.0")
@@ -530,11 +530,11 @@ nextflow_pipeline {
             assert merged_reference.text.contains("sample2\t1\t2\t-\t-\t-\n")
 
             // Check Processed Output
-            def processed_output_tsv = path("$launchDir/results/process/fastmatch.tsv")
+            def processed_output_tsv = path("$launchDir/results/process_largest/fastmatch_2.tsv")
             assert processed_output_tsv.exists()
-            def processed_output_xlsx = path("$launchDir/results/process/fastmatch.xlsx")
+            def processed_output_xlsx = path("$launchDir/results/process_largest/fastmatch_2.xlsx")
             assert processed_output_xlsx.exists()
-            assert path("$launchDir/results/process/fastmatch.scheduled.tsv").exists() == false
+            assert path("$launchDir/results/process_largest/fastmatch_2.scheduled.tsv").exists() == false
 
             assert processed_output_tsv.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tmetadata_1\tmetadata_2\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8")
             assert processed_output_tsv.text.contains("sample1\tsample1\tsample1\tsample1\t0")
@@ -626,11 +626,11 @@ nextflow_pipeline {
             assert merged_reference.text.contains("sample2\t1\t2\t-\t-\t-\n")
 
             // Check Processed Output
-            def processed_output_tsv = path("$launchDir/results/process/fastmatch.tsv")
+            def processed_output_tsv = path("$launchDir/results/process_largest/fastmatch_2.tsv")
             assert processed_output_tsv.exists()
-            def processed_output_xlsx = path("$launchDir/results/process/fastmatch.xlsx")
+            def processed_output_xlsx = path("$launchDir/results/process_largest/fastmatch_2.xlsx")
             assert processed_output_xlsx.exists()
-            assert path("$launchDir/results/process/fastmatch.scheduled.tsv").exists() == false
+            assert path("$launchDir/results/process_largest/fastmatch_2.scheduled.tsv").exists() == false
 
             assert processed_output_tsv.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tmetadata_1\tmetadata_2\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8")
             assert processed_output_tsv.text.contains("sample1\tsample1\tsample1\tsample1\t0")
@@ -727,11 +727,11 @@ nextflow_pipeline {
             assert merged_reference.text.contains("sample2\t1\t2\t-\t-\t-\n")
 
             // Check Processed Output
-            def processed_output_tsv = path("$launchDir/results/process/fastmatch.tsv")
+            def processed_output_tsv = path("$launchDir/results/process_largest/fastmatch_2.tsv")
             assert processed_output_tsv.exists()
-            def processed_output_xlsx = path("$launchDir/results/process/fastmatch.xlsx")
+            def processed_output_xlsx = path("$launchDir/results/process_largest/fastmatch_2.xlsx")
             assert processed_output_xlsx.exists()
-            assert path("$launchDir/results/process/fastmatch.scheduled.tsv").exists() == false
+            assert path("$launchDir/results/process_largest/fastmatch_2.scheduled.tsv").exists() == false
 
             assert processed_output_tsv.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tmetadata_1\tmetadata_2\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8")
             assert processed_output_tsv.text.contains("sample1\tsample1\tsample1\tsample1\t0")
@@ -827,11 +827,11 @@ nextflow_pipeline {
             assert merged_reference.text.contains("sample2\t1\t2\t-\t-\t-\n")
 
             // Check Processed Output
-            def processed_output_tsv = path("$launchDir/results/process/fastmatch.tsv")
+            def processed_output_tsv = path("$launchDir/results/process_largest/fastmatch_2.tsv")
             assert processed_output_tsv.exists()
-            def processed_output_xlsx = path("$launchDir/results/process/fastmatch.xlsx")
+            def processed_output_xlsx = path("$launchDir/results/process_largest/fastmatch_2.xlsx")
             assert processed_output_xlsx.exists()
-            assert path("$launchDir/results/process/fastmatch.scheduled.tsv").exists() == false
+            assert path("$launchDir/results/process_largest/fastmatch_2.scheduled.tsv").exists() == false
 
             assert processed_output_tsv.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tmetadata_1\tmetadata_2\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8")
             assert processed_output_tsv.text.contains("sample1\tsample1\tsample1\tsample1\t0")
@@ -928,11 +928,11 @@ nextflow_pipeline {
             assert merged_reference.text.contains("sample2\t1\t2\t-\t-\t-\n")
 
             // Check Processed Output
-            def processed_output_tsv = path("$launchDir/results/process/fastmatch.tsv")
+            def processed_output_tsv = path("$launchDir/results/process_largest/fastmatch_2.tsv")
             assert processed_output_tsv.exists()
-            def processed_output_xlsx = path("$launchDir/results/process/fastmatch.xlsx")
+            def processed_output_xlsx = path("$launchDir/results/process_largest/fastmatch_2.xlsx")
             assert processed_output_xlsx.exists()
-            assert path("$launchDir/results/process/fastmatch.scheduled.tsv").exists() == false
+            assert path("$launchDir/results/process_largest/fastmatch_2.scheduled.tsv").exists() == false
 
             assert processed_output_tsv.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tmetadata_1\tmetadata_2\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8")
             assert processed_output_tsv.text.contains("sample1\tsample1\tsample1\tsample1\t0")
@@ -1013,11 +1013,11 @@ nextflow_pipeline {
             assert merged_reference.text.contains("sample2\t1\t2\t-\t-\t-\n")
 
             // Check Processed Output
-            def processed_output_tsv = path("$launchDir/results/process/fastmatch.tsv")
+            def processed_output_tsv = path("$launchDir/results/process_largest/fastmatch_3.tsv")
             assert processed_output_tsv.exists()
-            def processed_output_xlsx = path("$launchDir/results/process/fastmatch.xlsx")
+            def processed_output_xlsx = path("$launchDir/results/process_largest/fastmatch_3.xlsx")
             assert processed_output_xlsx.exists()
-            assert path("$launchDir/results/process/fastmatch.scheduled.tsv").exists() == false
+            assert path("$launchDir/results/process_largest/fastmatch_3.scheduled.tsv").exists() == false
 
             assert processed_output_tsv.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tmetadata_1\tmetadata_2\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8")
             assert processed_output_tsv.text.contains("sample1\tsample1\tsample1\tsample1\t0")
@@ -1098,11 +1098,11 @@ nextflow_pipeline {
             assert merged_reference.text.contains("sample2\t1\t2\t-\t-\t-\n")
 
             // Check Processed Output
-            def processed_output_tsv = path("$launchDir/results/process/fastmatch.tsv")
+            def processed_output_tsv = path("$launchDir/results/process_largest/fastmatch_2.tsv")
             assert processed_output_tsv.exists()
-            def processed_output_xlsx = path("$launchDir/results/process/fastmatch.xlsx")
+            def processed_output_xlsx = path("$launchDir/results/process_largest/fastmatch_2.xlsx")
             assert processed_output_xlsx.exists()
-            assert path("$launchDir/results/process/fastmatch.scheduled.tsv").exists() == false
+            assert path("$launchDir/results/process_largest/fastmatch_2.scheduled.tsv").exists() == false
 
             assert processed_output_tsv.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tmetadata_1\tmetadata_2\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8")
             assert processed_output_tsv.text.contains("sample1\tsample1\tsample1\tsample1\t0")
@@ -1209,11 +1209,11 @@ nextflow_pipeline {
             assert merge_tsv_content.text.split('\n').any { line -> line ==~ /^sampleP.*\/sampleP_sample4\.mlst\.json$/}
 
             // Check Processed Output
-            def processed_output_tsv = path("$launchDir/results/process/fastmatch.tsv")
+            def processed_output_tsv = path("$launchDir/results/process_largest/fastmatch_50.0.tsv")
             assert processed_output_tsv.exists()
-            def processed_output_xlsx = path("$launchDir/results/process/fastmatch.xlsx")
+            def processed_output_xlsx = path("$launchDir/results/process_largest/fastmatch_50.0.xlsx")
             assert processed_output_xlsx.exists()
-            assert path("$launchDir/results/process/fastmatch.scheduled.tsv").exists() == false
+            assert path("$launchDir/results/process_largest/fastmatch_50.0.scheduled.tsv").exists() == false
 
             assert processed_output_tsv.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tmetadata_1\tmetadata_2\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8")
             assert processed_output_tsv.text.contains("sample1\tsampleX\tsample2\tsampleX_sample2\t0")
@@ -1256,11 +1256,11 @@ nextflow_pipeline {
             assert merge_tsv_content.text.split('\n').any { line -> line ==~ /^sampleP.*\/sampleP_sample4\.mlst\.json$/}
 
             // Check Processed Output
-            def processed_output_tsv = path("$launchDir/results/process/fastmatch.tsv")
+            def processed_output_tsv = path("$launchDir/results/process_largest/fastmatch_50.0.tsv")
             assert processed_output_tsv.exists()
-            def processed_output_xlsx = path("$launchDir/results/process/fastmatch.xlsx")
+            def processed_output_xlsx = path("$launchDir/results/process_largest/fastmatch_50.0.xlsx")
             assert processed_output_xlsx.exists()
-            assert path("$launchDir/results/process/fastmatch.scheduled.tsv").exists() == false
+            assert path("$launchDir/results/process_largest/fastmatch_50.0.scheduled.tsv").exists() == false
 
             assert processed_output_tsv.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tmetadata_1\tmetadata_2\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8")
             assert processed_output_tsv.text.contains("sample1\tsampleX\tsample2\tsampleX_sample2\t0")
@@ -1292,11 +1292,11 @@ nextflow_pipeline {
             assert combined_stdout.contains("JSON did not match schema") == false
 
             // Check Processed Output
-            def processed_output_tsv = path("$launchDir/results/process/fastmatch.tsv")
+            def processed_output_tsv = path("$launchDir/results/process_largest/fastmatch_1.tsv")
             assert processed_output_tsv.exists()
-            def processed_output_xlsx = path("$launchDir/results/process/fastmatch.xlsx")
+            def processed_output_xlsx = path("$launchDir/results/process_largest/fastmatch_1.xlsx")
             assert processed_output_xlsx.exists()
-            assert path("$launchDir/results/process/fastmatch.scheduled.tsv").exists() == false
+            assert path("$launchDir/results/process_largest/fastmatch_1.scheduled.tsv").exists() == false
 
             assert processed_output_tsv.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tmetadata_1\tmetadata_2\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8")
             assert processed_output_tsv.text.contains("sample1\tsample1\tsample1\tsample1\t0")
@@ -1367,11 +1367,11 @@ nextflow_pipeline {
             assert merged_reference.text.contains("sample2\t1\t2\t1\t1\t1\n")
 
             // Check Processed Output
-            def processed_output_tsv = path("$launchDir/results/process/fastmatch.tsv")
+            def processed_output_tsv = path("$launchDir/results/process_largest/fastmatch_1.tsv")
             assert processed_output_tsv.exists()
-            def processed_output_xlsx = path("$launchDir/results/process/fastmatch.xlsx")
+            def processed_output_xlsx = path("$launchDir/results/process_largest/fastmatch_1.xlsx")
             assert processed_output_xlsx.exists()
-            assert path("$launchDir/results/process/fastmatch.scheduled.tsv").exists() == false
+            assert path("$launchDir/results/process_largest/fastmatch_1.scheduled.tsv").exists() == false
 
             assert processed_output_tsv.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tmetadata_1\tfastmatch_status\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8\tmetadata_9\tmetadata_10\tmetadata_11\tmetadata_12\tmetadata_13\tmetadata_14\tmetadata_15\tmetadata_16")
             assert processed_output_tsv.text.contains("sample1\tsample1\tsample1\tsample1\t0\t\t")
@@ -1457,11 +1457,11 @@ nextflow_pipeline {
             assert merged_reference.text.contains("sample2\t1\t2\t1\t1\t1\n")
 
             // Check Processed Output
-            def processed_output_tsv = path("$launchDir/results/process/fastmatch.tsv")
+            def processed_output_tsv = path("$launchDir/results/process_largest/fastmatch_1.tsv")
             assert processed_output_tsv.exists()
-            def processed_output_xlsx = path("$launchDir/results/process/fastmatch.xlsx")
+            def processed_output_xlsx = path("$launchDir/results/process_largest/fastmatch_1.xlsx")
             assert processed_output_xlsx.exists()
-            assert path("$launchDir/results/process/fastmatch.scheduled.tsv").exists() == false
+            assert path("$launchDir/results/process_largest/fastmatch_1.scheduled.tsv").exists() == false
 
             assert processed_output_tsv.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tmetadata_1\tfastmatch_status\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8\tmetadata_9\tmetadata_10\tmetadata_11\tmetadata_12\tmetadata_13\tmetadata_14\tmetadata_15\tmetadata_16")
             assert processed_output_tsv.text.contains("sample1\tsample1\tsample1\tsample1\t0\t\t")
@@ -1508,6 +1508,327 @@ nextflow_pipeline {
             assert workflow.failed
             assert workflow.stdout.contains("'fastmatch_status' column not found in input")
 
+        }
+    }
+
+    test("Multiple thresholds") {
+        tag "multiple_thresholds"
+        tag "multiple_thresholds_basic"
+
+        when {
+            params {
+                input = "$baseDir/tests/data/samplesheets/basic.csv"
+                outdir = "results"
+
+                pd_distm = "hamming"
+                multiple_thresholds = "1,2,3"
+            }
+        }
+
+        then {
+            assert workflow.success
+            assert path("$launchDir/results").exists()
+
+            def combined_stdout = workflow.stdout.join(",")
+            assert combined_stdout.contains("JSON did not match schema") == false
+
+            // Check Appended Results
+            def appended = path("$launchDir/results/append/distances_and_metadata.tsv")
+            assert appended.exists()
+
+            assert appended.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tmetadata_1\tmetadata_2\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8\tmetadata_9\tmetadata_10\tmetadata_11\tmetadata_12\tmetadata_13\tmetadata_14\tmetadata_15\tmetadata_16")
+            assert appended.text.contains("sample1\tsample1\tsample1\tsample1\t0")
+            assert appended.text.contains("sample1\tsample1\tsample3\tsample3\t1")
+            assert appended.text.contains("sample1\tsample1\tsample4\tsample4\t1")
+            assert appended.text.contains("sample1\tsample1\tsample2\tsample2\t1")
+            assert appended.text.contains("sample1\tsample1\tsample5\tsample5\t2")
+            assert appended.text.contains("sample2\tsample2\tsample2\tsample2\t0")
+            assert appended.text.contains("sample2\tsample2\tsample1\tsample1\t1")
+            assert appended.text.contains("sample2\tsample2\tsample3\tsample3\t2")
+            assert appended.text.contains("sample2\tsample2\tsample4\tsample4\t2")
+            assert appended.text.contains("sample2\tsample2\tsample5\tsample5\t3")
+
+            // Check Locidex Merged Query
+            def merged_query = path("$launchDir/results/locidex/concat/query/profile_concat_query.tsv")
+            assert merged_query.exists()
+
+            assert merged_query.text.contains("sample_id\tl1\tl2\tl3\tl4\tl5")
+            assert merged_query.text.contains("sample1\t1\t1\t1\t1\t1")
+            assert merged_query.text.contains("sample2\t1\t2\t1\t1\t1")
+
+            // Check Locidex Merged Reference
+            def merged_reference = path("$launchDir/results/locidex/concat/reference/profile_concat_ref.tsv")
+            assert merged_reference.exists()
+
+            assert merged_reference.text.contains("sample_id\tl1\tl2\tl3\tl4\tl5\n")
+            assert merged_reference.text.contains("sample3\t1\t1\t3\t1\t1\n")
+            assert merged_reference.text.contains("sample4\t1\t1\t1\t4\t1\n")
+            assert merged_reference.text.contains("sample5\t1\t1\t1\t5\t5\n")
+            assert merged_reference.text.contains("sample1\t1\t1\t1\t1\t1\n")
+            assert merged_reference.text.contains("sample2\t1\t2\t1\t1\t1\n")
+
+            // Check Processed Output
+            def processed_output_tsv_3 = path("$launchDir/results/process_largest/fastmatch_3.tsv")
+            assert processed_output_tsv_3.exists()
+            def processed_output_xlsx_3 = path("$launchDir/results/process_largest/fastmatch_3.xlsx")
+            assert processed_output_xlsx_3.exists()
+
+            def processed_output_tsv_2 = path("$launchDir/results/process_other/fastmatch_2.tsv")
+            assert processed_output_tsv_2.exists()
+            def processed_output_xlsx_2 = path("$launchDir/results/process_other/fastmatch_2.xlsx")
+            assert processed_output_xlsx_2.exists()
+
+            def processed_output_tsv_1 = path("$launchDir/results/process_other/fastmatch_1.tsv")
+            assert processed_output_tsv_1.exists()
+            def processed_output_xlsx_1 = path("$launchDir/results/process_other/fastmatch_1.xlsx")
+            assert processed_output_xlsx_1.exists()
+
+            assert path("$launchDir/results/process_largest/fastmatch_3.scheduled.tsv").exists() == false
+
+            assert processed_output_tsv_3.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tmetadata_1\tmetadata_2\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8\tmetadata_9\tmetadata_10\tmetadata_11\tmetadata_12\tmetadata_13\tmetadata_14\tmetadata_15\tmetadata_16")
+            assert processed_output_tsv_3.text.contains("sample1\tsample1\tsample1\tsample1\t0")
+            assert processed_output_tsv_3.text.contains("sample1\tsample1\tsample3\tsample3\t1")
+            assert processed_output_tsv_3.text.contains("sample1\tsample1\tsample4\tsample4\t1")
+            assert processed_output_tsv_3.text.contains("sample1\tsample1\tsample2\tsample2\t1")
+            assert processed_output_tsv_3.text.contains("sample2\tsample2\tsample2\tsample2\t0")
+            assert processed_output_tsv_3.text.contains("sample2\tsample2\tsample1\tsample1\t1")
+            assert processed_output_tsv_3.text.contains("sample1\tsample1\tsample5\tsample5\t2")
+            assert processed_output_tsv_3.text.contains("sample2\tsample2\tsample3\tsample3\t2")
+            assert processed_output_tsv_3.text.contains("sample2\tsample2\tsample4\tsample4\t2")
+            assert processed_output_tsv_3.text.contains("sample2\tsample2\tsample5\tsample5\t3")
+
+            assert processed_output_tsv_2.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tmetadata_1\tmetadata_2\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8\tmetadata_9\tmetadata_10\tmetadata_11\tmetadata_12\tmetadata_13\tmetadata_14\tmetadata_15\tmetadata_16")
+            assert processed_output_tsv_2.text.contains("sample1\tsample1\tsample1\tsample1\t0")
+            assert processed_output_tsv_2.text.contains("sample1\tsample1\tsample3\tsample3\t1")
+            assert processed_output_tsv_2.text.contains("sample1\tsample1\tsample4\tsample4\t1")
+            assert processed_output_tsv_2.text.contains("sample1\tsample1\tsample2\tsample2\t1")
+            assert processed_output_tsv_2.text.contains("sample2\tsample2\tsample2\tsample2\t0")
+            assert processed_output_tsv_2.text.contains("sample2\tsample2\tsample1\tsample1\t1")
+            assert processed_output_tsv_2.text.contains("sample1\tsample1\tsample5\tsample5\t2")
+            assert processed_output_tsv_2.text.contains("sample2\tsample2\tsample3\tsample3\t2")
+            assert processed_output_tsv_2.text.contains("sample2\tsample2\tsample4\tsample4\t2")
+
+            assert processed_output_tsv_1.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tmetadata_1\tmetadata_2\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8\tmetadata_9\tmetadata_10\tmetadata_11\tmetadata_12\tmetadata_13\tmetadata_14\tmetadata_15\tmetadata_16")
+            assert processed_output_tsv_1.text.contains("sample1\tsample1\tsample1\tsample1\t0")
+            assert processed_output_tsv_1.text.contains("sample1\tsample1\tsample3\tsample3\t1")
+            assert processed_output_tsv_1.text.contains("sample1\tsample1\tsample4\tsample4\t1")
+            assert processed_output_tsv_1.text.contains("sample1\tsample1\tsample2\tsample2\t1")
+            assert processed_output_tsv_1.text.contains("sample2\tsample2\tsample2\tsample2\t0")
+            assert processed_output_tsv_1.text.contains("sample2\tsample2\tsample1\tsample1\t1")
+
+            // Check Distances
+            def distances = path("$launchDir/results/distances/profile_dists.results.tsv")
+            assert distances.exists()
+
+            assert distances.text.contains("query_id\tref_id\tdist")
+            assert distances.text.contains("sample1\tsample1\t0")
+            assert distances.text.contains("sample1\tsample3\t1")
+            assert distances.text.contains("sample1\tsample4\t1")
+            assert distances.text.contains("sample1\tsample2\t1")
+            assert distances.text.contains("sample1\tsample5\t2")
+            assert distances.text.contains("sample2\tsample2\t0")
+            assert distances.text.contains("sample2\tsample1\t1")
+            assert distances.text.contains("sample2\tsample3\t2")
+            assert distances.text.contains("sample2\tsample4\t2")
+            assert distances.text.contains("sample2\tsample5\t3")
+
+            // Check JSON Output
+            def iridanext_json = path("$launchDir/results/iridanext.output.json").json
+            def iridanext_global = iridanext_json.files.global
+            def iridanext_samples = iridanext_json.files.samples
+            def iridanext_metadata = iridanext_json.metadata.samples
+
+            assert iridanext_global.findAll { it.path == "process_largest/fastmatch_3.xlsx" }.size() == 1
+            assert iridanext_global.findAll { it.path == "process_largest/fastmatch_3.tsv" }.size() == 1
+            assert iridanext_global.findAll { it.path == "process_other/fastmatch_2.xlsx" }.size() == 1
+            assert iridanext_global.findAll { it.path == "process_other/fastmatch_2.tsv" }.size() == 1
+            assert iridanext_global.findAll { it.path == "process_other/fastmatch_1.xlsx" }.size() == 1
+            assert iridanext_global.findAll { it.path == "process_other/fastmatch_1.tsv" }.size() == 1
+        }
+    }
+
+    test("Multiple thresholds: mixed type and order") {
+        tag "multiple_thresholds"
+        tag "multiple_thresholds_mixed_type_order"
+
+        when {
+            params {
+                input = "$baseDir/tests/data/samplesheets/basic.csv"
+                outdir = "results"
+
+                pd_distm = "hamming"
+                multiple_thresholds = "3,1,2.0"
+            }
+        }
+
+        then {
+            assert workflow.success
+            assert path("$launchDir/results").exists()
+
+            def combined_stdout = workflow.stdout.join(",")
+            assert combined_stdout.contains("JSON did not match schema") == false
+
+            // Check Appended Results
+            def appended = path("$launchDir/results/append/distances_and_metadata.tsv")
+            assert appended.exists()
+
+            assert appended.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tmetadata_1\tmetadata_2\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8\tmetadata_9\tmetadata_10\tmetadata_11\tmetadata_12\tmetadata_13\tmetadata_14\tmetadata_15\tmetadata_16")
+            assert appended.text.contains("sample1\tsample1\tsample1\tsample1\t0")
+            assert appended.text.contains("sample1\tsample1\tsample3\tsample3\t1")
+            assert appended.text.contains("sample1\tsample1\tsample4\tsample4\t1")
+            assert appended.text.contains("sample1\tsample1\tsample2\tsample2\t1")
+            assert appended.text.contains("sample1\tsample1\tsample5\tsample5\t2")
+            assert appended.text.contains("sample2\tsample2\tsample2\tsample2\t0")
+            assert appended.text.contains("sample2\tsample2\tsample1\tsample1\t1")
+            assert appended.text.contains("sample2\tsample2\tsample3\tsample3\t2")
+            assert appended.text.contains("sample2\tsample2\tsample4\tsample4\t2")
+            assert appended.text.contains("sample2\tsample2\tsample5\tsample5\t3")
+
+            // Check Locidex Merged Query
+            def merged_query = path("$launchDir/results/locidex/concat/query/profile_concat_query.tsv")
+            assert merged_query.exists()
+
+            assert merged_query.text.contains("sample_id\tl1\tl2\tl3\tl4\tl5")
+            assert merged_query.text.contains("sample1\t1\t1\t1\t1\t1")
+            assert merged_query.text.contains("sample2\t1\t2\t1\t1\t1")
+
+            // Check Locidex Merged Reference
+            def merged_reference = path("$launchDir/results/locidex/concat/reference/profile_concat_ref.tsv")
+            assert merged_reference.exists()
+
+            assert merged_reference.text.contains("sample_id\tl1\tl2\tl3\tl4\tl5\n")
+            assert merged_reference.text.contains("sample3\t1\t1\t3\t1\t1\n")
+            assert merged_reference.text.contains("sample4\t1\t1\t1\t4\t1\n")
+            assert merged_reference.text.contains("sample5\t1\t1\t1\t5\t5\n")
+            assert merged_reference.text.contains("sample1\t1\t1\t1\t1\t1\n")
+            assert merged_reference.text.contains("sample2\t1\t2\t1\t1\t1\n")
+
+            // Check Processed Output
+            def processed_output_tsv_3 = path("$launchDir/results/process_largest/fastmatch_3.tsv")
+            assert processed_output_tsv_3.exists()
+            def processed_output_xlsx_3 = path("$launchDir/results/process_largest/fastmatch_3.xlsx")
+            assert processed_output_xlsx_3.exists()
+
+            def processed_output_tsv_2 = path("$launchDir/results/process_other/fastmatch_2.0.tsv")
+            assert processed_output_tsv_2.exists()
+            def processed_output_xlsx_2 = path("$launchDir/results/process_other/fastmatch_2.0.xlsx")
+            assert processed_output_xlsx_2.exists()
+
+            def processed_output_tsv_1 = path("$launchDir/results/process_other/fastmatch_1.tsv")
+            assert processed_output_tsv_1.exists()
+            def processed_output_xlsx_1 = path("$launchDir/results/process_other/fastmatch_1.xlsx")
+            assert processed_output_xlsx_1.exists()
+
+            assert path("$launchDir/results/process_largest/fastmatch_3.scheduled.tsv").exists() == false
+
+            assert processed_output_tsv_3.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tmetadata_1\tmetadata_2\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8\tmetadata_9\tmetadata_10\tmetadata_11\tmetadata_12\tmetadata_13\tmetadata_14\tmetadata_15\tmetadata_16")
+            assert processed_output_tsv_3.text.contains("sample1\tsample1\tsample1\tsample1\t0")
+            assert processed_output_tsv_3.text.contains("sample1\tsample1\tsample3\tsample3\t1")
+            assert processed_output_tsv_3.text.contains("sample1\tsample1\tsample4\tsample4\t1")
+            assert processed_output_tsv_3.text.contains("sample1\tsample1\tsample2\tsample2\t1")
+            assert processed_output_tsv_3.text.contains("sample2\tsample2\tsample2\tsample2\t0")
+            assert processed_output_tsv_3.text.contains("sample2\tsample2\tsample1\tsample1\t1")
+            assert processed_output_tsv_3.text.contains("sample1\tsample1\tsample5\tsample5\t2")
+            assert processed_output_tsv_3.text.contains("sample2\tsample2\tsample3\tsample3\t2")
+            assert processed_output_tsv_3.text.contains("sample2\tsample2\tsample4\tsample4\t2")
+            assert processed_output_tsv_3.text.contains("sample2\tsample2\tsample5\tsample5\t3")
+
+            assert processed_output_tsv_2.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tmetadata_1\tmetadata_2\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8\tmetadata_9\tmetadata_10\tmetadata_11\tmetadata_12\tmetadata_13\tmetadata_14\tmetadata_15\tmetadata_16")
+            assert processed_output_tsv_2.text.contains("sample1\tsample1\tsample1\tsample1\t0")
+            assert processed_output_tsv_2.text.contains("sample1\tsample1\tsample3\tsample3\t1")
+            assert processed_output_tsv_2.text.contains("sample1\tsample1\tsample4\tsample4\t1")
+            assert processed_output_tsv_2.text.contains("sample1\tsample1\tsample2\tsample2\t1")
+            assert processed_output_tsv_2.text.contains("sample2\tsample2\tsample2\tsample2\t0")
+            assert processed_output_tsv_2.text.contains("sample2\tsample2\tsample1\tsample1\t1")
+            assert processed_output_tsv_2.text.contains("sample1\tsample1\tsample5\tsample5\t2")
+            assert processed_output_tsv_2.text.contains("sample2\tsample2\tsample3\tsample3\t2")
+            assert processed_output_tsv_2.text.contains("sample2\tsample2\tsample4\tsample4\t2")
+
+            assert processed_output_tsv_1.text.contains("Query ID\tQuery Sample Name\tReference ID\tReference Sample Name\tDistance\tmetadata_1\tmetadata_2\tmetadata_3\tmetadata_4\tmetadata_5\tmetadata_6\tmetadata_7\tmetadata_8\tmetadata_9\tmetadata_10\tmetadata_11\tmetadata_12\tmetadata_13\tmetadata_14\tmetadata_15\tmetadata_16")
+            assert processed_output_tsv_1.text.contains("sample1\tsample1\tsample1\tsample1\t0")
+            assert processed_output_tsv_1.text.contains("sample1\tsample1\tsample3\tsample3\t1")
+            assert processed_output_tsv_1.text.contains("sample1\tsample1\tsample4\tsample4\t1")
+            assert processed_output_tsv_1.text.contains("sample1\tsample1\tsample2\tsample2\t1")
+            assert processed_output_tsv_1.text.contains("sample2\tsample2\tsample2\tsample2\t0")
+            assert processed_output_tsv_1.text.contains("sample2\tsample2\tsample1\tsample1\t1")
+
+            // Check Distances
+            def distances = path("$launchDir/results/distances/profile_dists.results.tsv")
+            assert distances.exists()
+
+            assert distances.text.contains("query_id\tref_id\tdist")
+            assert distances.text.contains("sample1\tsample1\t0")
+            assert distances.text.contains("sample1\tsample3\t1")
+            assert distances.text.contains("sample1\tsample4\t1")
+            assert distances.text.contains("sample1\tsample2\t1")
+            assert distances.text.contains("sample1\tsample5\t2")
+            assert distances.text.contains("sample2\tsample2\t0")
+            assert distances.text.contains("sample2\tsample1\t1")
+            assert distances.text.contains("sample2\tsample3\t2")
+            assert distances.text.contains("sample2\tsample4\t2")
+            assert distances.text.contains("sample2\tsample5\t3")
+
+            // Check JSON Output
+            def iridanext_json = path("$launchDir/results/iridanext.output.json").json
+            def iridanext_global = iridanext_json.files.global
+            def iridanext_samples = iridanext_json.files.samples
+            def iridanext_metadata = iridanext_json.metadata.samples
+
+            assert iridanext_global.findAll { it.path == "process_largest/fastmatch_3.xlsx" }.size() == 1
+            assert iridanext_global.findAll { it.path == "process_largest/fastmatch_3.tsv" }.size() == 1
+            assert iridanext_global.findAll { it.path == "process_other/fastmatch_2.0.xlsx" }.size() == 1
+            assert iridanext_global.findAll { it.path == "process_other/fastmatch_2.0.tsv" }.size() == 1
+            assert iridanext_global.findAll { it.path == "process_other/fastmatch_1.xlsx" }.size() == 1
+            assert iridanext_global.findAll { it.path == "process_other/fastmatch_1.tsv" }.size() == 1
+        }
+    }
+
+    test("Multiple thresholds: negative") {
+        tag "multiple_thresholds"
+        tag "multiple_thresholds_negative"
+
+        when {
+            params {
+                input = "$baseDir/tests/data/samplesheets/basic.csv"
+                outdir = "results"
+
+                pd_distm = "hamming"
+                multiple_thresholds = "1,-2,3"
+            }
+        }
+
+        then {
+            assert workflow.success == false
+
+            def combined_stdout = workflow.stdout.join(",")
+            assert combined_stdout.contains("JSON did not match schema") == false
+            assert combined_stdout.contains("ERROR ~ ERROR: Validation of pipeline parameters failed!")
+            
+            def combined_stderr = workflow.stderr.join(",")
+            assert combined_stderr.contains("--multiple_thresholds: string [1,-2,3] does not match pattern")
+        }
+    }
+
+    test("Multiple thresholds: scaled distances, threshold over 100") {
+        tag "multiple_thresholds"
+        tag "multiple_thresholds_scaled_over_100"
+
+        when {
+            params {
+                input = "$baseDir/tests/data/samplesheets/basic.csv"
+                outdir = "results"
+
+                pd_distm = "scaled"
+                multiple_thresholds = "0,100,110"
+            }
+        }
+
+        then {
+            assert workflow.success == false
+
+            def combined_stdout = workflow.stdout.join(",")
+            assert combined_stdout.contains("JSON did not match schema") == false
+            assert combined_stdout.contains("'--pd_distm scaled' is set, but one or more thresholds ([0.0, 100.0, 110.0]) were outside of range [0, 100].")
         }
     }
 }
