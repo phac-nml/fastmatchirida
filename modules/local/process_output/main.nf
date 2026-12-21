@@ -8,11 +8,13 @@ process PROCESS_OUTPUT {
     input:
     path distances
     val threshold
+    val threshold_label
+    val largest // bool: whether or not this execution represents the largest threshold of all thresholds
 
     output:
-    path "*fastmatch.tsv", emit: tsv
-    path "*fastmatch.xlsx", emit: excel
-    path "*fastmatch.scheduled.tsv", emit: scheduled, optional: true
+    path "*fastmatch_*.tsv", emit: tsv
+    path "*fastmatch_*.xlsx", emit: excel
+    path "*fastmatch_*.scheduled.tsv", emit: scheduled, optional: true
     path "versions.yml", emit: versions
 
     when:
@@ -25,11 +27,12 @@ process PROCESS_OUTPUT {
     process_output.py \\
         $args \\
         --input $distances \\
-        --threshold $threshold
+        --threshold $threshold \\
+        --threshold_label $threshold_label
 
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":
-        process_output : 0.1.0
+        process_output : 0.2.0
     END_VERSIONS
     """
 }

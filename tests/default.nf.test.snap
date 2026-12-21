@@ -18,14 +18,14 @@
                 "LOCIDEX_MERGE_REF": {
                     "locidex": "0.4.0"
                 },
-                "PROCESS_OUTPUT": {
-                    "process_output": "0.1.0"
+                "PROCESS_OUTPUT_LARGEST": {
+                    "process_output": "0.2.0"
                 },
                 "PROFILE_DISTS": {
                     "profile_dists": "1.0.10"
                 },
                 "Workflow": {
-                    "phac-nml/fastmatchirida": "0.5.3"
+                    "phac-nml/fastmatchirida": "0.6.0"
                 }
             },
             [
@@ -55,9 +55,9 @@
                 "locidex/merge/ref/profile_1.tsv",
                 "pipeline_info",
                 "pipeline_info/software_versions.yml",
-                "process",
-                "process/fastmatch.tsv",
-                "process/fastmatch.xlsx",
+                "process_largest",
+                "process_largest/fastmatch_50.0.tsv",
+                "process_largest/fastmatch_50.0.xlsx",
                 "write",
                 "write/results.csv"
             ],
@@ -75,14 +75,14 @@
                 "profile_1.tsv:md5,a50a17facefed930d5d894d1175d31a5",
                 "MLST_error_report_1.csv:md5,f6689b46a8f71e85ee04acc80800ad84",
                 "profile_1.tsv:md5,0e36755dc241bc2645a1c53ab7fcac1e",
-                "fastmatch.tsv:md5,e3c65463cab632a9e1b2a75c8718847a",
+                "fastmatch_50.0.tsv:md5,e3c65463cab632a9e1b2a75c8718847a",
                 "results.csv:md5,7ea90cfb97fb6e104db37c21fbed1c67"
             ]
         ],
         "meta": {
-            "nf-test": "0.9.2",
-            "nextflow": "24.10.6"
+            "nf-test": "0.9.3",
+            "nextflow": "25.10.0"
         },
-        "timestamp": "2026-05-21T12:58:22.872103778"
+        "timestamp": "2026-12-18T10:28:23.900691153"
     }
 }
